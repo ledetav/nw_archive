@@ -1,0 +1,681 @@
+/* =========================================
+   1. ОБЩАЯ СТРУКТУРА И ОБЕРТКА
+========================================= */
+.tz-page-wrapper,
+.tz-page-wrapper * {
+  box-sizing: border-box;
+  /* КРИТИЧНО: делает всё резиновым и предотвращает вытеснение элементов */
+}
+
+.tz-page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  /* Жестко фиксируем ширину */
+  overflow-x: clip;
+  /* Обрезаем любые вылезающие за края элементы ("огрызки") */
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  /* Удалили строчку с transition, чтобы цвета ТЗ применялись мгновенно без переливов из главной! */
+}
+
+/* =========================================
+     2. ШАПКА (Липкая, заголовок по центру)
+  ========================================= */
+.tz-global-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  /* Поверх контента, но под мобильным меню */
+  background-color: var(--bg-color);
+  /* Фон нужен, чтобы текст не сливался при скролле */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 10%);
+  box-shadow: 0 4px 20px rgb(from var(--sidebar-bg) r g b / 5%);
+}
+
+.tz-back-link {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0;
+  /* Прячем старый текст "Назад на главную" */
+}
+
+.tz-back-link::before {
+  content: "←";
+  /* Рисуем стрелочку */
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tz-back-link:hover {
+  background-color: rgb(from var(--accent) r g b / 10%);
+}
+
+.tz-project-title {
+  margin: 0;
+  font-family: var(--font-h2);
+  /* Поменяли на h2, так как это заголовок секции */
+  font-size: 1.25rem;
+  /* Сделали аккуратнее для шапки */
+  font-weight: 700;
+  color: var(--heading-main);
+  line-height: 1.2;
+  max-width: 60vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Троеточие, если текст не влезает */
+}
+
+/* =========================================
+     3. СЕТКА: КОНТЕНТ (СЛЕВА) И МЕНЮ (СПРАВА)
+  ========================================= */
+.tz-layout-columns {
+  display: flex;
+  flex-direction: column-reverse;
+  /* На мобилке: контент сверху */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 1rem 1.5rem 1rem;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .tz-layout-columns {
+    flex-direction: row;
+    /* На десктопе: контент слева, меню справа */
+    align-items: flex-start;
+    padding: 1rem 2rem 1rem;
+    gap: 3rem;
+  }
+}
+
+/* --- КОНТЕНТ (СЛЕВА) --- */
+.tz-main-content {
+  flex: 1 1 0%;
+  /* Строго резиновый (flex-basis: 0) */
+  min-width: 0;
+  /* Предотвращает поломку flexbox большими картинками */
+  width: 100%;
+  max-width: 100%;
+}
+
+.tz-section-title {
+  display: none;
+  /* Скрываем старый заголовок секции, так как он теперь в шапке */
+}
+
+.tz-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* =========================================
+     4. САЙДБАР (БЛОК МЕНЮ)
+  ========================================= */
+.tz-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: auto;
+  height: 100vh;
+  z-index: 40;
+  width: 300px;
+  background-color: var(--sidebar-bg);
+  /* Оставляем фон для выезжающего меню на мобилке */
+  padding: 5rem 1rem 2rem;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tz-sidebar.open {
+  transform: translateX(0);
+  box-shadow: -15px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 768px) {
+  .tz-sidebar {
+    position: sticky;
+    top: 6rem;
+    /* Отступ от липкой шапки */
+    height: auto;
+    max-height: calc(100vh - 8rem);
+    transform: translateX(0);
+    /* Полностью убираем визуальную "коробку" на десктопе */
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    flex-shrink: 0;
+    width: 280px;
+    border-radius: 0;
+    /* ВОЗВРАЩАЕМ ПАДДИНГ: Он прозрачный, но не дает контейнеру со скроллом "обрезать" выпирающий кружок */
+    padding: 1rem;
+  }
+}
+
+/* =========================================
+     5. МЕНЮ-STEPPER (ПЛИТКИ И ПОЛОСОЧКИ)
+  ========================================= */
+.tz-stepper-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Создаем контекст для глобальной линии */
+  min-height: 100%;
+  /* Гарантирует, что линия покроет всё доступное пространство */
+}
+
+/* --- ЕДИНАЯ ЛИНИЯ НА ВЕСЬ БЛОК МЕНЮ --- */
+.tz-stepper-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Растягиваем от верхнего края списка до самого низа */
+  width: 3px;
+  background-color: var(--text-main);
+  opacity: 0.15;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .tz-stepper-list::before {
+    left: 16px;
+  }
+
+  /* Сдвинули линию внутрь на 16px, чтобы кружок с тенью влез */
+}
+
+@media (max-width: 767px) {
+  .tz-stepper-list::before {
+    right: 16px;
+  }
+
+  /* То же самое для мобилок, но справа */
+}
+
+.tz-stepper-item {
+  width: 100%;
+}
+
+.tz-stepper-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 1rem 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tz-stepper-btn:hover {
+  background-color: rgba(128, 128, 128, 0.05);
+  opacity: 0.8;
+}
+
+.tz-stepper-btn.active {
+  background-color: rgba(128, 128, 128, 0.1);
+  opacity: 1;
+  font-weight: 700;
+}
+
+.tz-stepper-text {
+  flex-grow: 1;
+}
+
+/* --- ИНДИКАТОРЫ НА КРАЮ БЛОКА --- */
+.tz-stepper-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .desktop-indicator {
+    display: flex;
+    left: 16px;
+  }
+
+  /* Синхронный сдвиг с линией */
+  .mobile-indicator {
+    display: none;
+  }
+
+  .tz-stepper-text {
+    text-align: left;
+    padding-left: 3.5rem;
+  }
+
+  /* Увеличили отступ текста, чтобы не наезжал на точку */
+}
+
+@media (max-width: 767px) {
+  .desktop-indicator {
+    display: none;
+  }
+
+  .mobile-indicator {
+    display: flex;
+    right: 16px;
+  }
+
+  /* Синхронный сдвиг с линией */
+  .tz-stepper-text {
+    text-align: right;
+    padding-right: 3.5rem;
+  }
+
+  /* Увеличили отступ */
+}
+
+/* Скрываем старые "огрызки" линий из React, так как теперь есть единая линия в псевдоэлементе */
+.tz-stepper-line {
+  display: none;
+}
+
+/* Точка активной секции */
+.tz-stepper-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--sidebar-bg);
+  /* Эффект прорези под цвет сайдбара для мобилок */
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media (min-width: 768px) {
+  .tz-stepper-dot {
+    /* Поскольку на десктопе у меню больше нет фона, точка должна "прорезать" основной фон страницы */
+    box-shadow: 0 0 0 5px var(--bg-color);
+  }
+}
+
+/* =========================================
+     6. ЭЛЕМЕНТЫ МОБИЛЬНОГО УПРАВЛЕНИЯ
+  ========================================= */
+.tz-mobile-menu-btn {
+  position: fixed;
+  top: 0.5rem;
+  right: 1.5rem;
+  /* Переместили вправо, так как кнопка НАЗАД теперь слева */
+  z-index: 50;
+  padding: 0.6rem;
+  background-color: transparent;
+  color: var(--accent);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .tz-mobile-menu-btn {
+    display: none;
+  }
+}
+
+.tz-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 30;
+}
+
+@media (min-width: 768px) {
+  .tz-mobile-overlay {
+    display: none;
+  }
+}
+
+/* =========================================
+     7. ВНУТРЕННИЕ БЛОКИ (КОМПОНЕНТЫ)
+  ========================================= */
+
+/* --- Текстовый блок --- */
+.tz-text-block {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: rgba(128, 128, 128, 0.05);
+  border: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.tz-text-title {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: var(--heading-secondary);
+  font-family: var(--font-h2);
+  font-size: 1.5rem;
+}
+
+.tz-text-content {
+  margin: 0;
+  line-height: 1.7;
+  opacity: 0.9;
+  font-family: var(--font-body);
+}
+
+/* --- Карусель изображений --- */
+.tz-carousel-desc {
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.tz-carousel-inner {
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: rgb(from var(--sidebar-bg) r g b / 10%);
+  
+  /* --- МАГИЯ АДАПТИВНОЙ ШИРИНЫ --- */
+  display: grid; /* Включаем грид, чтобы наложить картинки друг на друга */
+  place-items: center;
+  width: fit-content; /* Сжимаем контейнер по ширине контента */
+  max-width: 1000px; /* Максимальный лимит из твоей задачи */
+  margin: 0 auto; /* Центрируем саму карусель, если она меньше ширины экрана */
+}
+
+.tz-carousel-inner img {
+  /* Все картинки складываются в первую ячейку грида (одна на другую) */
+  grid-area: 1 / 1; 
+  
+  max-width: 100%;
+  max-height: 80vh; /* Защита: чтобы сильно вытянутые вертикально картинки не уходили за края экрана */
+  width: auto;
+  height: auto;
+  object-fit: contain; /* Сохраняет пропорции без обрезки */
+  
+  /* Прячем картинки (но они всё равно раздвигают невидимую сетку грида) */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px); /* Легкий сдвиг для анимации появления */
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Активная картинка плавно появляется */
+.tz-carousel-inner img.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  z-index: 1;
+}
+
+.tz-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  color: var(--text-main);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+
+  /* --- МАГИЯ ИДЕАЛЬНОГО КРУГА --- */
+  padding: 0;
+  /* Убираем паддинги, они нам больше не нужны */
+  width: 32px;
+  /* Задаем жесткий размер (можешь поменять на 32px или 40px) */
+  height: 32px;
+  /* Ширина и высота ОБЯЗАТЕЛЬНО должны быть одинаковыми! */
+  display: flex;
+  /* Включаем флекс, чтобы выровнять иконку */
+  align-items: center;
+  /* Центрируем по вертикали */
+  justify-content: center;
+  /* Центрируем по горизонтали */
+  transition: background-color 0.3s ease;
+  /* Плавный ховер */
+}
+
+.tz-carousel-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tz-carousel-btn:hover {
+  background-color: rgb(from var(--sidebar-bg) r g b / 80%);
+}
+
+.tz-carousel-prev {
+  left: 1rem;
+}
+
+.tz-carousel-next {
+  right: 1rem;
+}
+
+.tz-carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 40%);
+  padding: 0.4rem 0.7rem;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+.tz-carousel-dot {
+  /* --- МАГИЯ ИДЕАЛЬНОГО КРУГА ДЛЯ ТОЧЕК --- */
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  /* Обязательно обнуляем встроенные отступы кнопок */
+  flex-shrink: 0;
+  /* Запрещаем Flexbox'у сплющивать эти элементы! */
+
+  background-color: rgb(from var(--text-main) r g b / 40%);
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  /* Плавное увеличение */
+}
+
+.tz-carousel-dot.active {
+  background-color: var(--accent);
+  transform: scale(1.3);
+  /* Чуть больше для выразительности */
+}
+
+.tz-download-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 40%);
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 20;
+}
+
+.tz-download-btn:hover {
+  background-color: var(--sidebar-bg);
+}
+
+.tz-carousel-caption {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+
+  .tz-carousel-btn,
+  .tz-download-btn {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .tz-carousel-inner:hover .tz-carousel-btn,
+  .tz-carousel-inner:hover .tz-download-btn {
+    opacity: 1;
+  }
+
+  .tz-download-text {
+    display: inline;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 767px) {
+  .tz-download-text {
+    display: none;
+  }
+}
+
+/* --- Интерактивная Палитра --- */
+.tz-palette-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.tz-palette-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tz-palette-tab {
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.1);
+  background-color: rgba(128, 128, 128, 0.05);
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tz-palette-tab.active {
+  background-color: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+.tz-palette-img {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tz-palette-img img {
+  width: 100%;
+  display: block;
+}
+
+.tz-color-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tz-color-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tz-color-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tz-color-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--sidebar-bg);
+  border: 1px solid rgba(128, 128, 128, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.tz-color-card:hover {
+  transform: translateY(-4px);
+}
+
+.tz-color-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.tz-color-info {
+  flex-grow: 1;
+}
+
+.tz-color-name {
+  margin: 0;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.tz-color-hex {
+  margin: 0.25rem 0 0 0;
+  font-family: monospace;
+  color: var(--accent);
+}
