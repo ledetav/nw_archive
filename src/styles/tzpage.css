@@ -499,6 +499,14 @@
   outline-offset: 2px;
 }
 
+.tz-carousel-inner.has-multiple {
+  cursor: grab;
+}
+
+.tz-carousel-inner.has-multiple:active {
+  cursor: grabbing;
+}
+
 .tz-carousel-inner img {
   /* Все картинки складываются в первую ячейку грида (одна на другую) */
   grid-area: 1 / 1; 
@@ -566,6 +574,12 @@
   background-color: rgb(from var(--sidebar-bg) r g b / 80%);
 }
 
+.tz-carousel-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
 .tz-carousel-prev {
   left: 1rem;
 }
@@ -602,6 +616,11 @@
   cursor: pointer;
   transition: transform 0.3s ease, background-color 0.3s ease;
   /* Плавное увеличение */
+}
+
+.tz-carousel-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .tz-carousel-dot.active {

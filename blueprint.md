@@ -141,11 +141,11 @@
    - Второй коммит: аудит, полировка обработки жестов и финализация.
 
 ### Шаги реализации
-- [ ] Добавить обработчики `onTouchStart`, `onTouchMove`, `onTouchEnd` в `src/components/blocks/ImageCarousel.jsx`.
-- [ ] В `src/styles/tzpage.css` настроить `touch-action: pan-y` и стили интерактивности карусели.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит (`feat: add touch swipe support to ImageCarousel`).
-- [ ] Провести аудит поведения на мобильных экранах, проверить взаимодействие со стрелками, точками и кнопкой скачивания.
-- [ ] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: ...`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить обработчики `onTouchStart`, `onTouchMove`, `onTouchEnd` в `src/components/blocks/ImageCarousel.jsx`.
+- [x] В `src/styles/tzpage.css` настроить `touch-action: pan-y` и стили интерактивности карусели.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит (`feat: add touch swipe support to ImageCarousel`).
+- [x] Провести аудит поведения на мобильных экранах, проверить взаимодействие со стрелками, точками и кнопкой скачивания (добавлена защита от мультитач-жестов, обработка `touchcancel`, клавиатурная навигация стрелками и `focus-visible`).
+- [x] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: polish multi-touch handling, touchcancel, and carousel focus styles`).
+- [x] Актуализировать статус в `blueprint.md`.
 

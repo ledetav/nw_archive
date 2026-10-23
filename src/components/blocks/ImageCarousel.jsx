@@ -42,7 +42,11 @@ export const ImageCarousel = ({ images, description }) => {
 
   // Обработчики сенсорных жестов (Touch Swipes)
   const handleTouchStart = (e) => {
-    if (images.length <= 1) return;
+    // Игнорируем мультитач жесты (например, зум двумя пальцами)
+    if (images.length <= 1 || e.touches.length > 1) {
+      isSwiping.current = false;
+      return;
+    }
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
     touchEndX.current = e.touches[0].clientX;
@@ -51,7 +55,7 @@ export const ImageCarousel = ({ images, description }) => {
   };
 
   const handleTouchMove = (e) => {
-    if (!isSwiping.current || images.length <= 1) return;
+    if (!isSwiping.current || images.length <= 1 || e.touches.length > 1) return;
     touchEndX.current = e.touches[0].clientX;
     touchEndY.current = e.touches[0].clientY;
   };
@@ -73,6 +77,10 @@ export const ImageCarousel = ({ images, description }) => {
         prevSlide();
       }
     }
+  };
+
+  const handleTouchCancel = () => {
+    isSwiping.current = false;
   };
 
   // Навигация с клавиатуры стрелками влево / вправо при фокусе
@@ -97,21 +105,23 @@ export const ImageCarousel = ({ images, description }) => {
 
   // Проверяем, меньше ли ширина текущей картинки 500px
   const isCurrentSmall = imageWidths[currentIndex] !== undefined && imageWidths[currentIndex] < 500;
+  const hasMultiple = images.length > 1;
 
   return (
     <div className="tz-carousel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       {description && <p className="tz-carousel-desc" style={{ width: '100%' }}>{description}</p>}
       
       <div 
-        className="tz-carousel-inner"
+        className={`tz-carousel-inner ${hasMultiple ? 'has-multiple' : ''}`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
         onKeyDown={handleKeyDown}
-        tabIndex={images.length > 1 ? 0 : undefined}
-        role={images.length > 1 ? 'region' : undefined}
+        tabIndex={hasMultiple ? 0 : undefined}
+        role={hasMultiple ? 'region' : undefined}
         aria-roledescription="карусель"
-        aria-label="Галерея изображений"
+        aria-label="Галерея изображений. Используйте свайпы или стрелки для навигации"
       >
         {images.map((img, idx) => (
           <img 
