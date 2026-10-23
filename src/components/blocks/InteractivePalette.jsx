@@ -11,6 +11,7 @@ const CheckIcon = () => (
     strokeLinecap="round" 
     strokeLinejoin="round" 
     aria-hidden="true"
+    style={{ flexShrink: 0 }}
   >
     <polyline points="20 6 9 17 4 12" />
   </svg>
@@ -21,6 +22,7 @@ export const InteractivePalette = ({ palettes, description }) => {
   const [copiedHex, setCopiedHex] = useState(null);
   const timeoutRef = useRef(null);
 
+  // Сброс таймера при размонтировании
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
@@ -29,16 +31,25 @@ export const InteractivePalette = ({ palettes, description }) => {
     };
   }, []);
 
+  const handleTabChange = (idx) => {
+    setCurrentIndex(idx);
+    setCopiedHex(null);
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+  };
+
   if (!palettes || palettes.length === 0) return null;
   const currentPalette = palettes[currentIndex];
 
   const handleCopy = async (hex) => {
+    const formattedHex = hex.toUpperCase();
     let success = false;
 
     // 1. Попытка скопировать через современный асинхронный navigator.clipboard API
     try {
       if (navigator?.clipboard?.writeText) {
-        await navigator.clipboard.writeText(hex);
+        await navigator.clipboard.writeText(formattedHex);
         success = true;
       }
     } catch (clipboardErr) {
@@ -49,7 +60,7 @@ export const InteractivePalette = ({ palettes, description }) => {
     if (!success) {
       try {
         const textArea = document.createElement('textarea');
-        textArea.value = hex;
+        textArea.value = formattedHex;
         textArea.style.position = 'fixed';
         textArea.style.left = '-9999px';
         textArea.style.top = '0';
@@ -64,7 +75,7 @@ export const InteractivePalette = ({ palettes, description }) => {
     }
 
     if (success) {
-      setCopiedHex(hex);
+      setCopiedHex(formattedHex);
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
@@ -83,7 +94,7 @@ export const InteractivePalette = ({ palettes, description }) => {
           {palettes.map((p, idx) => (
             <button
               key={idx}
-              onClick={() => setCurrentIndex(idx)}
+              onClick={() => handleTabChange(idx)}
               className={`tz-palette-tab ${idx === currentIndex ? 'active' : ''}`}
             >
               Схема {idx + 1}
@@ -98,9 +109,10 @@ export const InteractivePalette = ({ palettes, description }) => {
         </div>
       )}
 
-      <div className="tz-color-grid">
+      <div className="tz-color-grid" role="region" aria-label="Палитра цветов">
         {currentPalette.colors.map((color, idx) => {
-          const isCopied = copiedHex === color.hex;
+          const formattedHex = color.hex.toUpperCase();
+          const isCopied = copiedHex === formattedHex;
           return (
             <div 
               key={idx}
@@ -113,9 +125,10 @@ export const InteractivePalette = ({ palettes, description }) => {
               }}
               role="button"
               tabIndex={0}
+              aria-pressed={isCopied}
               className={`tz-color-card ${isCopied ? 'copied' : ''}`}
               title="Нажмите, чтобы скопировать HEX-код"
-              aria-label={`Цвет ${color.name}, код ${color.hex}. Нажмите, чтобы скопировать`}
+              aria-label={`Цвет ${color.name}, код ${formattedHex}. ${isCopied ? 'Скопировано в буфер обмена' : 'Нажмите, чтобы скопировать'}`}
             >
               <div 
                 className="tz-color-circle" 
@@ -123,14 +136,14 @@ export const InteractivePalette = ({ palettes, description }) => {
               />
               <div className="tz-color-info">
                 <p className="tz-color-name">{color.name}</p>
-                <p className="tz-color-hex">
+                <p className="tz-color-hex" aria-live="polite">
                   {isCopied ? (
                     <span className="tz-copied-badge">
                       <CheckIcon />
                       СКОПИРОВАНО!
                     </span>
                   ) : (
-                    color.hex.toUpperCase()
+                    formattedHex
                   )}
                 </p>
               </div>

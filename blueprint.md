@@ -86,11 +86,11 @@
    - Второй коммит: аудит, устранение недочётов и финализация.
 
 ### Шаги реализации
-- [ ] Обновить `src/components/blocks/InteractivePalette.jsx`: асинхронный `handleCopy`, `navigator.clipboard.writeText`, таймер через `useRef`, клавиатурная доступность и иконка.
-- [ ] Обновить `src/styles/tzpage.css`: анимация бейджа `.tz-copied-badge`, стили `.tz-color-card.copied` и `:focus-visible`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и сборку (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: migrate palette copying to navigator.clipboard API`).
-- [ ] Провести аудит поведения, таймингов и доступности.
-- [ ] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: ...`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `src/components/blocks/InteractivePalette.jsx`: асинхронный `handleCopy`, `navigator.clipboard.writeText`, таймер через `useRef`, клавиатурная доступность и иконка.
+- [x] Обновить `src/styles/tzpage.css`: анимация бейджа `.tz-copied-badge`, стили `.tz-color-card.copied`, `:focus-visible` и `:active`.
+- [x] Проверить линтер (`npm.cmd run lint`) и сборку (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: migrate palette copying to navigator.clipboard API`).
+- [x] Провести аудит поведения, таймингов и доступности (выявлен и устранён React 19 lint warning с `setState` в `useEffect`, добавлена нормализация HEX в uppercase, обработка смены табов).
+- [x] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: polish palette clipboard error handling, tab state reset, and active styles`).
+- [x] Актуализировать статус в `blueprint.md`.
 

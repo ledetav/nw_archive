@@ -658,9 +658,19 @@
   user-select: none;
 }
 
-.tz-color-card:hover {
-  transform: translateY(-4px);
-  border-color: rgb(from var(--accent) r g b / 30%);
+@media (hover: hover) {
+  .tz-color-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(from var(--accent) r g b / 30%);
+  }
+
+  .tz-color-card:hover .tz-color-circle {
+    transform: scale(1.04);
+  }
+}
+
+.tz-color-card:active {
+  transform: scale(0.98);
 }
 
 .tz-color-card:focus-visible {
@@ -681,10 +691,6 @@
   border: 2px solid rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
   transition: transform 0.2s ease;
-}
-
-.tz-color-card:hover .tz-color-circle {
-  transform: scale(1.04);
 }
 
 .tz-color-info {
