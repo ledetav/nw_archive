@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { linkifyText } from '../../utils/linkify';
 
-// Иконки поддерживаемых платформ
+// --- ИКОНКИ ПОДДЕРЖИВАЕМЫХ ПЛАТФОРМ И ТИПОВ ССЫЛОК ---
+
 const VkIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12.785 16.244s.344-.038.52-.229c.162-.175.156-.505.156-.505s-.023-1.543.694-1.77c.706-.223 1.614 1.492 2.576 2.152.728.5 1.28.39 1.28.39l2.571-.036s1.345-.083.707-1.141c-.053-.087-.375-.788-1.929-2.23-1.626-1.509-1.408-1.265.55-3.876 1.193-1.59 1.67-2.56 1.521-2.975-.142-.396-1.02-.291-1.02-.291l-2.895.018s-.215-.029-.374.066c-.155.093-.255.31-.255.31s-.461 1.226-1.076 2.27c-1.298 2.203-1.817 2.32-2.029 2.183-.493-.318-.37-1.28-.37-1.962 0-2.133.324-3.023-.63-3.253-.316-.076-.549-.126-1.358-.134-1.038-.01-1.916.005-2.414.248-.332.162-.588.524-.432.545.193.026.63.118.862.433.3.407.289 1.32.289 1.32s.172 2.51-.402 2.823c-.394.215-.935-.224-2.096-2.223-.594-1.023-1.045-2.153-1.045-2.153s-.086-.212-.24-.326c-.187-.138-.448-.182-.448-.182l-2.75.018s-.413.012-.565.191c-.134.159-.011.488-.011.488s2.153 5.037 4.591 7.577c2.237 2.33 4.779 2.176 4.779 2.176h1.15z" />
@@ -19,6 +21,42 @@ const DiscordIcon = () => (
   </svg>
 );
 
+const DocIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="16" y1="13" x2="8" y2="13" />
+    <line x1="16" y1="17" x2="8" y2="17" />
+    <polyline points="10 9 9 9 8 9" />
+  </svg>
+);
+
+const BookIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+  </svg>
+);
+
+const UserIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const ArtstationIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.332h13.456l-2.69-4.837H0zm24-.529c-.04-.15-.1-.295-.183-.43L14.773 1.444a2.43 2.43 0 0 0-2.158-1.344 2.432 2.432 0 0 0-2.16 1.346L8.85 4.303l11.026 19.068 2.37-4.116c.552-.958.46-2.028-.246-2.061zM11.758 9.516L7.09 17.585h9.336l-4.668-8.069z" />
+  </svg>
+);
+
+const GithubIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+  </svg>
+);
+
 const GlobeIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="10" />
@@ -34,16 +72,126 @@ const ExternalArrowIcon = () => (
   </svg>
 );
 
-function getPlatformIcon(url = '') {
-  const lowerUrl = url.toLowerCase();
+const CopyIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+// Функция копирования в буфер обмена с безопасным fallback
+const copyToClipboard = async (text) => {
+  if (navigator?.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  const successful = document.execCommand('copy');
+  document.body.removeChild(textarea);
+  if (!successful) throw new Error('Fallback copy failed');
+  return true;
+};
+
+// Функция определения ситуативной иконки
+function getSituationalIcon(rawItem, url = '', showIcons = true) {
+  if (!showIcons) return null;
+
+  if (typeof rawItem === 'object' && rawItem !== null) {
+    if (rawItem.icon === false || rawItem.icon === 'none' || rawItem.icon === null || rawItem.showIcon === false) {
+      return null;
+    }
+    if (rawItem.avatar) {
+      return <img src={rawItem.avatar} alt="" className="tz-link-avatar-img" />;
+    }
+    if (typeof rawItem.icon === 'string') {
+      const key = rawItem.icon.trim().toLowerCase();
+      if (key.startsWith('http') || key.startsWith('/') || key.includes('.')) {
+        return <img src={rawItem.icon} alt="" className="tz-link-avatar-img" />;
+      }
+      if (['doc', 'lore', 'document', 'file', 'text', 'article'].includes(key)) return <DocIcon />;
+      if (['book', 'wiki', 'notion', 'sheets'].includes(key)) return <BookIcon />;
+      if (['user', 'person', 'author', 'artist', 'profile', 'contact', 'human'].includes(key)) return <UserIcon />;
+      if (['vk', 'vkontakte'].includes(key)) return <VkIcon />;
+      if (['tg', 'telegram', 't.me'].includes(key)) return <TelegramIcon />;
+      if (['discord'].includes(key)) return <DiscordIcon />;
+      if (['artstation'].includes(key)) return <ArtstationIcon />;
+      if (['github'].includes(key)) return <GithubIcon />;
+      if (['globe', 'web', 'link'].includes(key)) return <GlobeIcon />;
+    }
+  }
+
+  const lowerUrl = (url || '').toLowerCase();
   if (lowerUrl.includes('vk.com') || lowerUrl.includes('vkontakte')) return <VkIcon />;
   if (lowerUrl.includes('t.me') || lowerUrl.includes('telegram')) return <TelegramIcon />;
   if (lowerUrl.includes('discord.')) return <DiscordIcon />;
-  return <GlobeIcon />;
+  if (lowerUrl.includes('artstation.com')) return <ArtstationIcon />;
+  if (lowerUrl.includes('github.com')) return <GithubIcon />;
+  if (
+    lowerUrl.includes('docs.google.com') ||
+    lowerUrl.includes('notion.so') ||
+    lowerUrl.includes('notion.site') ||
+    lowerUrl.includes('teletype.in') ||
+    lowerUrl.includes('drive.google.com') ||
+    lowerUrl.includes('yadi.sk') ||
+    lowerUrl.includes('disk.yandex') ||
+    lowerUrl.includes('.pdf') ||
+    lowerUrl.includes('lore') ||
+    lowerUrl.includes('wiki') ||
+    lowerUrl.includes('fandom.com')
+  ) {
+    return <DocIcon />;
+  }
+
+  // Если ссылки нет, но указан id или badge/role -> карточка персоны
+  if (!url && typeof rawItem === 'object' && rawItem !== null && (rawItem.id || rawItem.role || rawItem.badge)) {
+    return <UserIcon />;
+  }
+
+  if (url) return <GlobeIcon />;
+  return <UserIcon />;
 }
 
-export const LinksBlock = ({ title, description, items = [], layout = 'grid' }) => {
+// Укорачиваем URL для чистого отображения
+function formatUrl(url = '') {
+  try {
+    return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  } catch {
+    return url;
+  }
+}
+
+export const LinksBlock = ({ title, description, items = [], layout = 'grid', showIcons = true }) => {
+  const [copiedId, setCopiedId] = useState(null);
+
   if (!items || items.length === 0) return null;
+
+  const handleCopyId = async (e, id) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!id) return;
+    const strId = String(id).trim();
+    try {
+      await copyToClipboard(strId);
+      setCopiedId(strId);
+      setTimeout(() => {
+        setCopiedId((prev) => (prev === strId ? null : prev));
+      }, 2000);
+    } catch (err) {
+      console.error('Ошибка копирования ID:', err);
+    }
+  };
 
   return (
     <div className="tz-links-block">
@@ -52,64 +200,105 @@ export const LinksBlock = ({ title, description, items = [], layout = 'grid' }) 
 
       <div className={`tz-links-container tz-links-${layout}`}>
         {items.map((rawItem, idx) => {
-          // Нормализуем данные: поддерживаем как простые строки URL, так и подробные объекты
           const isString = typeof rawItem === 'string';
           const url = isString ? rawItem : (rawItem.url || rawItem.link || rawItem.href || '');
           const badge = !isString ? (rawItem.badge || rawItem.tag || rawItem.role) : null;
-          
-          let displayTitle = !isString ? (rawItem.title || rawItem.name || rawItem.label) : rawItem;
-          let subtitle = !isString ? (rawItem.subtitle || (rawItem.id ? `ID: ${rawItem.id}` : null) || rawItem.desc || rawItem.note) : null;
+          const hasId = !isString && (rawItem.id !== undefined && rawItem.id !== null && String(rawItem.id).trim() !== '');
+          const strId = hasId ? String(rawItem.id).trim() : null;
 
-          // Устраняем дублирование, если title и id совпадают
-          if (!displayTitle && !isString && rawItem.id) {
-            displayTitle = `ID: ${rawItem.id}`;
-            subtitle = null;
-          } else if (!isString && rawItem.id && displayTitle === String(rawItem.id)) {
-            displayTitle = `ID: ${rawItem.id}`;
-            subtitle = null;
-          } else if (!displayTitle) {
-            displayTitle = url;
+          let displayTitle = !isString ? (rawItem.title || rawItem.name || rawItem.label) : rawItem;
+          let subtitle = !isString ? (rawItem.subtitle || rawItem.desc || rawItem.note || rawItem.description) : null;
+
+          // Если title совпадает с id или отсутствует, формируем аккуратный заголовок
+          if (!displayTitle && hasId) {
+            displayTitle = `ID: ${strId}`;
+          } else if (!displayTitle && url) {
+            displayTitle = formatUrl(url);
           }
 
-          const CardTag = url ? 'a' : 'div';
-          const cardProps = url
-            ? {
-                href: url,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                title: `Перейти: ${displayTitle}`,
-              }
-            : {};
+          // Если title и id идентичны, в заголовке показываем `ID: ${strId}`, чтобы не дублировать
+          const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}`);
+          if (isTitleSameAsId) {
+            displayTitle = `ID: ${strId}`;
+          }
+
+          const iconNode = getSituationalIcon(rawItem, url, showIcons);
+          const hasUrl = Boolean(url);
+          const isCopied = hasId && copiedId === strId;
 
           return (
-            <CardTag
+            <div
               key={idx}
-              {...cardProps}
-              className={`tz-link-card ${!url ? 'no-url' : ''}`}
+              className={`tz-link-card ${!hasUrl ? 'no-url' : ''} ${!iconNode ? 'has-no-icon' : ''}`}
             >
-              <div className="tz-link-icon-wrapper">
-                {getPlatformIcon(url)}
-              </div>
+              {/* Растянутая нативная ссылка на всю площадь карточки (Stretched link) */}
+              {hasUrl && (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tz-link-stretched-anchor"
+                  aria-label={`Перейти: ${displayTitle || url}`}
+                  title={`Перейти: ${displayTitle || url}`}
+                />
+              )}
 
+              {/* Ситуативная иконка (скрывается при icon: false) */}
+              {iconNode && (
+                <div className="tz-link-icon-wrapper" aria-hidden="true">
+                  {iconNode}
+                </div>
+              )}
+
+              {/* Текстовый контент карточки */}
               <div className="tz-link-content">
                 <div className="tz-link-header">
-                  <span className="tz-link-title">{displayTitle}</span>
+                  {displayTitle && <span className="tz-link-title">{displayTitle}</span>}
                   {badge && <span className="tz-link-badge">{badge}</span>}
                 </div>
-                {subtitle && <span className="tz-link-subtitle">{subtitle}</span>}
-                {url && <span className="tz-link-url">{url}</span>}
+
+                {subtitle && (
+                  <span className="tz-link-subtitle">
+                    {linkifyText(subtitle)}
+                  </span>
+                )}
+
+                {/* Интерактивная плашка с ID и кнопкой копирования */}
+                {hasId && (
+                  <div className="tz-link-id-container">
+                    <button
+                      type="button"
+                      className={`tz-link-id-badge ${isCopied ? 'copied' : ''}`}
+                      onClick={(e) => handleCopyId(e, strId)}
+                      title={isCopied ? 'ID скопирован в буфер обмена!' : `Нажмите, чтобы скопировать ID: ${strId}`}
+                      aria-label={isCopied ? 'ID скопирован' : `Скопировать ID: ${strId}`}
+                    >
+                      <span className="tz-link-id-label">ID:</span>
+                      <span className="tz-link-id-val">{strId}</span>
+                      <span className="tz-link-copy-icon">
+                        {isCopied ? <CheckIcon /> : <CopyIcon />}
+                      </span>
+                      {isCopied && <span className="tz-link-copied-text">Скопировано!</span>}
+                    </button>
+                  </div>
+                )}
+
+                {/* Адрес ссылки (показываем для лордоков или внешних ресурсов, когда нет ID или если это явный URL) */}
+                {hasUrl && (!hasId || isTitleSameAsId) && (
+                  <span className="tz-link-url">{formatUrl(url)}</span>
+                )}
               </div>
 
-              {url && (
-                <div className="tz-link-action">
+              {/* Внешняя стрелка перехода (только при наличии URL) */}
+              {hasUrl && (
+                <div className="tz-link-action" aria-hidden="true">
                   <ExternalArrowIcon />
                 </div>
               )}
-            </CardTag>
+            </div>
           );
         })}
       </div>
     </div>
   );
 };
-
