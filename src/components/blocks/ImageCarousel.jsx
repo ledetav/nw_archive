@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
-// Иконки (можно вынести в отдельный файл, если захочешь)
+// Иконки
 const DownloadIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
     <polyline points="7 10 12 15 17 10" />
     <line x1="12" y1="15" x2="12" y2="3" />
@@ -10,13 +10,13 @@ const DownloadIcon = () => (
 );
 
 const ChevronLeft = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <polyline points="15 18 9 12 15 6" />
   </svg>
 );
 
 const ChevronRight = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <polyline points="9 18 15 12 9 6" />
   </svg>
 );
@@ -26,36 +26,101 @@ export const ImageCarousel = ({ images, description }) => {
   // Состояние для хранения ширины загруженных картинок (индекс -> ширина)
   const [imageWidths, setImageWidths] = useState({});
 
+  // Рефы для отслеживания координат сенсорного свайпа
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const touchEndX = useRef(0);
+  const touchEndY = useRef(0);
+  const isSwiping = useRef(false);
+
+  const minSwipeDistance = 45; // Порог расстояния в пикселях
+
+  if (!images || images.length === 0) return null;
+
   const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % images.length);
   const prevSlide = () => setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+
+  // Обработчики сенсорных жестов (Touch Swipes)
+  const handleTouchStart = (e) => {
+    if (images.length <= 1) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    touchEndX.current = e.touches[0].clientX;
+    touchEndY.current = e.touches[0].clientY;
+    isSwiping.current = true;
+  };
+
+  const handleTouchMove = (e) => {
+    if (!isSwiping.current || images.length <= 1) return;
+    touchEndX.current = e.touches[0].clientX;
+    touchEndY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = () => {
+    if (!isSwiping.current || images.length <= 1) return;
+    isSwiping.current = false;
+
+    const deltaX = touchStartX.current - touchEndX.current;
+    const deltaY = touchStartY.current - touchEndY.current;
+
+    // Свайп срабатывает только если горизонтальное движение явно преобладает над вертикальным
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
+      if (deltaX > 0) {
+        // Движение пальцем влево -> следующий слайд
+        nextSlide();
+      } else {
+        // Движение пальцем вправо -> предыдущий слайд
+        prevSlide();
+      }
+    }
+  };
+
+  // Навигация с клавиатуры стрелками влево / вправо при фокусе
+  const handleKeyDown = (e) => {
+    if (images.length <= 1) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextSlide();
+    }
+  };
 
   // Функция срабатывает, когда картинка загрузилась в браузер
   const handleImageLoad = (idx, e) => {
     setImageWidths((prev) => ({
       ...prev,
-      [idx]: e.target.naturalWidth, // Сохраняем реальную ширину в пикселях
+      [idx]: e.target.naturalWidth,
     }));
   };
 
-  if (!images || images.length === 0) return null;
-
   // Проверяем, меньше ли ширина текущей картинки 500px
-  // (если она еще не загрузилась, считаем ее большой по умолчанию)
   const isCurrentSmall = imageWidths[currentIndex] !== undefined && imageWidths[currentIndex] < 500;
 
   return (
     <div className="tz-carousel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       {description && <p className="tz-carousel-desc" style={{ width: '100%' }}>{description}</p>}
       
-      <div className="tz-carousel-inner">
-        
+      <div 
+        className="tz-carousel-inner"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onKeyDown={handleKeyDown}
+        tabIndex={images.length > 1 ? 0 : undefined}
+        role={images.length > 1 ? 'region' : undefined}
+        aria-roledescription="карусель"
+        aria-label="Галерея изображений"
+      >
         {images.map((img, idx) => (
           <img 
             key={idx}
             src={img.url} 
-            alt={img.caption || 'Референс'} 
+            alt={img.caption || `Изображение ${idx + 1}`} 
             className={idx === currentIndex ? 'active' : ''}
-            onLoad={(e) => handleImageLoad(idx, e)} // Слушаем событие загрузки
+            onLoad={(e) => handleImageLoad(idx, e)}
+            draggable="false"
           />
         ))}
 
@@ -65,30 +130,43 @@ export const ImageCarousel = ({ images, description }) => {
             download
             target="_blank"
             rel="noopener noreferrer"
-            // Добавляем специальный класс, если картинка маленькая
             className={`tz-download-btn ${isCurrentSmall ? 'icon-only' : ''}`}
             title="Скачать оригинал"
+            aria-label="Скачать оригинальное изображение"
           >
             <DownloadIcon />
-            {/* Рендерим текст только если картинка большая */}
             {!isCurrentSmall && <span className="tz-download-text">СКАЧАТЬ</span>}
           </a>
         )}
 
         {images.length > 1 && (
           <>
-            <button onClick={prevSlide} className="tz-carousel-btn tz-carousel-prev">
+            <button 
+              onClick={prevSlide} 
+              className="tz-carousel-btn tz-carousel-prev"
+              title="Предыдущий слайд"
+              aria-label="Предыдущий слайд"
+            >
               <ChevronLeft />
             </button>
-            <button onClick={nextSlide} className="tz-carousel-btn tz-carousel-next">
+            <button 
+              onClick={nextSlide} 
+              className="tz-carousel-btn tz-carousel-next"
+              title="Следующий слайд"
+              aria-label="Следующий слайд"
+            >
               <ChevronRight />
             </button>
-            <div className="tz-carousel-dots">
+            <div className="tz-carousel-dots" role="tablist" aria-label="Слайды карусели">
               {images.map((_, idx) => (
                 <button 
                   key={idx}
                   onClick={() => setCurrentIndex(idx)}
                   className={`tz-carousel-dot ${idx === currentIndex ? 'active' : ''}`}
+                  title={`Перейти к слайду ${idx + 1}`}
+                  aria-label={`Перейти к слайду ${idx + 1}`}
+                  aria-selected={idx === currentIndex}
+                  role="tab"
                 />
               ))}
             </div>
