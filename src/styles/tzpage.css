@@ -534,6 +534,7 @@
   pointer-events: auto;
   transform: translateY(0);
   z-index: 1;
+  cursor: zoom-in;
 }
 
 .tz-carousel-btn {
@@ -648,6 +649,41 @@
   background-color: var(--sidebar-bg);
 }
 
+.tz-zoom-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 40%);
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 20;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.tz-zoom-btn:hover {
+  background-color: var(--sidebar-bg);
+  transform: scale(1.02);
+}
+
+.tz-zoom-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.tz-zoom-btn-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .tz-carousel-caption {
   text-align: center;
   margin-top: 1rem;
@@ -659,17 +695,20 @@
 @media (min-width: 768px) {
 
   .tz-carousel-btn,
-  .tz-download-btn {
+  .tz-download-btn,
+  .tz-zoom-btn {
     opacity: 0;
     transition: opacity 0.3s;
   }
 
   .tz-carousel-inner:hover .tz-carousel-btn,
-  .tz-carousel-inner:hover .tz-download-btn {
+  .tz-carousel-inner:hover .tz-download-btn,
+  .tz-carousel-inner:hover .tz-zoom-btn {
     opacity: 1;
   }
 
-  .tz-download-text {
+  .tz-download-text,
+  .tz-zoom-btn-text {
     display: inline;
     font-size: 0.875rem;
     font-weight: 600;
@@ -677,8 +716,14 @@
 }
 
 @media (max-width: 767px) {
-  .tz-download-text {
+  .tz-download-text,
+  .tz-zoom-btn-text {
     display: none;
+  }
+
+  .tz-zoom-btn {
+    padding: 0.6rem;
+    border-radius: 50%;
   }
 }
 
@@ -1026,4 +1071,261 @@
     font-size: 0.875rem;
   }
 }
+
+/* =========================================
+     8. ПОЛНОЭКРАННЫЙ ПРОСМОТР АРТОВ (LIGHTBOX)
+   ========================================= */
+
+@keyframes tzFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tzScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tz-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: rgba(6, 7, 10, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  touch-action: pan-y;
+  animation: tzFadeIn 0.22s ease-out forwards;
+}
+
+/* Верхняя панель */
+.tz-lightbox-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 30;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+
+.tz-lightbox-counter,
+.tz-lightbox-actions {
+  pointer-events: auto;
+}
+
+.tz-lightbox-counter {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tz-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tz-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(8px);
+}
+
+.tz-lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.tz-lightbox-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tz-lightbox-btn.tz-lightbox-close {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+.tz-lightbox-btn.tz-lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+}
+
+/* Центральная область */
+.tz-lightbox-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 64px 4.5rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tz-lightbox-image {
+  max-width: 100%;
+  max-height: calc(100vh - 130px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: tzScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: auto;
+}
+
+/* Стрелки навигации */
+.tz-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(18, 19, 24, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+  z-index: 25;
+}
+
+.tz-lightbox-nav:hover {
+  background: rgba(30, 32, 40, 0.95);
+  transform: translateY(-50%) scale(1.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tz-lightbox-nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tz-lightbox-prev {
+  left: 1.5rem;
+}
+
+.tz-lightbox-next {
+  right: 1.5rem;
+}
+
+/* Подпись под артом */
+.tz-lightbox-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.tz-lightbox-caption p {
+  margin: 0 auto;
+  max-width: 800px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+  .tz-lightbox-topbar {
+    height: 56px;
+    padding: 0 1rem;
+  }
+
+  .tz-lightbox-btn-text {
+    display: none;
+  }
+
+  .tz-lightbox-btn {
+    padding: 0.5rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    justify-content: center;
+  }
+
+  .tz-lightbox-content {
+    padding: 56px 0.5rem 50px 0.5rem;
+  }
+
+  .tz-lightbox-image {
+    max-height: calc(100vh - 110px);
+  }
+
+  .tz-lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tz-lightbox-prev {
+    left: 0.5rem;
+  }
+
+  .tz-lightbox-next {
+    right: 0.5rem;
+  }
+
+  .tz-lightbox-caption {
+    padding: 0.75rem 1rem;
+  }
+
+  .tz-lightbox-caption p {
+    font-size: 0.85rem;
+  }
+}
+
 

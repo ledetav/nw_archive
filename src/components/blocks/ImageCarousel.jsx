@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { Lightbox } from '../common/Lightbox';
 
 // Иконки
 const DownloadIcon = () => (
@@ -6,6 +7,15 @@ const DownloadIcon = () => (
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
     <polyline points="7 10 12 15 17 10" />
     <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+);
+
+const ExpandIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <line x1="21" y1="3" x2="14" y2="10" />
+    <line x1="3" y1="21" x2="10" y2="14" />
   </svg>
 );
 
@@ -23,6 +33,7 @@ const ChevronRight = () => (
 
 export const ImageCarousel = ({ images, description }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   // Состояние для хранения ширины загруженных картинок (индекс -> ширина)
   const [imageWidths, setImageWidths] = useState({});
 
@@ -70,10 +81,8 @@ export const ImageCarousel = ({ images, description }) => {
     // Свайп срабатывает только если горизонтальное движение явно преобладает над вертикальным
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
       if (deltaX > 0) {
-        // Движение пальцем влево -> следующий слайд
         nextSlide();
       } else {
-        // Движение пальцем вправо -> предыдущий слайд
         prevSlide();
       }
     }
@@ -121,7 +130,7 @@ export const ImageCarousel = ({ images, description }) => {
         tabIndex={hasMultiple ? 0 : undefined}
         role={hasMultiple ? 'region' : undefined}
         aria-roledescription="карусель"
-        aria-label="Галерея изображений. Используйте свайпы или стрелки для навигации"
+        aria-label="Галерея изображений. Нажмите на изображение для полноэкранного просмотра"
       >
         {images.map((img, idx) => (
           <img 
@@ -130,9 +139,23 @@ export const ImageCarousel = ({ images, description }) => {
             alt={img.caption || `Изображение ${idx + 1}`} 
             className={idx === currentIndex ? 'active' : ''}
             onLoad={(e) => handleImageLoad(idx, e)}
+            onClick={() => setIsLightboxOpen(true)}
+            title="Нажмите, чтобы открыть во весь экран"
             draggable="false"
           />
         ))}
+
+        {/* Кнопка открытия во весь экран */}
+        <button
+          type="button"
+          className="tz-zoom-btn"
+          onClick={() => setIsLightboxOpen(true)}
+          title="Открыть во весь экран"
+          aria-label="Открыть во весь экран"
+        >
+          <ExpandIcon />
+          <span className="tz-zoom-btn-text">Во весь экран</span>
+        </button>
 
         {images[currentIndex].downloadable && (
           <a 
@@ -149,7 +172,7 @@ export const ImageCarousel = ({ images, description }) => {
           </a>
         )}
 
-        {images.length > 1 && (
+        {hasMultiple && (
           <>
             <button 
               onClick={prevSlide} 
@@ -189,6 +212,15 @@ export const ImageCarousel = ({ images, description }) => {
           {images[currentIndex].caption}
         </p>
       )}
+
+      {/* Полноэкранный просмотр (Lightbox) */}
+      <Lightbox
+        isOpen={isLightboxOpen}
+        onClose={() => setIsLightboxOpen(false)}
+        images={images}
+        initialIndex={currentIndex}
+        onIndexChange={setCurrentIndex}
+      />
     </div>
   );
 };
