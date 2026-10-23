@@ -9,12 +9,26 @@ export function linkifyText(text) {
     if (part.match(/^https?:\/\//)) {
       let cleanUrl = part;
       let trailingPunct = '';
-      
+
       // Отделяем знаки препинания на конце ссылки (запятые, скобки, точки)
-      const trailingMatch = cleanUrl.match(/[.,;:!?)\]]+$/);
-      if (trailingMatch) {
-        trailingPunct = trailingMatch[0];
-        cleanUrl = cleanUrl.slice(0, -trailingPunct.length);
+      while (cleanUrl.length > 0) {
+        const lastChar = cleanUrl.slice(-1);
+        // Если это закрывающая круглая скобка, проверяем, сбалансирована ли она в URL
+        if (lastChar === ')') {
+          const openCount = (cleanUrl.match(/\(/g) || []).length;
+          const closeCount = (cleanUrl.match(/\)/g) || []).length;
+          if (closeCount > openCount) {
+            trailingPunct = lastChar + trailingPunct;
+            cleanUrl = cleanUrl.slice(0, -1);
+            continue;
+          }
+        }
+        if (/[.,;:!?\]]/.test(lastChar)) {
+          trailingPunct = lastChar + trailingPunct;
+          cleanUrl = cleanUrl.slice(0, -1);
+          continue;
+        }
+        break;
       }
 
       return (
