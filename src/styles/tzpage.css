@@ -29,15 +29,17 @@
   top: 0;
   z-index: 45;
   /* Поверх контента, но под мобильным меню */
-  background-color: var(--bg-color);
+  background-color: rgb(from var(--bg-color) r g b / 82%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   /* Фон нужен, чтобы текст не сливался при скролле */
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem 1.5rem;
   width: 100%;
-  border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 10%);
-  box-shadow: 0 4px 20px rgb(from var(--sidebar-bg) r g b / 5%);
+  border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 15%);
+  box-shadow: 0 4px 20px rgb(from var(--sidebar-bg) r g b / 6%);
 }
 
 .tz-back-link {

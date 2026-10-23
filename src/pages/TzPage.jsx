@@ -4,6 +4,7 @@ import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
 import { projectsData } from '../utils/loadProjects'; 
 import { ComponentMap } from '../utils/ComponentMap';
 import { MenuIcon } from '../components/layout/MenuIcon';
+import { resolveBackgroundStyles } from '../utils/background';
 import '../styles/tzpage.css'; 
 
 export function TzPage() {
@@ -68,9 +69,10 @@ export function TzPage() {
   }
 
   const { designSystem, title } = projectData;
+  const bgStyles = resolveBackgroundStyles(designSystem);
 
   const pageStyles = {
-    '--bg-color': designSystem.colors.background,
+    '--bg-color': bgStyles.bgColor,
     '--text-main': designSystem.colors.textMain,
     '--heading-main': designSystem.colors.headingMain,
     '--heading-secondary': designSystem.colors.headingSecondary,
@@ -83,6 +85,13 @@ export function TzPage() {
     '--size-h2': designSystem.typography?.h2?.fontSize || '2rem',
     '--font-body': designSystem.typography?.body?.fontFamily || 'sans-serif',
     '--size-body': designSystem.typography?.body?.fontSize || '1rem',
+
+    backgroundColor: bgStyles.backgroundColor,
+    backgroundImage: bgStyles.backgroundImage,
+    backgroundSize: bgStyles.backgroundSize,
+    backgroundPosition: bgStyles.backgroundPosition,
+    backgroundRepeat: bgStyles.backgroundRepeat,
+    backgroundAttachment: bgStyles.backgroundAttachment,
   };
 
   const handleMenuClick = (sectionId) => {
@@ -146,12 +155,12 @@ export function TzPage() {
           width: 12px;
         }
         ::-webkit-scrollbar-track {
-          background: ${designSystem.colors.background};
+          background: ${bgStyles.bgColor};
         }
         ::-webkit-scrollbar-thumb {
           background: ${designSystem.colors.accent};
           border-radius: 6px;
-          border: 3px solid ${designSystem.colors.background}; 
+          border: 3px solid ${bgStyles.bgColor}; 
         }
         ::-webkit-scrollbar-thumb:hover {
           background: ${designSystem.colors.headingSecondary};
@@ -160,7 +169,7 @@ export function TzPage() {
         /* Firefox */
         html {
           scrollbar-width: thin;
-          scrollbar-color: ${designSystem.colors.accent} ${designSystem.colors.background};
+          scrollbar-color: ${designSystem.colors.accent} ${bgStyles.bgColor};
         }
       `}</style>
       
@@ -173,7 +182,12 @@ export function TzPage() {
         
         <main className="tz-main-content">
           {activeSection && (
-            <div key={activeSectionId} id={activeSectionId} className="animate-fade-in-up">
+            <div 
+              key={activeSectionId} 
+              id={activeSectionId} 
+              className="animate-fade-in-up"
+              style={activeSection.background ? resolveBackgroundStyles({ background: activeSection.background, colors: designSystem.colors }) : undefined}
+            >
               <div className="tz-section-header">
                 <h2 className="tz-section-title">{activeSection.title || activeSection.menuTitle}</h2>
                 <button
