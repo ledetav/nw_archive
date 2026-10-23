@@ -380,14 +380,14 @@
    - Второй коммит: полировка оформления, проверка лайтбокса для модельки и финализация.
 
 ### Шаги реализации
-- [ ] Разместить `modelka.png` и `poludenye_art.jpg` в `public/assets/gorizont_sobytiy/`.
-- [ ] Обновить секцию `character-info` в `src/data/gorizont_sobytiy.json` с модельки, концепт-арта, точной квенты и ссылки на лордок «Звезда по имени Солнце».
-- [ ] Обновить ссылки на лордок в блоке `owner-info`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит (`feat: add official Poludenye character lore, modelka, and lorebook link`).
-- [ ] Проверить корректность рендеринга карусели, модального окна Lightbox и скачивания оригинала модельки.
-- [ ] Зафиксировать второй коммит (`fix: polish Poludenye visual references and character text formatting`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Разместить `modelka.png` и `poludenye_art.jpg` в `public/assets/gorizont_sobytiy/`.
+- [x] Обновить секцию `character-info` в `src/data/gorizont_sobytiy.json` с модельки, концепт-арта, точной квенты и ссылки на лордок «Звезда по имени Солнце».
+- [x] Обновить ссылки на лордок в блоке `owner-info`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит (`feat: add official Poludenye character lore, modelka, and lorebook link`).
+- [x] Проверить корректность рендеринга карусели, модального окна Lightbox и скачивания оригинала модельки (проверено, моделька отображается кристально четко).
+- [x] Зафиксировать второй коммит (`fix: polish Poludenye visual references and character text formatting`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
