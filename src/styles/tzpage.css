@@ -72,10 +72,8 @@
 
 .tz-project-title {
   margin: 0;
-  font-family: var(--font-h2);
-  /* Поменяли на h2, так как это заголовок секции */
+  font-family: var(--font-h1);
   font-size: 1.25rem;
-  /* Сделали аккуратнее для шапки */
   font-weight: 700;
   color: var(--heading-main);
   line-height: 1.2;
@@ -83,7 +81,8 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  /* Троеточие, если текст не влезает */
+  text-align: center;
+  letter-spacing: -0.01em;
 }
 
 /* =========================================
@@ -121,8 +120,14 @@
 }
 
 .tz-section-title {
-  display: none;
-  /* Скрываем старый заголовок секции, так как он теперь в шапке */
+  display: block;
+  margin: 0 0 1.5rem 0;
+  font-family: var(--font-h1);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  color: var(--heading-main);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .tz-blocks {

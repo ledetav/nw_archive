@@ -98,9 +98,7 @@ export function TzPage() {
       
       <header className="tz-global-header">
         <Link to="/" className="tz-back-link" title="На главную">← На главную</Link>
-        <h1 className="tz-project-title">
-          {activeSection ? activeSection.menuTitle : title}
-        </h1>
+        <h1 className="tz-project-title">{title}</h1>
       </header>
 
       <div className="tz-layout-columns">
