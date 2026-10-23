@@ -18,8 +18,15 @@ export function TzPage() {
 
   const sections = projectData?.sections || [];
 
-  // Извлекаем id секции из URL hash (например, "#preferences" -> "preferences")
-  const rawHash = location.hash ? location.hash.replace(/^#/, '') : '';
+  // Извлекаем id секции из URL hash (с безопасным декодированием спецсимволов)
+  const rawHash = (() => {
+    try {
+      return decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    } catch {
+      return (location.hash || '').replace(/^#/, '');
+    }
+  })();
+
   const matchedSection = sections.find(
     (sec) => sec.id.toLowerCase() === rawHash.toLowerCase()
   );
@@ -86,7 +93,7 @@ export function TzPage() {
 
   const handleShareSection = async () => {
     if (!activeSection) return;
-    const shareUrl = `${window.location.origin}${location.pathname}#${activeSection.id}`;
+    const shareUrl = `${window.location.href.split('#')[0]}#${activeSection.id}`;
 
     // Если хэша не было в адресной строке, подставляем без перезагрузки
     if (location.hash !== `#${activeSection.id}`) {
@@ -216,8 +223,15 @@ export function TzPage() {
               const isActive = sec.id === activeSectionId;
               return (
                 <li key={sec.id} className="tz-stepper-item">
-                  <button
-                    onClick={() => handleMenuClick(sec.id)}
+                  <a
+                    href={`#${sec.id}`}
+                    onClick={(e) => {
+                      // Обычный клик левой кнопкой мыши без клавиш-модификаторов
+                      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        handleMenuClick(sec.id);
+                      }
+                    }}
                     className={`tz-stepper-btn ${isActive ? 'active' : ''}`}
                     title={`Раздел: ${sec.menuTitle} (#${sec.id})`}
                     aria-current={isActive ? 'true' : undefined}
@@ -233,7 +247,7 @@ export function TzPage() {
                       <div className="tz-stepper-line"></div>
                       {isActive && <div className="tz-stepper-dot"></div>}
                     </div>
-                  </button>
+                  </a>
                 </li>
               );
             })}
