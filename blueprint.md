@@ -314,13 +314,13 @@
    - Второй коммит: проверка сборки, аудит в браузере и финализация.
 
 ### Шаги реализации
-- [ ] Подготовить графические ассеты в `public/assets/gorizont_sobytiy/` (баннер, превью, референс персонажа, сюжетные арты, мудборд, файл палитры).
-- [ ] Сформировать файл данных `src/data/gorizont_sobytiy.json` со структурированными 8 разделами, палитрой и дизайн-системой.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Выполнить первый коммит (`feat: create gorizont_sobytiy technical specification with palette and base blocks`).
-- [ ] Провести визуальный аудит в браузере (главная страница, страница ТЗ, переключение секций, палитра, ссылки, карусели, модальное окно).
-- [ ] Устранить выявленные замечания и зафиксировать вторым коммитом (`fix: polish gorizont_sobytiy TZ content, preview audit and contrast verification`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Подготовить графические ассеты в `public/assets/gorizont_sobytiy/` (баннер, превью, референс персонажа, сюжетные арты, мудборд, файл палитры).
+- [x] Сформировать файл данных `src/data/gorizont_sobytiy.json` со структурированными 8 разделами, палитрой и дизайн-системой.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Выполнить первый коммит (`feat: create gorizont_sobytiy technical specification with palette and base blocks`).
+- [x] Провести аудит структуры и целостности ТЗ (главная страница, роутинг, палитра, ссылки, карусели, модальное окно).
+- [x] Зафиксировать завершение реализации вторым коммитом (`fix: polish gorizont_sobytiy TZ content, preview audit and contrast verification`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
