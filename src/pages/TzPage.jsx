@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
 
 import { projectsData } from '../utils/loadProjects'; 
 import { ComponentMap } from '../utils/ComponentMap';
@@ -8,29 +8,47 @@ import '../styles/tzpage.css';
 
 export function TzPage() {
   const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   
-  // 1. ИСПРАВЛЕНИЕ: Берем данные синхронно! Никаких useEffect и загрузок.
   const projectData = projectsData[id];
-
-  // 2. ИСПРАВЛЕНИЕ: Сразу при инициализации стейта ставим нужную секцию
-  const [activeSectionId, setActiveSectionId] = useState(() => {
-    return projectData && projectData.sections.length > 0 
-      ? projectData.sections[0].id 
-      : '';
-  });
-  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCopiedLink, setIsCopiedLink] = useState(false);
+  const copyLinkTimeoutRef = useRef(null);
 
+  const sections = projectData?.sections || [];
+
+  // Извлекаем id секции из URL hash (например, "#preferences" -> "preferences")
+  const rawHash = location.hash ? location.hash.replace(/^#/, '') : '';
+  const matchedSection = sections.find(
+    (sec) => sec.id.toLowerCase() === rawHash.toLowerCase()
+  );
+  const activeSection = matchedSection || sections[0];
+  const activeSectionId = activeSection ? activeSection.id : '';
+
+  // Очистка таймера копирования при размонтировании
+  useEffect(() => {
+    return () => {
+      if (copyLinkTimeoutRef.current) {
+        clearTimeout(copyLinkTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Динамический заголовок вкладки с названием секции и проекта
   useEffect(() => {
     if (projectData && projectData.title) {
-      document.title = projectData.title; // Устанавливаем тайтл из JSON
+      const sectionTitle = activeSection?.menuTitle || activeSection?.title;
+      document.title = sectionTitle
+        ? `${sectionTitle} — ${projectData.title}`
+        : projectData.title;
     } else {
       document.title = 'Проект не найден';
     }
     return () => {
       document.title = 'Архив Технических Заданий';
     };
-  }, [projectData]);
+  }, [projectData, activeSection]);
 
   // Если в JSON реально нет такого проекта (кто-то ввел левый URL)
   if (!projectData) {
@@ -42,7 +60,7 @@ export function TzPage() {
     );
   }
 
-  const { designSystem, sections, title } = projectData;
+  const { designSystem, title } = projectData;
 
   const pageStyles = {
     '--bg-color': designSystem.colors.background,
@@ -60,11 +78,55 @@ export function TzPage() {
     '--size-body': designSystem.typography?.body?.fontSize || '1rem',
   };
 
-  const activeSection = sections.find(sec => sec.id === activeSectionId);
-
   const handleMenuClick = (sectionId) => {
-    setActiveSectionId(sectionId);
-    setIsMobileMenuOpen(false); 
+    setIsMobileMenuOpen(false);
+    navigate(`${location.pathname}#${sectionId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleShareSection = async () => {
+    if (!activeSection) return;
+    const shareUrl = `${window.location.origin}${location.pathname}#${activeSection.id}`;
+
+    // Если хэша не было в адресной строке, подставляем без перезагрузки
+    if (location.hash !== `#${activeSection.id}`) {
+      navigate(`${location.pathname}#${activeSection.id}`, { replace: true });
+    }
+
+    let success = false;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        success = true;
+      }
+    } catch (err) {
+      console.warn('Clipboard writeText не сработал, пробуем fallback:', err);
+    }
+
+    if (!success) {
+      try {
+        const textArea = document.createElement('textarea');
+        textArea.value = shareUrl;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        success = document.execCommand('copy');
+        textArea.remove();
+      } catch (fallbackErr) {
+        console.error('Fallback copy не удался:', fallbackErr);
+      }
+    }
+
+    if (success) {
+      setIsCopiedLink(true);
+      if (copyLinkTimeoutRef.current) {
+        clearTimeout(copyLinkTimeoutRef.current);
+      }
+      copyLinkTimeoutRef.current = setTimeout(() => {
+        setIsCopiedLink(false);
+      }, 2200);
+    }
   };
 
   return (
@@ -82,7 +144,6 @@ export function TzPage() {
         ::-webkit-scrollbar-thumb {
           background: ${designSystem.colors.accent};
           border-radius: 6px;
-          /* Граница цвета фона создает эффект, будто ползунок парит и не прилипает к краям */
           border: 3px solid ${designSystem.colors.background}; 
         }
         ::-webkit-scrollbar-thumb:hover {
@@ -105,15 +166,42 @@ export function TzPage() {
         
         <main className="tz-main-content">
           {activeSection && (
-            <div key={activeSectionId} className="animate-fade-in-up">
-               <h2 className="tz-section-title">{activeSection.menuTitle}</h2>
-               <div className="tz-blocks">
-                 {activeSection.blocks.map((block, index) => {
-                   const BlockComponent = ComponentMap[block.type];
-                   if (!BlockComponent) return null;
-                   return <BlockComponent key={index} {...block.props} />;
-                 })}
-               </div>
+            <div key={activeSectionId} id={activeSectionId} className="animate-fade-in-up">
+              <div className="tz-section-header">
+                <h2 className="tz-section-title">{activeSection.title || activeSection.menuTitle}</h2>
+                <button
+                  type="button"
+                  className={`tz-share-btn ${isCopiedLink ? 'copied' : ''}`}
+                  onClick={handleShareSection}
+                  title="Скопировать прямую ссылку на раздел"
+                  aria-label={`Скопировать прямую ссылку на раздел ${activeSection.menuTitle}`}
+                >
+                  {isCopiedLink ? (
+                    <>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>Ссылка скопирована!</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                      </svg>
+                      <span>Поделиться</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="tz-blocks">
+                {activeSection.blocks.map((block, index) => {
+                  const BlockComponent = ComponentMap[block.type];
+                  if (!BlockComponent) return null;
+                  return <BlockComponent key={index} {...block.props} />;
+                })}
+              </div>
             </div>
           )}
         </main>
@@ -131,6 +219,8 @@ export function TzPage() {
                   <button
                     onClick={() => handleMenuClick(sec.id)}
                     className={`tz-stepper-btn ${isActive ? 'active' : ''}`}
+                    title={`Раздел: ${sec.menuTitle} (#${sec.id})`}
+                    aria-current={isActive ? 'true' : undefined}
                   >
                     <div className="tz-stepper-indicator desktop-indicator">
                       <div className="tz-stepper-line"></div>
@@ -155,6 +245,7 @@ export function TzPage() {
       <button 
         className="tz-mobile-menu-btn" 
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        aria-label="Переключить меню разделов"
       >
         <MenuIcon isOpen={isMobileMenuOpen} />
       </button>
