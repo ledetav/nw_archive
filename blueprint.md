@@ -172,12 +172,12 @@
    - Второй коммит: аудит, полировка анимаций, закрытия и адаптивности.
 
 ### Шаги реализации
-- [ ] Создать компонент `src/components/common/Lightbox.jsx` с поддержкой жестов, клавиатуры и счетчика.
-- [ ] Интегрировать Lightbox в `src/components/blocks/ImageCarousel.jsx` (клик по изображению + кнопка разворота).
-- [ ] Добавить стили лайтбокса (`.tz-lightbox-overlay`, анимации, кнопки навигации) в `src/styles/tzpage.css`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит (`feat: add full-screen lightbox modal for artwork viewing`).
-- [ ] Провести аудит поведения на мобильных и десктопных устройствах (Escape, клик по фону, свайпы, скролл-лок).
-- [ ] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: ...`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Создать компонент `src/components/common/Lightbox.jsx` с поддержкой жестов, клавиатуры и счетчика.
+- [x] Интегрировать Lightbox в `src/components/blocks/ImageCarousel.jsx` (клик по изображению + кнопка разворота).
+- [x] Добавить стили лайтбокса (`.tz-lightbox-overlay`, анимации, кнопки навигации) в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит (`feat: add full-screen lightbox modal for artwork viewing`).
+- [x] Провести аудит поведения на мобильных и десктопных устройствах (Escape, клик по фону, свайпы, скролл-лок, предотвращение всплытия клика по арту).
+- [x] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: polish lightbox transitions, scroll lock, and touch gestures`).
+- [x] Актуализировать статус в `blueprint.md`.
 

@@ -143,7 +143,7 @@ export const Lightbox = ({ isOpen, onClose, images = [], initialIndex = 0, onInd
 
   return createPortal(
     <div 
-      className="tz-lightbox-overlay animate-fade-in" 
+      className="tz-lightbox-overlay" 
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
@@ -198,8 +198,9 @@ export const Lightbox = ({ isOpen, onClose, images = [], initialIndex = 0, onInd
           key={currentIndex}
           src={currentImage.url} 
           alt={currentImage.caption || `Арт ${currentIndex + 1}`} 
-          className="tz-lightbox-image animate-fade-scale"
+          className="tz-lightbox-image"
           draggable="false"
+          onClick={(e) => e.stopPropagation()}
         />
 
         {hasMultiple && (
