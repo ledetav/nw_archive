@@ -150,3 +150,48 @@ export function resolveBackgroundStyles(designSystem = {}) {
     hasComplexBackground: hasImage,
   };
 }
+
+/**
+ * Создает CSS градиент для нижней части шапки, чтобы заголовок не сливался с картинкой
+ * @param {string} gradientColor Цвет для градиента в нижней части
+ * @returns {string}
+ */
+export function getBannerGradient(gradientColor = '#060941') {
+  return `linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 35%, ${gradientColor} 100%)`;
+}
+
+/**
+ * Преобразует конфигурацию опциональной шапки над заголовком (картинка + цвет для градиента в нижней части)
+ * @param {object|string} bannerConfig
+ * @param {string} fallbackColor
+ * @returns {object|null}
+ */
+export function resolveBannerConfig(bannerConfig, fallbackColor = '#060941') {
+  if (!bannerConfig) return null;
+
+  if (typeof bannerConfig === 'string') {
+    const trimmed = bannerConfig.trim();
+    if (!trimmed) return null;
+    return {
+      image: trimmed,
+      gradientColor: fallbackColor,
+      position: 'center',
+      height: undefined,
+    };
+  }
+
+  if (typeof bannerConfig === 'object' && bannerConfig !== null) {
+    const image = bannerConfig.image || bannerConfig.url || bannerConfig.src || bannerConfig.img || bannerConfig.backgroundImage;
+    if (!image) return null;
+
+    return {
+      image: String(image).trim(),
+      gradientColor: bannerConfig.gradientColor || bannerConfig.color || bannerConfig.fadeColor || fallbackColor,
+      position: bannerConfig.position || bannerConfig.objectPosition || 'center',
+      height: bannerConfig.height,
+    };
+  }
+
+  return null;
+}
+

@@ -4,7 +4,7 @@ import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
 import { projectsData } from '../utils/loadProjects'; 
 import { ComponentMap } from '../utils/ComponentMap';
 import { MenuIcon } from '../components/layout/MenuIcon';
-import { resolveBackgroundStyles } from '../utils/background';
+import { resolveBackgroundStyles, resolveBannerConfig, getBannerGradient } from '../utils/background';
 import '../styles/tzpage.css'; 
 
 export function TzPage() {
@@ -70,6 +70,18 @@ export function TzPage() {
 
   const { designSystem, title } = projectData;
   const bgStyles = resolveBackgroundStyles(designSystem);
+
+  // Опциональная шапка над заголовком проекта
+  const projectBanner = resolveBannerConfig(
+    projectData.header || projectData.banner || designSystem.header || designSystem.banner,
+    bgStyles.bgColor
+  );
+
+  // Опциональная шапка над заголовком активной секции
+  const sectionBanner = resolveBannerConfig(
+    activeSection?.header || activeSection?.banner,
+    bgStyles.bgColor
+  );
 
   const pageStyles = {
     '--bg-color': bgStyles.bgColor,
@@ -173,9 +185,29 @@ export function TzPage() {
         }
       `}</style>
       
-      <header className="tz-global-header">
-        <Link to="/" className="tz-back-link" title="На главную">← На главную</Link>
-        <h1 className="tz-project-title">{title}</h1>
+      {/* ШАПКА ПРОЕКТА (С ОПЦИОНАЛЬНЫМ БАННЕРОМ И ГРАДИЕНТОМ В НИЖНЕЙ ЧАСТИ) */}
+      <header className={`tz-global-header ${projectBanner ? 'has-banner' : ''}`}>
+        {projectBanner && (
+          <div 
+            className="tz-header-banner"
+            style={projectBanner.height ? { height: projectBanner.height } : undefined}
+          >
+            <img 
+              src={projectBanner.image} 
+              alt="" 
+              className="tz-header-banner-img" 
+              style={{ objectPosition: projectBanner.position || 'center' }} 
+            />
+            <div 
+              className="tz-header-banner-gradient" 
+              style={{ background: getBannerGradient(projectBanner.gradientColor) }} 
+            />
+          </div>
+        )}
+        <div className="tz-header-content">
+          <Link to="/" className="tz-back-link" title="На главную">← На главную</Link>
+          <h1 className="tz-project-title">{title}</h1>
+        </div>
       </header>
 
       <div className="tz-layout-columns">
@@ -188,6 +220,25 @@ export function TzPage() {
               className="animate-fade-in-up"
               style={activeSection.background ? resolveBackgroundStyles({ background: activeSection.background, colors: designSystem.colors }) : undefined}
             >
+              {/* Опциональная шапка над заголовком секции */}
+              {sectionBanner && (
+                <div 
+                  className="tz-section-banner"
+                  style={sectionBanner.height ? { height: sectionBanner.height } : undefined}
+                >
+                  <img 
+                    src={sectionBanner.image} 
+                    alt="" 
+                    className="tz-section-banner-img" 
+                    style={{ objectPosition: sectionBanner.position || 'center' }} 
+                  />
+                  <div 
+                    className="tz-section-banner-gradient" 
+                    style={{ background: getBannerGradient(sectionBanner.gradientColor) }} 
+                  />
+                </div>
+              )}
+
               <div className="tz-section-header">
                 <h2 className="tz-section-title">{activeSection.title || activeSection.menuTitle}</h2>
                 <button

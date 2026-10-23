@@ -40,6 +40,141 @@
   width: 100%;
   border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 15%);
   box-shadow: 0 4px 20px rgb(from var(--sidebar-bg) r g b / 6%);
+  transition: all 0.3s ease;
+}
+
+.tz-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+
+/* --- ОПЦИОНАЛЬНАЯ ШАПКА НАД ЗАГОЛОВКОМ ПРОЕКТА --- */
+.tz-global-header.has-banner {
+  position: relative;
+  padding: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 25%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  background-color: var(--bg-color);
+}
+
+.tz-header-banner {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .tz-header-banner {
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tz-header-banner {
+    height: 130px;
+  }
+}
+
+.tz-header-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.tz-header-banner-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tz-global-header.has-banner .tz-header-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.25rem 2rem 1.1rem 2rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tz-global-header.has-banner .tz-project-title {
+  font-size: 2.2rem;
+  color: var(--heading-main);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+  max-width: 80vw;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 768px) {
+  .tz-global-header.has-banner .tz-project-title {
+    font-size: 1.5rem;
+    padding: 0 1rem;
+  }
+}
+
+.tz-global-header.has-banner .tz-back-link {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  transform: none;
+  background-color: rgba(10, 12, 22, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  z-index: 10;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.tz-global-header.has-banner .tz-back-link:hover {
+  background-color: var(--accent);
+  color: var(--bg-color);
+  transform: scale(1.08);
+}
+
+/* --- ОПЦИОНАЛЬНАЯ ШАПКА НАД ЗАГОЛОВКОМ СЕКЦИИ --- */
+.tz-section-banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 0.75rem 0.75rem 0 0;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .tz-section-banner {
+    height: 140px;
+  }
+}
+
+.tz-section-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.tz-section-banner-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .tz-back-link {
