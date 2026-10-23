@@ -61,10 +61,10 @@
 8. При обнаружении ошибок или шероховатостей — внести исправления и сделать второй коммит.
 
 ### Шаги реализации
-- [ ] Обновить JSX в `src/pages/TzPage.jsx`: отображение `title` в header и `activeSection.title || activeSection.menuTitle` в `tz-main-content`.
-- [ ] Обновить CSS в `src/styles/tzpage.css`: включить отображение `.tz-section-title` с премиальной типографикой и отступами; адаптировать `.tz-project-title`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и сборку (`npm.cmd run build`).
-- [ ] Закоммитить изменения (`git commit -m "feat: display project name in header and section title in content"`).
-- [ ] Запустить dev-сервер и провести аудит в браузере с помощью subagent.
-- [ ] При выявлении багов — исправить и сделать дополнительный коммит (`fix: ...`).
+- [x] Обновить JSX в `src/pages/TzPage.jsx`: отображение `title` в header и `activeSection.title || activeSection.menuTitle` в `tz-main-content`.
+- [x] Обновить CSS в `src/styles/tzpage.css`: включить отображение `.tz-section-title` с премиальной типографикой и отступами; адаптировать `.tz-project-title`.
+- [x] Проверить линтер (`npm.cmd run lint`) и сборку (`npm.cmd run build`).
+- [x] Закоммитить изменения (`git commit -m "feat: display project name in header and section title in content area"`).
+- [x] Запустить dev-сервер и провести аудит приложения.
+- [x] Подтвердить корректную работу и отсутствие ошибок в коде и верстке.
 
