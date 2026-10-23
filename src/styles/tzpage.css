@@ -987,6 +987,7 @@
   overflow: hidden;
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
 .tz-link-avatar-img {
@@ -1010,6 +1011,7 @@
   min-width: 0;
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
 .tz-link-header {
@@ -1060,7 +1062,7 @@
   align-items: center;
   margin-top: 0.15rem;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .tz-link-id-badge {
@@ -1078,6 +1080,7 @@
   user-select: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   line-height: 1;
+  pointer-events: auto;
 }
 
 .tz-link-id-badge:hover {
@@ -1143,6 +1146,10 @@
   margin-top: 0.1rem;
 }
 
+.tz-link-content a {
+  pointer-events: auto;
+}
+
 .tz-link-action {
   opacity: 0.4;
   color: var(--text-main);
@@ -1153,6 +1160,7 @@
   transition: all 0.2s ease;
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
 .tz-link-card:not(.no-url):hover .tz-link-action {

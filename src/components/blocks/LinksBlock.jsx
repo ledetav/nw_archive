@@ -57,6 +57,12 @@ const GithubIcon = () => (
   </svg>
 );
 
+const YoutubeIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </svg>
+);
+
 const GlobeIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="10" />
@@ -109,7 +115,13 @@ function getSituationalIcon(rawItem, url = '', showIcons = true) {
   if (!showIcons) return null;
 
   if (typeof rawItem === 'object' && rawItem !== null) {
-    if (rawItem.icon === false || rawItem.icon === 'none' || rawItem.icon === null || rawItem.showIcon === false) {
+    if (
+      rawItem.icon === false ||
+      rawItem.icon === 'none' ||
+      rawItem.icon === 'false' ||
+      rawItem.icon === null ||
+      rawItem.showIcon === false
+    ) {
       return null;
     }
     if (rawItem.avatar) {
@@ -128,6 +140,7 @@ function getSituationalIcon(rawItem, url = '', showIcons = true) {
       if (['discord'].includes(key)) return <DiscordIcon />;
       if (['artstation'].includes(key)) return <ArtstationIcon />;
       if (['github'].includes(key)) return <GithubIcon />;
+      if (['youtube', 'yt'].includes(key)) return <YoutubeIcon />;
       if (['globe', 'web', 'link'].includes(key)) return <GlobeIcon />;
     }
   }
@@ -138,6 +151,7 @@ function getSituationalIcon(rawItem, url = '', showIcons = true) {
   if (lowerUrl.includes('discord.')) return <DiscordIcon />;
   if (lowerUrl.includes('artstation.com')) return <ArtstationIcon />;
   if (lowerUrl.includes('github.com')) return <GithubIcon />;
+  if (lowerUrl.includes('youtube.com') || lowerUrl.includes('youtu.be')) return <YoutubeIcon />;
   if (
     lowerUrl.includes('docs.google.com') ||
     lowerUrl.includes('notion.so') ||
@@ -163,7 +177,7 @@ function getSituationalIcon(rawItem, url = '', showIcons = true) {
   return <UserIcon />;
 }
 
-// Укорачиваем URL для чистого отображения
+// Укорачиваем URL для чистого и опрятного отображения
 function formatUrl(url = '') {
   try {
     return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -205,21 +219,20 @@ export const LinksBlock = ({ title, description, items = [], layout = 'grid', sh
           const badge = !isString ? (rawItem.badge || rawItem.tag || rawItem.role) : null;
           const hasId = !isString && (rawItem.id !== undefined && rawItem.id !== null && String(rawItem.id).trim() !== '');
           const strId = hasId ? String(rawItem.id).trim() : null;
+          const idLabel = (!isString && rawItem.idLabel) ? rawItem.idLabel : 'ID:';
 
           let displayTitle = !isString ? (rawItem.title || rawItem.name || rawItem.label) : rawItem;
           let subtitle = !isString ? (rawItem.subtitle || rawItem.desc || rawItem.note || rawItem.description) : null;
+          const linkDisplayText = !isString && rawItem.linkText ? rawItem.linkText : formatUrl(url);
 
-          // Если title совпадает с id или отсутствует, формируем аккуратный заголовок
+          // Если title совпадает с id или отсутствует
+          const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}` || displayTitle === `${idLabel} ${strId}`);
           if (!displayTitle && hasId) {
-            displayTitle = `ID: ${strId}`;
+            displayTitle = `${idLabel} ${strId}`;
           } else if (!displayTitle && url) {
             displayTitle = formatUrl(url);
-          }
-
-          // Если title и id идентичны, в заголовке показываем `ID: ${strId}`, чтобы не дублировать
-          const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}`);
-          if (isTitleSameAsId) {
-            displayTitle = `ID: ${strId}`;
+          } else if (isTitleSameAsId) {
+            displayTitle = `${idLabel} ${strId}`;
           }
 
           const iconNode = getSituationalIcon(rawItem, url, showIcons);
@@ -273,7 +286,7 @@ export const LinksBlock = ({ title, description, items = [], layout = 'grid', sh
                       title={isCopied ? 'ID скопирован в буфер обмена!' : `Нажмите, чтобы скопировать ID: ${strId}`}
                       aria-label={isCopied ? 'ID скопирован' : `Скопировать ID: ${strId}`}
                     >
-                      <span className="tz-link-id-label">ID:</span>
+                      <span className="tz-link-id-label">{idLabel}</span>
                       <span className="tz-link-id-val">{strId}</span>
                       <span className="tz-link-copy-icon">
                         {isCopied ? <CheckIcon /> : <CopyIcon />}
@@ -283,9 +296,9 @@ export const LinksBlock = ({ title, description, items = [], layout = 'grid', sh
                   </div>
                 )}
 
-                {/* Адрес ссылки (показываем для лордоков или внешних ресурсов, когда нет ID или если это явный URL) */}
-                {hasUrl && (!hasId || isTitleSameAsId) && (
-                  <span className="tz-link-url">{formatUrl(url)}</span>
+                {/* Адрес ссылки (показываем для лордоков или внешних ресурсов) */}
+                {hasUrl && rawItem.showUrl !== false && (
+                  <span className="tz-link-url">{linkDisplayText}</span>
                 )}
               </div>
 
