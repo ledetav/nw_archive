@@ -1,25 +1,76 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+
+const CheckIcon = () => (
+  <svg 
+    width="14" 
+    height="14" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2.5" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    aria-hidden="true"
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
 
 export const InteractivePalette = ({ palettes, description }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [copiedHex, setCopiedHex] = useState(null);
+  const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   if (!palettes || palettes.length === 0) return null;
   const currentPalette = palettes[currentIndex];
 
-  const handleCopy = (hex) => {
+  const handleCopy = async (hex) => {
+    let success = false;
+
+    // 1. Попытка скопировать через современный асинхронный navigator.clipboard API
     try {
-      const textArea = document.createElement("textarea");
-      textArea.value = hex;
-      document.body.appendChild(textArea);
-      textArea.select();
-      document.execCommand("copy");
-      textArea.remove();
-      
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(hex);
+        success = true;
+      }
+    } catch (clipboardErr) {
+      console.warn('navigator.clipboard.writeText не сработал, переключаемся на fallback:', clipboardErr);
+    }
+
+    // 2. Фоллбек для сред с ограниченным доступом к Clipboard API
+    if (!success) {
+      try {
+        const textArea = document.createElement('textarea');
+        textArea.value = hex;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+        textArea.setAttribute('readonly', '');
+        document.body.appendChild(textArea);
+        textArea.select();
+        success = document.execCommand('copy');
+        textArea.remove();
+      } catch (fallbackErr) {
+        console.error('Не удалось скопировать даже через fallback', fallbackErr);
+      }
+    }
+
+    if (success) {
       setCopiedHex(hex);
-      setTimeout(() => setCopiedHex(null), 2000); // Сбрасываем надпись через 2 сек
-    } catch (err) {
-      console.error('Не удалось скопировать', err);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        setCopiedHex(null);
+      }, 2000);
     }
   };
 
@@ -48,25 +99,44 @@ export const InteractivePalette = ({ palettes, description }) => {
       )}
 
       <div className="tz-color-grid">
-        {currentPalette.colors.map((color, idx) => (
-          <div 
-            key={idx}
-            onClick={() => handleCopy(color.hex)}
-            className="tz-color-card"
-            title="Нажмите, чтобы скопировать"
-          >
+        {currentPalette.colors.map((color, idx) => {
+          const isCopied = copiedHex === color.hex;
+          return (
             <div 
-              className="tz-color-circle" 
-              style={{ backgroundColor: color.hex }}
-            />
-            <div className="tz-color-info">
-              <p className="tz-color-name">{color.name}</p>
-              <p className="tz-color-hex">
-                {copiedHex === color.hex ? 'СКОПИРОВАНО!' : color.hex.toUpperCase()}
-              </p>
+              key={idx}
+              onClick={() => handleCopy(color.hex)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleCopy(color.hex);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              className={`tz-color-card ${isCopied ? 'copied' : ''}`}
+              title="Нажмите, чтобы скопировать HEX-код"
+              aria-label={`Цвет ${color.name}, код ${color.hex}. Нажмите, чтобы скопировать`}
+            >
+              <div 
+                className="tz-color-circle" 
+                style={{ backgroundColor: color.hex }}
+              />
+              <div className="tz-color-info">
+                <p className="tz-color-name">{color.name}</p>
+                <p className="tz-color-hex">
+                  {isCopied ? (
+                    <span className="tz-copied-badge">
+                      <CheckIcon />
+                      СКОПИРОВАНО!
+                    </span>
+                  ) : (
+                    color.hex.toUpperCase()
+                  )}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
