@@ -346,14 +346,14 @@
    - Второй коммит: полировка оформления, проверка корректности ссылок и финализация.
 
 ### Шаги реализации
-- [ ] Обновить `public/assets/gorizont_sobytiy/` новыми Star Trek артами (`enterprise_horizon.jpg`, `spock_cat.jpg`).
-- [ ] Обновить `src/data/gorizont_sobytiy.json`: настроить шапку с Enterprise, добавить блок предпочтений Star Trek/Спок, сформировать 3 блока `LinksBlock` для всех 28 контактов.
-- [ ] Добавить референс Спока-кота в блок персонажа и мудборд.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Выполнить первый коммит (`feat: integrate birthday person preferences, star trek theming, and full contacts list`).
-- [ ] Провести аудит ссылок, копирования ID и корректности отображения контактов без ссылок.
-- [ ] Зафиксировать второй коммит (`fix: polish star trek lore, links formatting, and contact badges`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `public/assets/gorizont_sobytiy/` новыми Star Trek артами (`enterprise_horizon.jpg`, `spock_cat.jpg`).
+- [x] Обновить `src/data/gorizont_sobytiy.json`: настроить шапку с Enterprise, добавить блок предпочтений Star Trek/Спок, сформировать 3 блока `LinksBlock` для всех 28 контактов.
+- [x] Добавить референс Спока-кота в блок персонажа и мудборд.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Выполнить первый коммит (`feat: integrate birthday person preferences, star trek theming, and full contacts list`).
+- [x] Провести аудит ссылок, копирования ID и корректности отображения контактов без ссылок (подтверждено 28 контактов, включая 2 без URL).
+- [x] Зафиксировать второй коммит (`fix: polish star trek lore, links formatting, and contact badges`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
