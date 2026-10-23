@@ -62,10 +62,54 @@
           }
         },
         {
-          "type": "TextBlock",
+          "type": "LinksBlock",
           "props": {
             "title": "Круг общения",
-            "content": "основной круг общения и родители (ядовита мурава и птичья лапка)\nСомогон, 1627176 (https://vk.com/svetbella), \n1292647 (https://vk.com/bitieeees), \nТенелов, 1618257 (https://vk.com/yuta_aoi), \n1568899 (https://vk.com/alya.bars72), \n1272434 (https://vk.com/id855164760), \nЯдовита Мурава, 1615952, (https://vk.com/evacroul), \nПтичья Лапка, 1560208 (https://vk.com/neecki), \n1594586 (https://vk.com/fire_paw)"
+            "description": "Основной круг общения и родители (Ядовита Мурава и Птичья Лапка).",
+            "items": [
+              {
+                "title": "Ядовита Мурава",
+                "id": "1615952",
+                "url": "https://vk.com/evacroul",
+                "badge": "Родитель"
+              },
+              {
+                "title": "Птичья Лапка",
+                "id": "1560208",
+                "url": "https://vk.com/neecki",
+                "badge": "Родитель"
+              },
+              {
+                "title": "Сомогон",
+                "id": "1627176",
+                "url": "https://vk.com/svetbella"
+              },
+              {
+                "title": "Тенелов",
+                "id": "1618257",
+                "url": "https://vk.com/yuta_aoi"
+              },
+              {
+                "title": "1292647",
+                "id": "1292647",
+                "url": "https://vk.com/bitieeees"
+              },
+              {
+                "title": "1568899",
+                "id": "1568899",
+                "url": "https://vk.com/alya.bars72"
+              },
+              {
+                "title": "1272434",
+                "id": "1272434",
+                "url": "https://vk.com/id855164760"
+              },
+              {
+                "title": "1594586",
+                "id": "1594586",
+                "url": "https://vk.com/fire_paw"
+              }
+            ]
           }
         }
       ]
