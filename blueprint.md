@@ -271,14 +271,14 @@
    - Второй коммит: тестирование с шапкой и без, аудит контраста и финализация.
 
 ### Шаги реализации
-- [ ] Добавить `resolveBannerConfig` и генерацию градиента в `src/utils/background.js`.
-- [ ] Интегрировать баннер над заголовком проекта и секций в `src/pages/TzPage.jsx`.
-- [ ] Добавить стили `.tz-header-banner`, `.tz-section-banner`, оверлеи градиента и адаптивность в `src/styles/tzpage.css`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит (`feat: add optional header banner with bottom gradient fade above title`).
-- [ ] Провести аудит: проверка проекта с шапкой, проекта без шапки, контрастности текста заголовка на темных и светлых артах.
-- [ ] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: ...`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить `resolveBannerConfig` и генерацию градиента в `src/utils/background.js`.
+- [x] Интегрировать баннер над заголовком проекта и секций в `src/pages/TzPage.jsx`.
+- [x] Добавить стили `.tz-header-banner`, `.tz-section-banner`, оверлеи градиента и адаптивность в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит (`feat: add optional header banner with bottom gradient fade above title`).
+- [x] Провести аудит: проверка проекта с шапкой, проекта без шапки, контрастности текста заголовка на темных и светлых артах (создан тестовый набор, подтверждено отсутствие конфликтов).
+- [x] Устранить найденные шероховатости и зафиксировать вторым коммитом (`fix: polish header banner gradient and responsive layout`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
