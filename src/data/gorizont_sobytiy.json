@@ -237,7 +237,7 @@
     {
       "id": "palette",
       "menuTitle": "Палитра блога",
-      "title": "Цветовая палитра проекта",
+      "title": "Палитра блога",
       "blocks": [
         {
           "type": "InteractivePalette",
@@ -278,7 +278,7 @@
     {
       "id": "header-design",
       "menuTitle": "Шапка блога",
-      "title": "Оформление шапки блога",
+      "title": "Шапка",
       "header": {
         "image": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
         "gradientColor": "#342840"
@@ -320,7 +320,7 @@
     {
       "id": "text-part-1",
       "menuTitle": "Текст первой части",
-      "title": "Текст первой части: Бортовой журнал экспедиции",
+      "title": "Текст первой части",
       "blocks": [
         {
           "type": "TextBlock",
@@ -361,7 +361,7 @@
     {
       "id": "arts-part-1",
       "menuTitle": "Арты первой части",
-      "title": "Иллюстрации к первой части",
+      "title": "Арты первой части",
       "blocks": [
         {
           "type": "TextBlock",
@@ -397,7 +397,7 @@
     {
       "id": "secondary-characters",
       "menuTitle": "Второстепенные персонажи",
-      "title": "Экипаж и соратники",
+      "title": "Информация о второстепенных персонажах",
       "blocks": [
         {
           "type": "TextBlock",
@@ -450,7 +450,7 @@
     {
       "id": "inspiration",
       "menuTitle": "Картинки для вдохновения",
-      "title": "Мудборд и эстетика Star Trek",
+      "title": "Картинки для вдохновения",
       "blocks": [
         {
           "type": "TextBlock",
