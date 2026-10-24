@@ -475,59 +475,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "inspiration",
-      "menuTitle": "Картинки для вдохновения",
-      "title": "Картинки для вдохновения",
-      "blocks": [
-        {
-          "type": "TextBlock",
-          "props": {
-            "content": "Эстетический мудборд для художников и вдохновителей: звездолёт Энтерпрайз, магия оленьего черепа с перьями, кристаллы чужих миров и вулканская созерцательность."
-          }
-        },
-        {
-          "type": "ImageCarousel",
-          "props": {
-            "description": "Галерея визуального вдохновения: звездолёт Энтерпрайз, концепты Полуденья, Спок-кот и звёздные пейзажи.",
-            "images": [
-              {
-                "url": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
-                "caption": "Звездолёт USS Enterprise NCC-1701 у края горизонта событий",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/poludenye_art.jpg",
-                "caption": "Полуденье — медицинский и научный офицер в маске оленьего черепа",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/modelka.png",
-                "caption": "Оригинальная моделька персонажа в CatWar",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/spock_cat.jpg",
-                "caption": "Спок-кот — символ вулканской логики и Science Blue 🖖",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/inspo1.jpg",
-                "caption": "Кристаллический каньон неизвестного квадранта под полярным сиянием",
-                "downloadable": true
-              }
-            ]
-          }
-        },
-        {
-          "type": "TextBlock",
-          "props": {
-            "title": "Музыкальный трибьют и атмосфера",
-            "content": "Рекомендуемый плейлист для погружения в мир Полуденья:\n• Michael Giacchino — Star Trek OST («Enterprising Young Man», «Labor of Love»);\n• Jerry Goldsmith — Star Trek: The Motion Picture Theme;\n• Alexander Courage — Original Star Trek Fanfare & Suite (1966);\n• Виктор Цой, Кино — «Звезда по имени Солнце» (атмосферный трибьют лордоку)."
-          }
-        }
-      ]
     }
   ]
 }
