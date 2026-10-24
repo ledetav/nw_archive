@@ -2,16 +2,16 @@ import { useState, useRef } from 'react';
 import { Lightbox } from '../common/Lightbox';
 
 // Иконки
-const DownloadIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const DownloadIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
     <polyline points="7 10 12 15 17 10" />
     <line x1="12" y1="15" x2="12" y2="3" />
   </svg>
 );
 
-const ExpandIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ExpandIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <polyline points="15 3 21 3 21 9" />
     <polyline points="9 21 3 21 3 15" />
     <line x1="21" y1="3" x2="14" y2="10" />
@@ -45,6 +45,13 @@ export const ImageCarousel = ({ images, description }) => {
   const isSwiping = useRef(false);
 
   const minSwipeDistance = 45; // Порог расстояния в пикселях
+
+  const handleImageLoad = (idx, e) => {
+    const w = e.currentTarget.naturalWidth || e.currentTarget.clientWidth || 0;
+    if (w > 0) {
+      setImageWidths((prev) => (prev[idx] === w ? prev : { ...prev, [idx]: w }));
+    }
+  };
 
   if (!images || images.length === 0) return null;
 
@@ -104,16 +111,8 @@ export const ImageCarousel = ({ images, description }) => {
     }
   };
 
-  // Функция срабатывает, когда картинка загрузилась в браузер
-  const handleImageLoad = (idx, e) => {
-    setImageWidths((prev) => ({
-      ...prev,
-      [idx]: e.target.naturalWidth,
-    }));
-  };
-
   // Проверяем, меньше ли ширина текущей картинки 500px
-  const isCurrentSmall = imageWidths[currentIndex] !== undefined && imageWidths[currentIndex] < 500;
+  const isCurrentSmall = Boolean(imageWidths[currentIndex] && imageWidths[currentIndex] < 500);
   const hasMultiple = images.length > 1;
 
   return (
@@ -121,7 +120,7 @@ export const ImageCarousel = ({ images, description }) => {
       {description && <p className="tz-carousel-desc" style={{ width: '100%' }}>{description}</p>}
       
       <div 
-        className={`tz-carousel-inner ${hasMultiple ? 'has-multiple' : ''}`}
+        className={`tz-carousel-inner ${hasMultiple ? 'has-multiple' : ''} ${isCurrentSmall ? 'is-small-image' : ''}`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -148,13 +147,13 @@ export const ImageCarousel = ({ images, description }) => {
         {/* Кнопка открытия во весь экран */}
         <button
           type="button"
-          className="tz-zoom-btn"
+          className={`tz-zoom-btn ${isCurrentSmall ? 'is-small icon-only' : ''}`}
           onClick={() => setIsLightboxOpen(true)}
           title="Открыть во весь экран"
           aria-label="Открыть во весь экран"
         >
-          <ExpandIcon />
-          <span className="tz-zoom-btn-text">Во весь экран</span>
+          <ExpandIcon size={isCurrentSmall ? 15 : 18} />
+          {!isCurrentSmall && <span className="tz-zoom-btn-text">Во весь экран</span>}
         </button>
 
         {images[currentIndex].downloadable && (
@@ -163,11 +162,11 @@ export const ImageCarousel = ({ images, description }) => {
             download
             target="_blank"
             rel="noopener noreferrer"
-            className={`tz-download-btn ${isCurrentSmall ? 'icon-only' : ''}`}
+            className={`tz-download-btn ${isCurrentSmall ? 'is-small icon-only' : ''}`}
             title="Скачать оригинал"
             aria-label="Скачать оригинальное изображение"
           >
-            <DownloadIcon />
+            <DownloadIcon size={isCurrentSmall ? 16 : 20} />
             {!isCurrentSmall && <span className="tz-download-text">СКАЧАТЬ</span>}
           </a>
         )}

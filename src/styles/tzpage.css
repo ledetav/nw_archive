@@ -821,6 +821,48 @@
   font-weight: 600;
 }
 
+/* Компактный формат кнопок (для маленьких картинок < 500px) */
+.tz-zoom-btn.is-small,
+.tz-download-btn.is-small,
+.tz-carousel-inner.is-small-image .tz-zoom-btn,
+.tz-carousel-inner.is-small-image .tz-download-btn {
+  padding: 0.35rem;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 6px;
+  gap: 0;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.tz-zoom-btn.is-small,
+.tz-carousel-inner.is-small-image .tz-zoom-btn {
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
+.tz-download-btn.is-small,
+.tz-carousel-inner.is-small-image .tz-download-btn {
+  bottom: 0.4rem;
+  right: 0.4rem;
+}
+
+.tz-zoom-btn.is-small .tz-zoom-btn-text,
+.tz-download-btn.is-small .tz-download-text,
+.tz-carousel-inner.is-small-image .tz-zoom-btn-text,
+.tz-carousel-inner.is-small-image .tz-download-text {
+  display: none !important;
+}
+
+.tz-zoom-btn.is-small:hover,
+.tz-download-btn.is-small:hover,
+.tz-carousel-inner.is-small-image .tz-zoom-btn:hover,
+.tz-carousel-inner.is-small-image .tz-download-btn:hover {
+  transform: scale(1.08);
+}
+
 .tz-carousel-caption {
   text-align: center;
   margin-top: 1rem;
