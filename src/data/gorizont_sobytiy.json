@@ -89,6 +89,39 @@
         {
           "type": "LinksBlock",
           "props": {
+            "title": "🎵 Музыкальные плейлисты",
+            "showIcons": false,
+            "items": [
+              {
+                "title": "Личный плейлист",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": "https://vk.ru/music/playlist/699540529_13_7c6b7b7569245c941d",
+                "icon": false
+              },
+              {
+                "title": "Личный плейлист[2]",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": "https://vk.ru/music/playlist/699540529_21_f90ff921309dc6c0c7",
+                "icon": false
+              },
+              {
+                "title": "Вайбовый плейлист[3]",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": "https://vk.ru/music/playlist/699540529_22_c5d3ef60c9c5cad245",
+                "icon": false
+              },
+              {
+                "title": "Плейлист Утречки",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": "https://vk.ru/music/playlist/699540529_16_07cc134462ff7a0f6d",
+                "icon": false
+              }
+            ]
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
             "title": "📍 Круг общения",
             "showIcons": false,
             "description": "Круг общения именинника (всего 28 соплеменников). Нажмите на номер ID для быстрого копирования.",

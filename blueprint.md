@@ -584,6 +584,32 @@
 - [x] Сделать второй коммит финализации (`fix: polish lordoc link card layout without icon`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 23. Добавление музыкальных плейлистов именинника в секцию «Предпочтения»
+
+### Задача
+1. Добавить блок карточек-ссылок `LinksBlock` в раздел `preferences` («Предпочтения и круг общения») файла `src/data/gorizont_sobytiy.json`.
+2. Включить 4 каноничных музыкальных плейлиста именинника:
+   - «Личный плейлист»: `https://vk.ru/music/playlist/699540529_13_7c6b7b7569245c941d`
+   - «Личный плейлист[2]»: `https://vk.ru/music/playlist/699540529_21_f90ff921309dc6c0c7`
+   - «Вайбовый плейлист[3]»: `https://vk.ru/music/playlist/699540529_22_c5d3ef60c9c5cad245`
+   - «Плейлист Утречки»: `https://vk.ru/music/playlist/699540529_16_07cc134462ff7a0f6d`
+3. Оформить карточки без иконок (`showIcons: false`, `icon: false`) и с текстом описания `linkText: "Нажмите, чтобы открыть"` по аналогии с карточкой лордока.
+4. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+5. Зафиксировать изменения в git через 2-коммитный воркфлоу.
+
+### Шаги реализации
+- [x] Добавить `LinksBlock` с 4 плейлистами без иконок и с описанием «Нажмите, чтобы открыть» в раздел `preferences` файла `src/data/gorizont_sobytiy.json`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add birthday playlists link cards to preferences`).
+- [ ] Провести визуальный аудит отображения плейлистов в блоге.
+- [ ] Сделать второй коммит финализации (`fix: polish playlists links layout and metadata`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
+
+
 
 
 
