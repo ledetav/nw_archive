@@ -60,14 +60,10 @@
         {
           "type": "LinksBlock",
           "props": {
-            "title": "Лордок персонажа",
             "items": [
               {
                 "title": "Звезда по имени Солнце",
-                "subtitle": "Официальный Google Docs с биографией и хрониками персонажа",
-                "url": "https://docs.google.com/document/d/1y14MEfkuR3-KI0grDxQtsZrxoFDRNZ6bJ1KhhSU76yI/edit?tab=t.8a1fas4uhbe",
-                "badge": "Google Docs",
-                "icon": "doc"
+                "url": "https://docs.google.com/document/d/1y14MEfkuR3-KI0grDxQtsZrxoFDRNZ6bJ1KhhSU76yI/edit?tab=t.8a1fas4uhbe"
               }
             ]
           }
@@ -232,19 +228,6 @@
                 "title": "Северная Метель",
                 "id": "1645689",
                 "url": "https://vk.com/id877293879"
-              }
-            ]
-          }
-        },
-        {
-          "type": "LinksBlock",
-          "props": {
-            "title": "📄 Документация персонажа",
-            "items": [
-              {
-                "title": "Официальный Лордок: Звезда по имени Солнце",
-                "url": "https://docs.google.com/document/d/1y14MEfkuR3-KI0grDxQtsZrxoFDRNZ6bJ1KhhSU76yI/edit?tab=t.8a1fas4uhbe",
-                "badge": "Лордок"
               }
             ]
           }
