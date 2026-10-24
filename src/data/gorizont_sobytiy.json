@@ -444,26 +444,11 @@
         {
           "type": "ImageCarousel",
           "props": {
-            "description": "Скетч раскадровки сцен первой части и визуальные референсы персонажей. Нажмите для увеличения в лайтбоксе или скачайте оригиналы.",
+            "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
                 "url": "/assets/gorizont_sobytiy/part1_sketch.png",
-                "caption": "Раскадровка трёх сцен: 1 — Мостик корабля, 2 — Ледяной уступ, 3 — Перевязка в лазарете",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/poludenye_art.jpg",
-                "caption": "Референс персонажа: Полуденье (Утречко) в маске оленьего черепа",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/solnushek_art.png",
-                "caption": "Референс персонажа: Солнушек",
-                "downloadable": true
-              },
-              {
-                "url": "/assets/gorizont_sobytiy/modelka.png",
-                "caption": "Игровая моделька Полуденья (CatWar)",
+                "caption": "скетчи артов первой части @ Кифри, Серебряное Древо.",
                 "downloadable": true
               }
             ]
