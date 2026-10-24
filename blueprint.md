@@ -650,14 +650,14 @@
 5. Зафиксировать изменения в git через 2-коммитный воркфлоу.
 
 ### Шаги реализации
-- [ ] Добавить вычисление `isSingle` и классы `is-single has-single-item` в `src/components/blocks/LinksBlock.jsx`.
-- [ ] Обновить стили `.tz-links-container.tz-links-grid` и одиночной карточки `.tz-link-card` в `src/styles/tzpage.css`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: stretch single link card to full block width`).
-- [ ] Провести визуальный аудит отображения одиночной ссылки (лордок) и мульти-ссылок (плейлисты, соплеменники).
-- [ ] Сделать второй коммит финализации (`fix: polish single link card full-width styling and responsive grid`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить вычисление `isSingle` и классы `is-single has-single-item` в `src/components/blocks/LinksBlock.jsx`.
+- [x] Обновить стили `.tz-links-container.tz-links-grid` и одиночной карточки `.tz-link-card` в `src/styles/tzpage.css`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: stretch single link card to full block width`).
+- [x] Провести визуальный аудит отображения одиночной ссылки (лордок) и мульти-ссылок (плейлисты, соплеменники).
+- [x] Сделать второй коммит финализации (`fix: polish single link card full-width styling and responsive grid`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
