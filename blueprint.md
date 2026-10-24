@@ -538,9 +538,9 @@
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: restore canonical palette background #342840 with top-to-bottom gradient`).
-- [ ] Провести визуальный аудит цветовых переходов, шапки и мобильного меню.
-- [ ] Сделать второй коммит финализации (`fix: polish background gradient distribution and header fade`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести визуальный аудит цветовых переходов, шапки и мобильного меню.
+- [x] Сделать второй коммит финализации (`fix: polish background gradient distribution and header fade`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
