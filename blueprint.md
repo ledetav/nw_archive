@@ -374,10 +374,11 @@
 6. Зафиксировать изменения в репозитории через 2-коммитный воркфлоу.
 
 ### Шаги реализации
-- [ ] Добавить в `ImageCarousel.jsx` надежное определение габаритов активного изображения (через `img.naturalWidth` и `img.clientWidth`) и классы `.is-small` / `.icon-only` для кнопок увеличения и скачивания.
-- [ ] Убрать рендеринг текстовых спанов при `isCurrentSmall` для обеих кнопок и масштабировать размер иконок.
-- [ ] Описать CSS-стили `.tz-zoom-btn.is-small`, `.tz-download-btn.is-small` и `.tz-carousel-inner.is-small-image` в `src/styles/tzpage.css`.
-- [ ] Проверить линтер (`npm run lint`).
-- [ ] Сделать первый коммит реализации.
-- [ ] Проверить в браузере отображение для маленьких картинок (`modelka.png`) и больших (`enterprise_horizon.jpg`).
-- [ ] Выполнить финальный коммит и обновить статус в `blueprint.md`.
+- [x] Добавить в `ImageCarousel.jsx` надежное определение габаритов активного изображения (через `img.naturalWidth` и `img.clientWidth`) и классы `.is-small` / `.icon-only` для кнопок увеличения и скачивания.
+- [x] Убрать рендеринг текстовых спанов при `isCurrentSmall` для обеих кнопок и масштабировать размер иконок.
+- [x] Описать CSS-стили `.tz-zoom-btn.is-small`, `.tz-download-btn.is-small` и `.tz-carousel-inner.is-small-image` в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm run lint`).
+- [x] Сделать первый коммит реализации.
+- [x] Проверить в браузере отображение для маленьких картинок (`modelka.png`) и больших (`enterprise_horizon.jpg`).
+- [x] Выполнить финальный коммит и обновить статус в `blueprint.md`.
+
