@@ -10,7 +10,7 @@
   },
   "designSystem": {
     "colors": {
-      "background": "#291F33",
+      "background": "#342840",
       "textMain": "#BCDEDD",
       "textSecondary": "#8AB9BF",
       "headingMain": "#69C5DC",
@@ -22,8 +22,8 @@
       "grape": "#564A70"
     },
     "background": {
-      "color": "#291F33",
-      "gradient": "linear-gradient(to bottom, #291F33 0%, #291F33 70%, #342840 100%)",
+      "color": "#342840",
+      "gradient": "linear-gradient(to bottom, #291F33 0%, #342840 30%, #342840 100%)",
       "attachment": "fixed"
     }
   },
@@ -283,7 +283,7 @@
       "title": "Шапка",
       "header": {
         "image": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
-        "gradientColor": "#291F33"
+        "gradientColor": "#342840"
       },
       "blocks": [
         {
