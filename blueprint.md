@@ -886,3 +886,23 @@
 - [x] Провести аудит рендеринга и форматирования в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize part 1 narrative requirements and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 35. Добавление примечания о количестве записей и лимите иллюстраций
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json` (раздел `text-part-1`):
+   - Добавить текстовый блок `TextBlock` во вводную часть раздела с пояснением:
+     `"𐏐 Писатель может сделать сколько угодно таких записей, но артов будет только к трём, что описаны в этом разделе."`
+2. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Добавить текстовый блок в раздел `text-part-1` в `src/data/gorizont_sobytiy.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add note about arbitrary number of log entries with three arts limit`).
+- [x] Провести аудит рендеринга и форматирования в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize log entries note and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
