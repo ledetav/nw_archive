@@ -800,13 +800,13 @@
 3. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Обновить `caption` изображения в карточке Солнушка в `src/data/gorizont_sobytiy.json`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: update Solnushek image caption to in-game model`).
-- [ ] Провести визуальный аудит отображения подписи под каруселью персонажа.
-- [ ] Сделать второй коммит финализации (`fix: finalize Solnushek caption and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `caption` изображения в карточке Солнушка в `src/data/gorizont_sobytiy.json`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: update Solnushek image caption to in-game model`).
+- [x] Провести визуальный аудит отображения подписи под каруселью персонажа.
+- [x] Сделать второй коммит финализации (`fix: finalize Solnushek caption and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
