@@ -19,7 +19,7 @@ export function TzPage() {
 
   const sections = projectData?.sections || [];
 
-  // Извлекаем id секции из URL hash (с безопасным декодированием спецсимволов)
+  // Извлекаем id секции или якорного блока из URL hash (с безопасным декодированием спецсимволов)
   const rawHash = (() => {
     try {
       return decodeURIComponent((location.hash || '').replace(/^#/, ''));
@@ -28,11 +28,42 @@ export function TzPage() {
     }
   })();
 
+  // 1. Прямое совпадение по ID секции
+  // 2. Если не найдено — поиск секции, содержащей вложенный блок с таким id / anchorId / slug-именем
   const matchedSection = sections.find(
     (sec) => sec.id.toLowerCase() === rawHash.toLowerCase()
-  );
+  ) || (rawHash ? sections.find((sec) =>
+    sec.blocks?.some((b) => {
+      const bId = b.props?.id || b.props?.anchorId;
+      if (bId && bId.toLowerCase() === rawHash.toLowerCase()) return true;
+      const bName = b.props?.name || b.props?.title;
+      if (bName) {
+        const slug = bName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-');
+        if (slug === rawHash.toLowerCase()) return true;
+      }
+      return false;
+    })
+  ) : null);
+
   const activeSection = matchedSection || sections[0];
   const activeSectionId = activeSection ? activeSection.id : '';
+
+  // Плавная прокрутка к конкретному элементу, если в URL указан якорный хэш блока
+  useEffect(() => {
+    if (!rawHash) return;
+    // Если хэш — это сама секция, скролл обрабатывается в handleMenuClick
+    if (activeSectionId && activeSectionId.toLowerCase() === rawHash.toLowerCase()) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      const targetElement = document.getElementById(rawHash);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, [rawHash, activeSectionId]);
 
   // Очистка таймера копирования при размонтировании
   useEffect(() => {

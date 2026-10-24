@@ -483,3 +483,37 @@
 - [x] Сделать второй коммит финализации (`fix: polish sticky mobile glass header blur and z-index layering`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 19. Новый компонент карточки персонажа `CharacterCard` с якорной ссылкой и интеграция Солнушка
+
+### Задача
+1. Создать отдельный переиспользуемый компонент `CharacterCard` (`src/components/blocks/CharacterCard.jsx`):
+   - Заголовок с именем персонажа (например, «Солнушек»), бейджем роли и интерактивной кнопкой-якорем (🔗).
+   - Поддержка прямой якорной ссылки: при клике на иконку якоря копируется прямая ссылка в буфер обмена (`navigator.clipboard.writeText`), появляется бейдж «Ссылка скопирована!», а в URL подставляется `#anchorId`.
+   - Встроенная галерея `ImageCarousel` с поддержкой полноэкранного лайтбокса, свайпов и скачивания.
+   - Описание персонажа с сохранением форматирования абзацев и автоматической линковкой ссылок (`linkifyText`).
+   - Эстетичное оформление отдельной карточки (`.tz-character-card`): матовое стекло, мягкие тени, подсветка при переходе по якорю (`.tz-character-card:target` и класс подсвечивания).
+2. Поддержать якорную навигацию к блокам в `src/pages/TzPage.jsx`:
+   - Автоматическое определение секции по ID вложенного блока из URL hash (`#solnushek`).
+   - Плавный скролл к целевому элементу (`scrollIntoView({ behavior: 'smooth' })`) с безопасным смещением `scroll-margin-top`, предотвращающим перекрытие липкой шапкой.
+3. Зарегистрировать `CharacterCard` в `src/utils/ComponentMap.js`.
+4. Оформить карточку второстепенного персонажа «Солнушек» в разделе `secondary-characters` файла `src/data/gorizont_sobytiy.json`.
+5. Сгенерировать качественный арт персонажа Солнушек (`solnushek_art.jpg`) без плейсхолдеров.
+6. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+7. Зафиксировать изменения в git через 2-коммитный воркфлоу.
+
+### Шаги реализации
+- [x] Сгенерировать графический ассет для персонажа Солнушек в `public/assets/gorizont_sobytiy/solnushek_art.jpg`.
+- [x] Создать компонент `src/components/blocks/CharacterCard.jsx`.
+- [x] Зарегистрировать `CharacterCard` в `src/utils/ComponentMap.js`.
+- [x] Добавить поддержку поиска секции по block id и плавного скролла в `src/pages/TzPage.jsx`.
+- [x] Описать CSS-стили `.tz-character-card`, `.tz-character-anchor-btn`, `.tz-character-card:target` в `src/styles/tzpage.css`.
+- [x] Обновить раздел `secondary-characters` в `src/data/gorizont_sobytiy.json` с карточкой Солнушка.
+- [x] Документировать изменения в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add CharacterCard block with anchor linking and Solnushek profile`).
+- [ ] Провести аудит перехода по якорной ссылке `#solnushek`, копирования ссылки и мобильной верстки.
+- [ ] Сделать второй коммит финализации (`fix: polish CharacterCard anchor scrolling and highlight styles`).
+- [ ] Актуализировать статус в `blueprint.md`.
+

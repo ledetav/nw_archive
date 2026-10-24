@@ -1763,4 +1763,211 @@
   }
 }
 
+/* =========================================
+   8. КАРТОЧКА ПЕРСОНАЖА (CharacterCard)
+   ========================================= */
+
+.tz-character-card {
+  position: relative;
+  scroll-margin-top: 6rem;
+  padding: 1.75rem;
+  border-radius: 0.85rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 25%);
+  border: 1px solid rgb(from var(--text-main) r g b / 16%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+/* Эффект подсветки при переходе по якорю или клике на копирование */
+@keyframes characterTargetGlow {
+  0% {
+    box-shadow: 0 0 0 rgba(2, 150, 246, 0);
+  }
+  40% {
+    box-shadow: 0 0 35px rgb(from var(--accent) r g b / 55%);
+  }
+  100% {
+    box-shadow: 0 0 20px rgb(from var(--accent) r g b / 30%);
+  }
+}
+
+.tz-character-card:target,
+.tz-character-card.highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px rgb(from var(--accent) r g b / 35%), 0 12px 35px rgba(0, 0, 0, 0.4);
+  animation: characterTargetGlow 1.2s ease-out;
+}
+
+.tz-character-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgb(from var(--text-main) r g b / 14%);
+}
+
+.tz-character-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.tz-character-name {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--heading-main);
+  font-family: var(--font-h2);
+  letter-spacing: -0.02em;
+}
+
+.tz-character-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgb(from var(--accent) r g b / 18%);
+  color: var(--accent);
+  border: 1px solid rgb(from var(--accent) r g b / 35%);
+  letter-spacing: 0.02em;
+}
+
+/* Интерактивная кнопка-якорь для шаринга */
+.tz-character-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 45%);
+  border: 1px solid rgb(from var(--text-main) r g b / 20%);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.tz-character-anchor-btn:hover {
+  background-color: rgb(from var(--accent) r g b / 25%);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.tz-character-anchor-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tz-character-anchor-btn.copied {
+  background-color: rgba(34, 197, 94, 0.22);
+  border-color: rgb(34, 197, 94);
+  color: #86efac;
+}
+
+.tz-character-anchor-hint {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tz-character-anchor-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Галерея картинок персонажа */
+.tz-character-gallery {
+  width: 100%;
+}
+
+.tz-character-gallery .tz-carousel-inner {
+  margin: 0 auto;
+  border-radius: 0.65rem;
+}
+
+/* Текстовый блок описания персонажа */
+.tz-character-bio {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.65rem;
+  background-color: rgb(from var(--sidebar-bg) r g b / 16%);
+  border: 1px solid rgb(from var(--text-main) r g b / 10%);
+  line-height: 1.75;
+  font-size: 1.025rem;
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+.tz-character-bio .tz-text-content {
+  opacity: 0.95;
+  white-space: pre-line;
+}
+
+/* Ссылки внутри карточки персонажа */
+.tz-character-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.tz-character-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgb(from var(--sidebar-bg) r g b / 40%);
+  border: 1px solid rgb(from var(--accent) r g b / 35%);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.tz-character-link-pill:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .tz-character-card {
+    padding: 1.25rem;
+    gap: 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .tz-character-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .tz-character-name {
+    font-size: 1.45rem;
+  }
+
+  .tz-character-bio {
+    padding: 1rem 1.15rem;
+    font-size: 0.95rem;
+  }
+}
+
+
 
