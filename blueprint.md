@@ -976,3 +976,24 @@
 - [x] Провести аудит отображения раздела шапки в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize banner section layout and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 39. Обновление карусели в разделе «Арты первой части»
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json` (раздел `arts-part-1`):
+   - Удалить все изображения из карусели кроме первого (`/assets/gorizont_sobytiy/part1_sketch.png`).
+   - Установить подпись к изображению:
+     `"скетчи артов первой части @ Кифри, Серебряное Древо."`
+2. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Оставить только первое изображение и обновить подпись в `src/data/gorizont_sobytiy.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: keep only sketch in part 1 arts with Kifri author caption`).
+- [x] Провести аудит отображения раздела в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize part 1 arts carousel and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
