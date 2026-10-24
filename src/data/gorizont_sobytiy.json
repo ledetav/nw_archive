@@ -205,7 +205,7 @@
               {
                 "title": "Голосок",
                 "id": "1493392",
-                "badge": "Без ссылки"
+                "badge": "Без ссылки на ВК"
               },
               {
                 "title": "Чернь Полуночи",
@@ -230,7 +230,7 @@
               {
                 "title": "Хрипка",
                 "id": "1712469",
-                "badge": "Без ссылки"
+                "badge": "Без ссылки на ВК"
               },
               {
                 "title": "Лисенок",
@@ -273,15 +273,15 @@
               {
                 "imageUrl": "/assets/gorizont_sobytiy/palette.png",
                 "colors": [
-                  { "hex": "#342840", "name": "Midnight Violet (100% Основной фон / Глубокий космос)" },
-                  { "hex": "#564A70", "name": "Vintage Grape (Вторичный фон и панели)" },
-                  { "hex": "#805489", "name": "Vintage Lavender (Фиолетовый глаз Полуденья / Заголовки)" },
-                  { "hex": "#448FA4", "name": "Pacific Cyan (Границы и контуры LCARS)" },
-                  { "hex": "#69C5DC", "name": "Sky Blue (Основные заголовки / Варп-свечение)" },
-                  { "hex": "#8AB9BF", "name": "Light Blue Muted (Вспомогательный текст)" },
-                  { "hex": "#BCDEDD", "name": "Light Blue (Основной текст страницы)" },
-                  { "hex": "#0296F6", "name": "Dodger Blue (Starfleet Science Division Blue)" },
-                  { "hex": "#D8263E", "name": "Classic Crimson (Starfleet Command/Engineering Red)" }
+                  { "hex": "#342840" },
+                  { "hex": "#564A70" },
+                  { "hex": "#805489" },
+                  { "hex": "#448FA4" },
+                  { "hex": "#69C5DC" },
+                  { "hex": "#8AB9BF" },
+                  { "hex": "#BCDEDD" },
+                  { "hex": "#0296F6" },
+                  { "hex": "#D8263E" }
                 ]
               }
             ]

@@ -990,6 +990,12 @@
   align-items: center;
 }
 
+.tz-color-hex:only-child {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
 .tz-copied-badge {
   display: inline-flex;
   align-items: center;

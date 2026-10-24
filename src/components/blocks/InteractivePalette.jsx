@@ -128,14 +128,14 @@ export const InteractivePalette = ({ palettes, description }) => {
               aria-pressed={isCopied}
               className={`tz-color-card ${isCopied ? 'copied' : ''}`}
               title="Нажмите, чтобы скопировать HEX-код"
-              aria-label={`Цвет ${color.name}, код ${formattedHex}. ${isCopied ? 'Скопировано в буфер обмена' : 'Нажмите, чтобы скопировать'}`}
+              aria-label={`Цвет ${color.name ? `${color.name}, ` : ''}код ${formattedHex}. ${isCopied ? 'Скопировано в буфер обмена' : 'Нажмите, чтобы скопировать'}`}
             >
               <div 
                 className="tz-color-circle" 
                 style={{ backgroundColor: color.hex }}
               />
               <div className="tz-color-info">
-                <p className="tz-color-name">{color.name}</p>
+                {color.name && <p className="tz-color-name">{color.name}</p>}
                 <p className="tz-color-hex" aria-live="polite">
                   {isCopied ? (
                     <span className="tz-copied-badge">
