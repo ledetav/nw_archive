@@ -710,16 +710,16 @@
 5. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Добавить CSS-переменные `--cyan` и `--grape` в `src/pages/TzPage.jsx` и `:root` в `src/styles/tzpage.css`.
-- [ ] Реализовать логику бейджиков (`effectiveBadge`, `badgeType`: cyan/grape) и скрытие префикса «ID:» в `src/components/blocks/LinksBlock.jsx`.
-- [ ] Настроить стили `.tz-link-id-val`, `.badge-cyan` и `.badge-grape` в `src/styles/tzpage.css`.
-- [ ] Обновить описание и бейджики в `src/data/gorizont_sobytiy.json`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add cyan/grape VK badges, simplify ID row, and update contacts description`).
-- [ ] Провести визуальный аудит отображения контактов.
-- [ ] Сделать второй коммит финализации (`fix: polish VK badge styles and ID contrast`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить CSS-переменные `--cyan` и `--grape` в `src/pages/TzPage.jsx` и `:root` в `src/styles/tzpage.css`.
+- [x] Реализовать логику бейджиков (`effectiveBadge`, `badgeType`: cyan/grape) и скрытие префикса «ID:» в `src/components/blocks/LinksBlock.jsx`.
+- [x] Настроить стили `.tz-link-id-val`, `.badge-cyan` и `.badge-grape` в `src/styles/tzpage.css`.
+- [x] Обновить описание и бейджики в `src/data/gorizont_sobytiy.json`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add cyan/grape VK badges, simplify ID row, and update contacts description`).
+- [x] Провести визуальный аудит отображения контактов.
+- [x] Сделать второй коммит финализации (`fix: polish VK badge styles and ID contrast`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
