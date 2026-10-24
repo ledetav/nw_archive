@@ -736,14 +736,14 @@
 5. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Обновить `src/components/blocks/LinksBlock.jsx`: убрать генерацию бейджика «ВК», оставить только бейджик «Без ВК» (`badgeType: 'grape'`) для контактов без ссылки.
-- [ ] Уточнить описание блока ссылок в `src/data/gorizont_sobytiy.json`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: remove VK badge and keep only no-VK indicator`).
-- [ ] Провести визуальный аудит отображения контактов.
-- [ ] Сделать второй коммит финализации (`fix: polish contacts badges layout and description`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `src/components/blocks/LinksBlock.jsx`: убрать генерацию бейджика «ВК», оставить только бейджик «Без ВК» (`badgeType: 'grape'`) для контактов без ссылки.
+- [x] Уточнить описание блока ссылок в `src/data/gorizont_sobytiy.json`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove VK badge and keep only no-VK indicator`).
+- [x] Провести визуальный аудит отображения контактов.
+- [x] Сделать второй коммит финализации (`fix: polish contacts badges layout and description`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
