@@ -1084,5 +1084,40 @@
 - [x] Сделать второй коммит финализации (`fix: finalize archive thumbnail and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 44. Очистка неиспользуемых ассетов проекта Горизонт Событий
+
+### Задача
+1. Провести инвентаризацию всех графических файлов в `public/assets/gorizont_sobytiy/` и сопоставить их с активными ссылками в коде и `src/data/gorizont_sobytiy.json`.
+2. Удалить устаревшие и неиспользуемые файлы:
+   - `banner.jpg`
+   - `character_ref.jpg`
+   - `inspo1.jpg`
+   - `poludenye_art.jpg`
+   - `solnushek_art.jpg`
+   - `spock_cat.jpg`
+   - `story_art1.jpg`
+   - `thumbnail.jpg`
+3. Сохранить все активно используемые ассеты:
+   - `banner_sketch.jpg` (скетч шапки)
+   - `enterprise_horizon.jpg` (фоновый баннер страницы ТЗ)
+   - `modelka.png` (моделька персонажа в игре и аватарка в архиве)
+   - `palette.png` (палитра блога)
+   - `part1_sketch.png` (скетч артов первой части)
+   - `solnushek_art.png` (моделька Солнушка)
+4. Проверить линтер (`npm run lint`), билд (`npm run build`).
+5. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Удалить 8 неиспользуемых файлов из `public/assets/gorizont_sobytiy/`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove unused media assets from gorizont_sobytiy`).
+- [x] Провести аудит проекта и целостности ссылок.
+- [x] Сделать второй коммит финализации (`fix: finalize asset cleanup and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
+
+
 
 
