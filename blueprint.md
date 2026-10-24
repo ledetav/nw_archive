@@ -513,7 +513,7 @@
 - [x] Документировать изменения в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: add CharacterCard block with anchor linking and Solnushek profile`).
-- [ ] Провести аудит перехода по якорной ссылке `#solnushek`, копирования ссылки и мобильной верстки.
-- [ ] Сделать второй коммит финализации (`fix: polish CharacterCard anchor scrolling and highlight styles`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести аудит перехода по якорной ссылке `#solnushek`, копирования ссылки и мобильной верстки.
+- [x] Сделать второй коммит финализации (`fix: polish CharacterCard anchor scrolling and highlight styles`).
+- [x] Актуализировать статус в `blueprint.md`.
 

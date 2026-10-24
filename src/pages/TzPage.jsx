@@ -56,14 +56,33 @@ export function TzPage() {
       return;
     }
     const timer = setTimeout(() => {
-      const targetElement = document.getElementById(rawHash);
+      let targetElement = document.getElementById(rawHash);
+      // Если по прямому хэшу не найдено, ищем по зарегистрированным блокам в активной секции
+      if (!targetElement && activeSection?.blocks) {
+        const matchedBlock = activeSection.blocks.find((b) => {
+          const bId = b.props?.id || b.props?.anchorId;
+          const bName = b.props?.name || b.props?.title;
+          const slug = bName ? bName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-') : '';
+          return (
+            (bId && bId.toLowerCase() === rawHash.toLowerCase()) ||
+            (slug && slug === rawHash.toLowerCase())
+          );
+        });
+        if (matchedBlock) {
+          const targetId = matchedBlock.props?.id || matchedBlock.props?.anchorId;
+          if (targetId) {
+            targetElement = document.getElementById(targetId);
+          }
+        }
+      }
+
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, 120);
 
     return () => clearTimeout(timer);
-  }, [rawHash, activeSectionId]);
+  }, [rawHash, activeSectionId, activeSection]);
 
   // Очистка таймера копирования при размонтировании
   useEffect(() => {

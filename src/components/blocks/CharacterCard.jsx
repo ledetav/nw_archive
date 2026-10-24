@@ -131,6 +131,7 @@ export function CharacterCard({
           onClick={handleCopyAnchor}
           title={isCopied ? 'Ссылка на персонажа скопирована!' : `Скопировать якорную ссылку на ${characterName}`}
           aria-label={`Скопировать якорную ссылку на ${characterName}`}
+          aria-live="polite"
         >
           {isCopied ? (
             <>
