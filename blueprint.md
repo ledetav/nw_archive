@@ -418,11 +418,11 @@
 3. Зафиксировать изменения в git через 2-коммитный воркфлоу.
 
 ### Шаги реализации
-- [ ] Обновить карточку лордока в `src/data/gorizont_sobytiy.json` (`title: "Лордок персонажа"`, `linkText: "Нажмите, чтобы открыть"`).
-- [ ] Документировать изменения в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: update lordoc card title and link label in character info`).
-- [ ] Провести аудит отображения в браузере.
-- [ ] Сделать второй коммит финализации (`fix: polish lordoc card text and link action in Gorizont Sobytiy`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить карточку лордока в `src/data/gorizont_sobytiy.json` (`title: "Лордок персонажа"`, `linkText: "Нажмите, чтобы открыть"`).
+- [x] Документировать изменения в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: update lordoc card title and link label in character info`).
+- [x] Провести аудит отображения в браузере.
+- [x] Сделать второй коммит финализации (`fix: polish lordoc card text and link action in Gorizont Sobytiy`).
+- [x] Актуализировать статус в `blueprint.md`.
 
