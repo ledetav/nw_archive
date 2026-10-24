@@ -1038,3 +1038,30 @@
 - [x] Сделать второй коммит финализации (`fix: finalize part 1 arts text block and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 42. Очистка и упрощение раздела шапки блога
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json` (раздел `header-design`):
+   - Удалить верхний баннер раздела (`"header": { ... }`).
+   - Удалить блок технических требований («Технические требования к шапке»).
+   - Удалить заголовок (`"title"`) у описания сцены шапки, оставив чистый `TextBlock` с текстом.
+   - В карусели изображений оставить только первое изображение (`banner_sketch.jpg`), удалив остальные референсы.
+   - Задать подпись к изображению: `скетч шапки \n@ Кифри, Серебряное Древо.`.
+2. В `src/styles/tzpage.css`:
+   - Добавить `white-space: pre-line;` к `.tz-carousel-caption` для аккуратного переноса строк авторских подписей.
+3. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Добавить `white-space: pre-line;` в `.tz-carousel-caption` в `src/styles/tzpage.css`.
+- [x] Обновить раздел `header-design` в `src/data/gorizont_sobytiy.json` (удалить баннер секции, тех. требования, тайтл описания и лишние изображения).
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: clean up header banner section and references`).
+- [x] Провести аудит отображения раздела в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize header section and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
+
+
