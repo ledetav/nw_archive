@@ -789,6 +789,25 @@
 - [x] Сделать второй коммит финализации (`fix: polish Solnushek image caption and character card metadata`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 31. Обновление подписи к изображению Солнушка
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json` заменить подпись (`caption`) к изображению персонажа Солнушек:
+   - Заменить `СОЛНУШЕК | БЛИЗОСТЬ РАССВЕТА` на `Моделька в игровой`.
+2. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [ ] Обновить `caption` изображения в карточке Солнушка в `src/data/gorizont_sobytiy.json`.
+- [ ] Документировать план и статус в `blueprint.md`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: update Solnushek image caption to in-game model`).
+- [ ] Провести визуальный аудит отображения подписи под каруселью персонажа.
+- [ ] Сделать второй коммит финализации (`fix: finalize Solnushek caption and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
