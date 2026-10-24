@@ -473,13 +473,13 @@
 4. Зафиксировать изменения в git через 2-коммитный воркфлоу.
 
 ### Шаги реализации
-- [ ] Добавить в `src/styles/tzpage.css` стили `position: sticky; top: 0` с эффектом блюра `backdrop-filter: blur(16px)` для `.tz-global-header.has-banner` на мобильных экранах.
-- [ ] Настроить полупрозрачность баннера и границу разделения.
-- [ ] Скорректировать z-index иерархию для `.tz-sidebar`, `.tz-mobile-overlay` и `.tz-mobile-menu-btn`.
-- [ ] Документировать архитектурные изменения в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add sticky frosted glass header on mobile viewports`).
-- [ ] Провести аудит поведения при скролле на мобильных экранах.
-- [ ] Сделать второй коммит финализации (`fix: polish sticky mobile glass header blur and z-index layering`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить в `src/styles/tzpage.css` стили `position: sticky; top: 0` с эффектом блюра `backdrop-filter: blur(16px)` для `.tz-global-header.has-banner` на мобильных экранах.
+- [x] Настроить полупрозрачность баннера и границу разделения.
+- [x] Скорректировать z-index иерархию для `.tz-sidebar`, `.tz-mobile-overlay` и `.tz-mobile-menu-btn`.
+- [x] Документировать архитектурные изменения в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add sticky frosted glass header on mobile viewports`).
+- [x] Провести аудит поведения при скролле на мобильных экранах.
+- [x] Сделать второй коммит финализации (`fix: polish sticky mobile glass header blur and z-index layering`).
+- [x] Актуализировать статус в `blueprint.md`.
 
