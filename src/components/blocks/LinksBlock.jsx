@@ -224,12 +224,14 @@ export const LinksBlock = ({
     }
   };
 
+  const isSingle = Boolean(items && items.length === 1);
+
   return (
-    <div className="tz-links-block">
+    <div className={`tz-links-block ${isSingle ? 'is-single has-single-item' : ''}`}>
       {title && <h3 className="tz-text-title">{title}</h3>}
       {description && <p className="tz-links-desc">{linkifyText(description)}</p>}
 
-      <div className={`tz-links-container tz-links-${layout}`}>
+      <div className={`tz-links-container tz-links-${layout} ${isSingle ? 'is-single has-single-item' : ''}`}>
         {items.map((rawItem, idx) => {
           const isString = typeof rawItem === 'string';
           const url = isString ? rawItem : (rawItem.url || rawItem.link || rawItem.href || '');

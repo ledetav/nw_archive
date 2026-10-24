@@ -632,6 +632,33 @@
 - [x] Сделать второй коммит финализации (`fix: polish compact share button alignment and touch feedback`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 25. Растягивание одиночной блок-ссылки на всю ширину родительского блока
+
+### Задача
+1. Обеспечить растягивание карточки-ссылки (`.tz-link-card`) на всю ширину (`100%`) родительского контейнера/блока (`.tz-links-block`), если в блоке находится только одна ссылка (например, карточка лордока персонажа):
+   - Ранее на экранах `>= 600px` сетка `.tz-links-container.tz-links-grid` всегда применяла `grid-template-columns: repeat(2, 1fr)`, из-за чего одиночная ссылка занимала лишь половину ширины (левую колонку), а правая колонка оставалась пустой.
+2. В компоненте `src/components/blocks/LinksBlock.jsx`:
+   - Определять состояние одиночного элемента (`const isSingle = Boolean(items && items.length === 1)`).
+   - Добавлять классы `is-single has-single-item` к контейнерам `.tz-links-block` и `.tz-links-container`.
+3. В таблице стилей `src/styles/tzpage.css`:
+   - Для сетки `.tz-links-container.tz-links-grid` при наличии одного элемента (через классы `.is-single`, `.has-single-item` и современный псевдокласс `:has(> .tz-link-card:only-child)`) задавать `grid-template-columns: 1fr` даже на широких экранах (`@media (min-width: 600px)`).
+   - Гарантировать `grid-column: 1 / -1; width: 100%; box-sizing: border-box;` для одиночной карточки `.tz-link-card`.
+   - Сохранять корректную 2-колоночную сетку для блоков с несколькими ссылками (музыкальные плейлисты, контакты соплеменников).
+4. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+5. Зафиксировать изменения в git через 2-коммитный воркфлоу.
+
+### Шаги реализации
+- [ ] Добавить вычисление `isSingle` и классы `is-single has-single-item` в `src/components/blocks/LinksBlock.jsx`.
+- [ ] Обновить стили `.tz-links-container.tz-links-grid` и одиночной карточки `.tz-link-card` в `src/styles/tzpage.css`.
+- [ ] Документировать план и статус в `blueprint.md`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: stretch single link card to full block width`).
+- [ ] Провести визуальный аудит отображения одиночной ссылки (лордок) и мульти-ссылок (плейлисты, соплеменники).
+- [ ] Сделать второй коммит финализации (`fix: polish single link card full-width styling and responsive grid`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 

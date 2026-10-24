@@ -1266,6 +1266,13 @@
   .tz-links-container.tz-links-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Если блок-ссылка одна, растягиваем ее на весь родительский блок */
+  .tz-links-container.tz-links-grid.is-single,
+  .tz-links-container.tz-links-grid.has-single-item,
+  .tz-links-container.tz-links-grid:has(> .tz-link-card:only-child) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tz-links-container.tz-links-list {
@@ -1287,6 +1294,15 @@
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Одиночная блок-ссылка гарантированно растягивается на всю ширину родительского блока */
+.tz-links-container.is-single .tz-link-card,
+.tz-links-container.has-single-item .tz-link-card,
+.tz-links-container > .tz-link-card:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
 }
 
 /* Растянутая нативная ссылка на всю площадь карточки */
