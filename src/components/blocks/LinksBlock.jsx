@@ -235,6 +235,7 @@ export const LinksBlock = ({
         {items.map((rawItem, idx) => {
           const isString = typeof rawItem === 'string';
           const url = isString ? rawItem : (rawItem.url || rawItem.link || rawItem.href || '');
+          const hasUrl = Boolean(url);
           const badge = !isString ? (rawItem.badge || rawItem.tag || rawItem.role) : null;
           const hasId = !isString && (rawItem.id !== undefined && rawItem.id !== null && String(rawItem.id).trim() !== '');
           const strId = hasId ? String(rawItem.id).trim() : null;
@@ -271,7 +272,6 @@ export const LinksBlock = ({
 
           const hasDistinctTitle = Boolean(displayTitle && !isTitleSameAsId);
           const iconNode = getSituationalIcon(rawItem, url, shouldShowIcons);
-          const hasUrl = Boolean(url);
           const isCopied = hasId && copiedId === strId;
 
           return (

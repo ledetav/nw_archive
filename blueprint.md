@@ -745,6 +745,28 @@
 - [x] Сделать второй коммит финализации (`fix: polish contacts badges layout and description`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 29. Исправление ReferenceError (hasUrl TDZ) в LinksBlock
+
+### Задача
+1. Устранить ошибку времени выполнения:
+   `Uncaught ReferenceError: Cannot access 'hasUrl' before initialization at LinksBlock.jsx:261`
+   - Переменная `hasUrl` использовалась в блоке вычисления бейджика `(!hasUrl)` до своего объявления `const hasUrl = Boolean(url)` (Temporal Dead Zone).
+2. В компоненте `src/components/blocks/LinksBlock.jsx`:
+   - Перенести объявление `const hasUrl = Boolean(url);` наверх, непосредственно после вычисления `url`.
+3. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [ ] Перенести объявление `hasUrl` перед проверкой `!hasUrl` в `src/components/blocks/LinksBlock.jsx`.
+- [ ] Документировать план и статус в `blueprint.md`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`fix: declare hasUrl before usage in LinksBlock to fix ReferenceError`).
+- [ ] Провести аудит рендеринга страницы и карточек ссылок в браузере.
+- [ ] Сделать второй коммит финализации (`fix: verify links block initialization and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
