@@ -808,13 +808,34 @@
 - [x] Сделать второй коммит финализации (`fix: finalize Solnushek caption and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
 
+## 32. Скрытие и отмена создания якоря при единственном второстепенном персонаже
 
+### Задача
+1. Если второстепенный персонаж в разделе один (`characterCardsCount <= 1`):
+   - Не создавать якорь для карточки персонажа (`anchorId` / `targetAnchorId` не регистрируется).
+   - Скрыть интерактивную кнопку-якорь `.tz-character-anchor-btn` (`#якорь`) в карточке персонажа, исключая дублирование со ссылкой на весь раздел (`tz-share-btn`).
+2. Если в разделе содержится несколько второстепенных персонажей (`characterCardsCount > 1`):
+   - Для каждого персонажа автоматически создавать индивидуальный якорь и отображать кнопку `#якорь` для точечного перехода и шаринга.
+3. В `src/components/blocks/CharacterCard.jsx`:
+   - Поддержать параметры `isSingleCharacter` и опциональный `showAnchor`.
+   - Формировать `shouldCreateAnchor = typeof showAnchor === 'boolean' ? showAnchor : (!isSingleCharacter && Boolean(anchorId));`.
+   - Если якорь не создается, не устанавливать `id` на `<article>` и не рендерить кнопку-якорь.
+4. В `src/pages/TzPage.jsx`:
+   - Вычислять количество `CharacterCard` в блоках активной секции и передавать `isSingleCharacter={characterCardsCount <= 1}` в пропсы компонента карточки.
+5. В `src/data/gorizont_sobytiy.json`:
+   - Удалить явный `anchorId: "solnushek"` и `id: "solnushek"` из пропсов карточки Солнушка в секции `secondary-characters`.
+6. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+7. Выполнить 2-коммитный воркфлоу в git.
 
-
-
-
-
-
-
-
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить логику генерации якоря в `src/components/blocks/CharacterCard.jsx`.
+- [x] Передавать флаг `isSingleCharacter` из `src/pages/TzPage.jsx`.
+- [x] Удалить `anchorId` карточки Солнушка в `src/data/gorizont_sobytiy.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: suppress anchor creation for single secondary character`).
+- [x] Провести аудит рендеринга карточки Солнушка без якорной кнопки.
+- [x] Сделать второй коммит финализации (`fix: finalize single character layout and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
