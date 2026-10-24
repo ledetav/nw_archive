@@ -759,13 +759,13 @@
 4. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Перенести объявление `hasUrl` перед проверкой `!hasUrl` в `src/components/blocks/LinksBlock.jsx`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`fix: declare hasUrl before usage in LinksBlock to fix ReferenceError`).
-- [ ] Провести аудит рендеринга страницы и карточек ссылок в браузере.
-- [ ] Сделать второй коммит финализации (`fix: verify links block initialization and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Перенести объявление `hasUrl` перед проверкой `!hasUrl` в `src/components/blocks/LinksBlock.jsx`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`fix: declare hasUrl before usage in LinksBlock to fix ReferenceError`).
+- [x] Провести аудит рендеринга страницы и карточек ссылок в браузере.
+- [x] Сделать второй коммит финализации (`fix: verify links block initialization and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
