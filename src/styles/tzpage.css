@@ -62,6 +62,19 @@
   background-color: var(--bg-color);
 }
 
+@media (max-width: 768px) {
+  .tz-global-header.has-banner {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background-color: rgb(from var(--bg-color) r g b / 85%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgb(from var(--sidebar-bg) r g b / 40%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
 .tz-header-banner {
   position: relative;
   width: 100%;
@@ -72,6 +85,10 @@
 @media (max-width: 768px) {
   .tz-header-banner {
     height: 110px !important;
+    background-color: rgb(from var(--bg-color) r g b / 75%);
+  }
+  .tz-header-banner-img {
+    opacity: 0.7;
   }
 }
 
@@ -402,7 +419,7 @@
   right: 0;
   left: auto;
   height: 100vh;
-  z-index: 40;
+  z-index: 60;
   width: 300px;
   background-color: var(--sidebar-bg);
   /* Оставляем фон для выезжающего меню на мобилке */
@@ -605,7 +622,7 @@
   position: fixed;
   top: 0.5rem;
   right: 1.5rem;
-  z-index: 50;
+  z-index: 70;
   padding: 0.6rem;
   background-color: transparent;
   color: var(--accent);
@@ -630,6 +647,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    z-index: 70;
   }
 
   .tz-mobile-menu-btn:hover {
@@ -652,6 +670,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    z-index: 70;
   }
 
   .tz-mobile-menu-btn svg {
@@ -677,7 +696,7 @@
   inset: 0;
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
-  z-index: 30;
+  z-index: 55;
 }
 
 @media (min-width: 768px) {
