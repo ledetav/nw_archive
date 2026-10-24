@@ -245,26 +245,22 @@ export const LinksBlock = ({
           // Опциональное примечание или описание (без показа сырой ссылки по умолчанию)
           const noteText = !isString ? (rawItem.description || rawItem.desc || rawItem.note || rawItem.subtitle || rawItem.linkText) : null;
 
-          // Определение наличия ссылки на ВК и типа бейджика (cyan - есть ВК, grape - нет ВК)
-          const hasVk = Boolean(url && (url.includes('vk.com') || url.includes('vk.ru')));
           let effectiveBadge = badge;
           let badgeType = null;
 
-          if (!effectiveBadge && hasId) {
-            if (hasVk) {
-              effectiveBadge = 'ВК';
-              badgeType = 'cyan';
+          // Бейджик "ВК" удален по запросу, выводим только бейджик "Без ВК" для карточек без ссылки
+          if (effectiveBadge) {
+            const lower = String(effectiveBadge).trim().toLowerCase();
+            if (lower === 'вк' || lower === 'vk') {
+              effectiveBadge = null;
+            } else if (lower.includes('без') || lower.includes('нет') || lower.includes('no')) {
+              badgeType = 'grape';
             } else {
-              effectiveBadge = 'Без ВК';
-              badgeType = 'grape';
+              badgeType = 'default';
             }
-          } else if (effectiveBadge) {
-            const lower = String(effectiveBadge).toLowerCase();
-            if (lower.includes('без') || lower.includes('нет') || lower.includes('no')) {
-              badgeType = 'grape';
-            } else if (lower.includes('вк') || lower.includes('vk') || hasVk) {
-              badgeType = 'cyan';
-            }
+          } else if (hasId && !hasUrl) {
+            effectiveBadge = 'Без ВК';
+            badgeType = 'grape';
           }
 
           // Если title совпадает с id или отсутствует
