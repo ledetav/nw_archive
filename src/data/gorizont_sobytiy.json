@@ -348,19 +348,31 @@
         {
           "type": "ImageCarousel",
           "props": {
-            "description": "Концепт шапки блога: USS Enterprise у горизонта событий с мягким затемнением в нижней части.",
+            "description": "Скетч шапки и референсы: Полуденье за пультом управления звездолёта на фоне космоса.",
             "images": [
               {
-                "url": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
-                "caption": "Шапка: USS Enterprise NCC-1701 на границе горизонта событий сингулярности",
+                "url": "/assets/gorizont_sobytiy/banner_sketch.jpg",
+                "caption": "Скетч шапки: Полуденье за пультом корабля, световые блики и открытый космос",
                 "downloadable": true
               },
               {
-                "url": "/assets/gorizont_sobytiy/banner.jpg",
-                "caption": "Альтернативный концепт: гравитационная воронка над скалистым перевалом",
+                "url": "/assets/gorizont_sobytiy/poludenye_art.jpg",
+                "caption": "Референс персонажа: Полуденье в маске оленьего черепа",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
+                "caption": "Атмосферный референс: космическое пространство и горизонт событий",
                 "downloadable": true
               }
             ]
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Описание сцены шапки",
+            "content": "Полуденье сидит за пультом корабля, сквозь окна виден космос. Можно облегчить себе задачу и сделать что-то типа бликов световых, чтобы не рисовать полностью интерфейс и окружение, только те детали, что будут видны вне бликов (см. шапку на Упёртость Барана с машинками)."
           }
         },
         {
