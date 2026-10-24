@@ -628,9 +628,9 @@
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: make section share button compact and align next to title on mobile`).
-- [ ] Провести визуальный аудит отображения длинных и коротких заголовков на мобильных экранах.
-- [ ] Сделать второй коммит финализации (`fix: polish compact share button alignment and touch feedback`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести визуальный аудит отображения длинных и коротких заголовков на мобильных экранах.
+- [x] Сделать второй коммит финализации (`fix: polish compact share button alignment and touch feedback`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
