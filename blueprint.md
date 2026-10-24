@@ -1017,3 +1017,24 @@
 - [x] Провести аудит отображения раздела артов в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize arts section structure and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 41. Объединение описания артов первой части в единый текстовый блок без заголовка
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json` (раздел `arts-part-1`):
+   - Объединить три отдельных блока описания артов (`Арт 1`, `Арт 2`, `Арт 3`) в один единый `TextBlock`.
+   - Удалить заголовок (`"title"`), оставив в `props` только форматированный `content` с описанием сцен 1, 2 и 3.
+2. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Объединить описания артов в один `TextBlock` без заголовка в `src/data/gorizont_sobytiy.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: combine part 1 arts descriptions into single text block without title`).
+- [x] Провести аудит отображения раздела артов в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize part 1 arts text block and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
+
