@@ -397,11 +397,11 @@
 5. Зафиксировать изменения в 2 коммита по установленным правилам.
 
 ### Шаги реализации
-- [ ] Обновить конфигурацию фона и шапки в `src/data/gorizont_sobytiy.json` (`background.gradient`, `attachment: fixed`, `header.gradientColor`).
-- [ ] Документировать архитектурные изменения в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: apply vertical background gradient to Gorizont Sobytiy`).
-- [ ] Провести аудит плавности перехода и отображения на экране.
-- [ ] Сделать второй коммит финализации (`fix: polish background gradient stops and header fade in Gorizont Sobytiy`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить конфигурацию фона и шапки в `src/data/gorizont_sobytiy.json` (`background.gradient`, `attachment: fixed`, `header.gradientColor`).
+- [x] Документировать архитектурные изменения в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: apply vertical background gradient to Gorizont Sobytiy`).
+- [x] Провести аудит плавности перехода и отображения на экране.
+- [x] Сделать второй коммит финализации (`fix: polish background gradient stops and header fade in Gorizont Sobytiy`).
+- [x] Актуализировать статус в `blueprint.md`.
 
