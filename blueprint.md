@@ -604,9 +604,9 @@
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: add birthday playlists link cards to preferences`).
-- [ ] Провести визуальный аудит отображения плейлистов в блоге.
-- [ ] Сделать второй коммит финализации (`fix: polish playlists links layout and metadata`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести визуальный аудит отображения плейлистов в блоге.
+- [x] Сделать второй коммит финализации (`fix: polish playlists links layout and metadata`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
