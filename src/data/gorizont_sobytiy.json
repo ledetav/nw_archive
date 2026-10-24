@@ -4,7 +4,7 @@
   "thumbnail": "/assets/gorizont_sobytiy/thumbnail.jpg",
   "header": {
     "image": "/assets/gorizont_sobytiy/enterprise_horizon.jpg",
-    "gradientColor": "#291F33",
+    "gradientColor": "#564A70",
     "height": 280,
     "position": "center 45%"
   },
@@ -23,7 +23,7 @@
     },
     "background": {
       "color": "#342840",
-      "gradient": "linear-gradient(to bottom, #291F33 0%, #342840 30%, #342840 100%)",
+      "gradient": "linear-gradient(to bottom, #564A70 0%, #342840 30%, #342840 100%)",
       "attachment": "fixed"
     }
   },
