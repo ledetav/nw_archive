@@ -457,8 +457,6 @@
         {
           "type": "CharacterCard",
           "props": {
-            "id": "solnushek",
-            "anchorId": "solnushek",
             "name": "СОЛНУШЕК | БЛИЗОСТЬ РАССВЕТА",
             "carouselDescription": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [

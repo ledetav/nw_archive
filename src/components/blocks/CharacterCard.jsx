@@ -29,13 +29,22 @@ export function CharacterCard({
   content,
   description,
   links,
+  showAnchor,
+  isSingleCharacter = false,
 }) {
   const characterName = name || title || 'Персонаж';
   const characterRole = badge || role;
   const characterBio = content || description;
   
-  // Вычисляем стабильный ID для якоря
-  const targetAnchorId = (id || anchorId || characterName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-')).trim();
+  // Если второстепенный персонаж один (или showAnchor: false), якорь не создается
+  const shouldCreateAnchor = typeof showAnchor === 'boolean'
+    ? showAnchor
+    : !isSingleCharacter && Boolean(anchorId || id);
+
+  // Вычисляем стабильный ID для якоря только если якорь должен создаваться
+  const targetAnchorId = shouldCreateAnchor
+    ? (anchorId || id || characterName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-')).trim()
+    : null;
 
   const [isCopied, setIsCopied] = useState(false);
   const [isHighlighted, setIsHighlighted] = useState(false);
@@ -111,7 +120,7 @@ export function CharacterCard({
   return (
     <article 
       ref={cardRef}
-      id={targetAnchorId}
+      id={targetAnchorId || undefined}
       className={`tz-character-card ${isHighlighted ? 'highlighted' : ''}`}
       aria-label={`Карточка персонажа: ${characterName}`}
     >
@@ -124,27 +133,29 @@ export function CharacterCard({
           )}
         </div>
 
-        {/* Интерактивная кнопка-якорь для шаринга и быстрого перехода */}
-        <button
-          type="button"
-          className={`tz-character-anchor-btn ${isCopied ? 'copied' : ''}`}
-          onClick={handleCopyAnchor}
-          title={isCopied ? 'Ссылка на персонажа скопирована!' : `Скопировать якорную ссылку на ${characterName}`}
-          aria-label={`Скопировать якорную ссылку на ${characterName}`}
-          aria-live="polite"
-        >
-          {isCopied ? (
-            <>
-              <CheckIcon />
-              <span className="tz-character-anchor-text">Ссылка скопирована!</span>
-            </>
-          ) : (
-            <>
-              <LinkIcon />
-              <span className="tz-character-anchor-hint">#якорь</span>
-            </>
-          )}
-        </button>
+        {/* Интерактивная кнопка-якорь для шаринга и быстрого перехода (только если персонажей несколько или явно включен showAnchor) */}
+        {shouldCreateAnchor && targetAnchorId && (
+          <button
+            type="button"
+            className={`tz-character-anchor-btn ${isCopied ? 'copied' : ''}`}
+            onClick={handleCopyAnchor}
+            title={isCopied ? 'Ссылка на персонажа скопирована!' : `Скопировать якорную ссылку на ${characterName}`}
+            aria-label={`Скопировать якорную ссылку на ${characterName}`}
+            aria-live="polite"
+          >
+            {isCopied ? (
+              <>
+                <CheckIcon />
+                <span className="tz-character-anchor-text">Ссылка скопирована!</span>
+              </>
+            ) : (
+              <>
+                <LinkIcon />
+                <span className="tz-character-anchor-hint">#якорь</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Карусель изображений персонажа (референсы, арты, модельки) */}

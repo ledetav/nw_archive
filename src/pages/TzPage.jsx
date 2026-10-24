@@ -320,11 +320,31 @@ export function TzPage() {
               </div>
 
               <div className="tz-blocks">
-                {activeSection.blocks.map((block, index) => {
-                  const BlockComponent = ComponentMap[block.type];
-                  if (!BlockComponent) return null;
-                  return <BlockComponent key={index} {...block.props} />;
-                })}
+                {(() => {
+                  const blocks = activeSection?.blocks || [];
+                  const characterCardsCount = blocks.filter(
+                    (b) => b.type === 'CharacterCard'
+                  ).length;
+                  const isSingleCharacter = characterCardsCount <= 1;
+
+                  return blocks.map((block, index) => {
+                    const BlockComponent = ComponentMap[block.type];
+                    if (!BlockComponent) return null;
+
+                    const extraProps =
+                      block.type === 'CharacterCard'
+                        ? { isSingleCharacter }
+                        : {};
+
+                    return (
+                      <BlockComponent
+                        key={index}
+                        {...block.props}
+                        {...extraProps}
+                      />
+                    );
+                  });
+                })()}
               </div>
             </div>
           )}
