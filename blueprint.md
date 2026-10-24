@@ -682,14 +682,14 @@
 6. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Обновить `src/components/blocks/LinksBlock.jsx`: логика `noteText`, скрытие сырых ссылок, отображение ID без рамочной обёртки.
-- [ ] Обновить стили `.tz-link-id-container`, `.tz-link-id-badge`, `.tz-link-id-label`, `.tz-link-id-val`, `.tz-link-copy-icon` в `src/styles/tzpage.css`.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: redesign ID display without frame and make description optional`).
-- [ ] Провести визуальный аудит отображения контактов соплеменников, лордока и плейлистов.
-- [ ] Сделать второй коммит финализации (`fix: polish ID text typography and copy feedback`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `src/components/blocks/LinksBlock.jsx`: логика `noteText`, скрытие сырых ссылок, отображение ID без рамочной обёртки.
+- [x] Обновить стили `.tz-link-id-container`, `.tz-link-id-badge`, `.tz-link-id-label`, `.tz-link-id-val`, `.tz-link-copy-icon` в `src/styles/tzpage.css`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: redesign ID display without frame and make description optional`).
+- [x] Провести визуальный аудит отображения контактов соплеменников, лордока и плейлистов.
+- [x] Сделать второй коммит финализации (`fix: polish ID text typography and copy feedback`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 

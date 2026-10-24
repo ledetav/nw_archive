@@ -1447,6 +1447,7 @@
   line-height: 1.25;
   cursor: pointer;
   user-select: none;
+  white-space: nowrap;
   transition: color 0.2s ease, opacity 0.2s ease;
   pointer-events: auto;
   text-align: left;
@@ -1579,6 +1580,14 @@
 
   .tz-link-title {
     font-size: 0.875rem;
+  }
+
+  .tz-link-id-label {
+    font-size: 0.85rem;
+  }
+
+  .tz-link-id-val {
+    font-size: 0.98rem;
   }
 }
 
