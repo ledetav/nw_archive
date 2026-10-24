@@ -140,6 +140,8 @@ export function TzPage() {
     '--heading-secondary': designSystem.colors.headingSecondary,
     '--sidebar-bg': designSystem.colors.sidebarBg,
     '--accent': designSystem.colors.accent,
+    '--cyan': designSystem.colors.cyan || '#448FA4',
+    '--grape': designSystem.colors.grape || '#564A70',
     
     '--font-h1': designSystem.typography?.h1?.fontFamily || 'sans-serif',
     '--size-h1': designSystem.typography?.h1?.fontSize || '3rem',

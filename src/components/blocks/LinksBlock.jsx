@@ -238,14 +238,37 @@ export const LinksBlock = ({
           const badge = !isString ? (rawItem.badge || rawItem.tag || rawItem.role) : null;
           const hasId = !isString && (rawItem.id !== undefined && rawItem.id !== null && String(rawItem.id).trim() !== '');
           const strId = hasId ? String(rawItem.id).trim() : null;
-          const idLabel = (!isString && rawItem.idLabel) ? rawItem.idLabel : 'ID:';
+          // По умолчанию надпись "ID:" скрыта, отображается только если явно передана в rawItem.idLabel
+          const idLabel = (!isString && rawItem.idLabel) ? rawItem.idLabel : null;
 
           let displayTitle = !isString ? (rawItem.title || rawItem.name || rawItem.label) : rawItem;
           // Опциональное примечание или описание (без показа сырой ссылки по умолчанию)
           const noteText = !isString ? (rawItem.description || rawItem.desc || rawItem.note || rawItem.subtitle || rawItem.linkText) : null;
 
+          // Определение наличия ссылки на ВК и типа бейджика (cyan - есть ВК, grape - нет ВК)
+          const hasVk = Boolean(url && (url.includes('vk.com') || url.includes('vk.ru')));
+          let effectiveBadge = badge;
+          let badgeType = null;
+
+          if (!effectiveBadge && hasId) {
+            if (hasVk) {
+              effectiveBadge = 'ВК';
+              badgeType = 'cyan';
+            } else {
+              effectiveBadge = 'Без ВК';
+              badgeType = 'grape';
+            }
+          } else if (effectiveBadge) {
+            const lower = String(effectiveBadge).toLowerCase();
+            if (lower.includes('без') || lower.includes('нет') || lower.includes('no')) {
+              badgeType = 'grape';
+            } else if (lower.includes('вк') || lower.includes('vk') || hasVk) {
+              badgeType = 'cyan';
+            }
+          }
+
           // Если title совпадает с id или отсутствует
-          const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}` || displayTitle === `${idLabel} ${strId}`);
+          const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}` || (idLabel && displayTitle === `${idLabel} ${strId}`));
           if (!displayTitle && !hasId && url) {
             displayTitle = formatUrl(url);
           }
@@ -283,10 +306,14 @@ export const LinksBlock = ({
               <div className="tz-link-content">
                 <div className="tz-link-header">
                   {hasDistinctTitle && <span className="tz-link-title">{displayTitle}</span>}
-                  {badge && <span className="tz-link-badge">{badge}</span>}
+                  {effectiveBadge && (
+                    <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
+                      {effectiveBadge}
+                    </span>
+                  )}
                 </div>
 
-                {/* Интерактивная строка с ID (крупный жирный текст без рамки) */}
+                {/* Интерактивная строка с ID (чистый номер без надписи ID, спокойный цвет, без жирности) */}
                 {hasId && (
                   <div className="tz-link-id-container">
                     <button
@@ -296,7 +323,7 @@ export const LinksBlock = ({
                       title={isCopied ? 'ID скопирован в буфер обмена!' : `Нажмите, чтобы скопировать ID: ${strId}`}
                       aria-label={isCopied ? 'ID скопирован' : `Скопировать ID: ${strId}`}
                     >
-                      <span className="tz-link-id-label">{idLabel}</span>
+                      {idLabel && <span className="tz-link-id-label">{idLabel}</span>}
                       <span className="tz-link-id-val">{strId}</span>
                       <span className="tz-link-copy-icon">
                         {isCopied ? <CheckIcon /> : <CopyIcon />}
