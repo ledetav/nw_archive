@@ -580,9 +580,9 @@
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: remove document icon from character lordoc link card`).
-- [ ] Провести визуальный аудит отображения карточки лордока без иконки.
-- [ ] Сделать второй коммит финализации (`fix: polish lordoc link card layout without icon`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести визуальный аудит отображения карточки лордока без иконки.
+- [x] Сделать второй коммит финализации (`fix: polish lordoc link card layout without icon`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
