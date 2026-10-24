@@ -186,8 +186,25 @@ function formatUrl(url = '') {
   }
 }
 
-export const LinksBlock = ({ title, description, items = [], layout = 'grid', showIcons = true }) => {
+export const LinksBlock = ({
+  title,
+  description,
+  items = [],
+  layout = 'grid',
+  showIcons = true,
+  showIcon,
+  icons,
+  noIcons
+}) => {
   const [copiedId, setCopiedId] = useState(null);
+
+  const shouldShowIcons = noIcons
+    ? false
+    : showIcon !== undefined
+    ? Boolean(showIcon)
+    : icons !== undefined
+    ? Boolean(icons)
+    : Boolean(showIcons);
 
   if (!items || items.length === 0) return null;
 
@@ -235,7 +252,7 @@ export const LinksBlock = ({ title, description, items = [], layout = 'grid', sh
             displayTitle = `${idLabel} ${strId}`;
           }
 
-          const iconNode = getSituationalIcon(rawItem, url, showIcons);
+          const iconNode = getSituationalIcon(rawItem, url, shouldShowIcons);
           const hasUrl = Boolean(url);
           const isCopied = hasId && copiedId === strId;
 
