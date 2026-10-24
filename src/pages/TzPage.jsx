@@ -190,7 +190,7 @@ export function TzPage() {
         {projectBanner && (
           <div 
             className="tz-header-banner"
-            style={projectBanner.height ? { height: projectBanner.height } : undefined}
+            style={projectBanner.height ? { '--banner-height': `${projectBanner.height}px` } : undefined}
           >
             <img 
               src={projectBanner.image} 
@@ -224,7 +224,7 @@ export function TzPage() {
               {sectionBanner && (
                 <div 
                   className="tz-section-banner"
-                  style={sectionBanner.height ? { height: sectionBanner.height } : undefined}
+                  style={sectionBanner.height ? { '--section-banner-height': `${sectionBanner.height}px` } : undefined}
                 >
                   <img 
                     src={sectionBanner.image} 
