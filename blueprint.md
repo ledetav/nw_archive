@@ -1064,4 +1064,25 @@
 - [x] Сделать второй коммит финализации (`fix: finalize header section and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 43. Замена обложки ТЗ на странице архива на модельку Утречко
+
+### Задача
+1. В `src/data/gorizont_sobytiy.json`:
+   - Заменить путь к изображению обложки (`"thumbnail"`) с `/assets/gorizont_sobytiy/thumbnail.jpg` на `/assets/gorizont_sobytiy/modelka.png`.
+2. Проверить отображение карточки на главной странице архива (`/`).
+3. Проверить линтер (`npm run lint`), билд (`npm run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить `"thumbnail"` в `src/data/gorizont_sobytiy.json` на `/assets/gorizont_sobytiy/modelka.png`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: update archive thumbnail to character in-game model`).
+- [x] Провести визуальный аудит отображения на главной странице архива.
+- [x] Сделать второй коммит финализации (`fix: finalize archive thumbnail and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
+
+
 
