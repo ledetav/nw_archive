@@ -561,9 +561,9 @@
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
 - [x] Сделать первый коммит реализации (`feat: apply canonical palette gradient #564A70 to #342840`).
-- [ ] Провести визуальный аудит стыка шапки и фона страницы.
-- [ ] Сделать второй коммит финализации (`fix: polish background gradient transitions with grape #564A70`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Провести визуальный аудит стыка шапки и фона страницы.
+- [x] Сделать второй коммит финализации (`fix: polish background gradient transitions with grape #564A70`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
