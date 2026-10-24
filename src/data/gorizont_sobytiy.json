@@ -61,11 +61,13 @@
         {
           "type": "LinksBlock",
           "props": {
+            "showIcons": false,
             "items": [
               {
                 "title": "Лордок персонажа",
                 "linkText": "Нажмите, чтобы открыть",
-                "url": "https://docs.google.com/document/d/1y14MEfkuR3-KI0grDxQtsZrxoFDRNZ6bJ1KhhSU76yI/edit?tab=t.8a1fas4uhbe"
+                "url": "https://docs.google.com/document/d/1y14MEfkuR3-KI0grDxQtsZrxoFDRNZ6bJ1KhhSU76yI/edit?tab=t.8a1fas4uhbe",
+                "icon": false
               }
             ]
           }

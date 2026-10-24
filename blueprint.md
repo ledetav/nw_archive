@@ -565,6 +565,27 @@
 - [x] Сделать второй коммит финализации (`fix: polish background gradient transitions with grape #564A70`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 22. Отключение иконки у карточки лордока персонажа
+
+### Задача
+1. Отключить отображение иконки документа у карточки «Лордок персонажа» в секции `character-info` файла `src/data/gorizont_sobytiy.json`.
+2. Передать `icon: false` на уровне элемента ссылки и `showIcons: false` на уровне блока `LinksBlock`, активируя класс `.has-no-icon` для компактного и чистого выравнивания текста без лишних отступов.
+3. Проверить линтер (`npm run lint`), билд (`npm run build`) и HMR.
+4. Зафиксировать изменения в git через 2-коммитный воркфлоу.
+
+### Шаги реализации
+- [x] Обновить `src/data/gorizont_sobytiy.json`: отключить иконку у карточки лордока (`icon: false`, `showIcons: false`).
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove document icon from character lordoc link card`).
+- [ ] Провести визуальный аудит отображения карточки лордока без иконки.
+- [ ] Сделать второй коммит финализации (`fix: polish lordoc link card layout without icon`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
+
+
 
 
 
