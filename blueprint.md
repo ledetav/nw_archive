@@ -780,14 +780,14 @@
 6. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Скопировать загруженное изображение в `public/assets/gorizont_sobytiy/solnushek_art.png`.
-- [ ] Обновить данные карточки Солнушка в `src/data/gorizont_sobytiy.json`: заголовок, удаление бейджика, URL картинки и новый текст лора.
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: update Solnushek character image, title, badge, and lore description`).
-- [ ] Провести визуальный аудит отображения обновленной карточки персонажа.
-- [ ] Сделать второй коммит финализации (`fix: polish Solnushek image caption and character card metadata`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Скопировать загруженное изображение в `public/assets/gorizont_sobytiy/solnushek_art.png`.
+- [x] Обновить данные карточки Солнушка в `src/data/gorizont_sobytiy.json`: заголовок, удаление бейджика, URL картинки и новый текст лора.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: update Solnushek character image, title, badge, and lore description`).
+- [x] Провести визуальный аудит отображения обновленной карточки персонажа.
+- [x] Сделать второй коммит финализации (`fix: polish Solnushek image caption and character card metadata`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
