@@ -23,7 +23,7 @@
     },
     "background": {
       "color": "#342840",
-      "gradient": "linear-gradient(to bottom, #564A70 0%, #342840 30%, #342840 100%)",
+      "gradient": "#342840",
       "attachment": "fixed"
     }
   },
@@ -284,15 +284,33 @@
               {
                 "imageUrl": "/assets/gorizont_sobytiy/palette.png",
                 "colors": [
-                  { "hex": "#342840" },
-                  { "hex": "#564A70" },
-                  { "hex": "#805489" },
-                  { "hex": "#448FA4" },
-                  { "hex": "#69C5DC" },
-                  { "hex": "#8AB9BF" },
-                  { "hex": "#BCDEDD" },
-                  { "hex": "#0296F6" },
-                  { "hex": "#D8263E" }
+                  {
+                    "hex": "#342840"
+                  },
+                  {
+                    "hex": "#564A70"
+                  },
+                  {
+                    "hex": "#805489"
+                  },
+                  {
+                    "hex": "#448FA4"
+                  },
+                  {
+                    "hex": "#69C5DC"
+                  },
+                  {
+                    "hex": "#8AB9BF"
+                  },
+                  {
+                    "hex": "#BCDEDD"
+                  },
+                  {
+                    "hex": "#0296F6"
+                  },
+                  {
+                    "hex": "#D8263E"
+                  }
                 ]
               }
             ]

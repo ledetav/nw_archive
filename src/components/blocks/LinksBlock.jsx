@@ -241,19 +241,16 @@ export const LinksBlock = ({
           const idLabel = (!isString && rawItem.idLabel) ? rawItem.idLabel : 'ID:';
 
           let displayTitle = !isString ? (rawItem.title || rawItem.name || rawItem.label) : rawItem;
-          let subtitle = !isString ? (rawItem.subtitle || rawItem.desc || rawItem.note || rawItem.description) : null;
-          const linkDisplayText = !isString && rawItem.linkText ? rawItem.linkText : formatUrl(url);
+          // Опциональное примечание или описание (без показа сырой ссылки по умолчанию)
+          const noteText = !isString ? (rawItem.description || rawItem.desc || rawItem.note || rawItem.subtitle || rawItem.linkText) : null;
 
           // Если title совпадает с id или отсутствует
           const isTitleSameAsId = hasId && (displayTitle === strId || displayTitle === `ID: ${strId}` || displayTitle === `${idLabel} ${strId}`);
-          if (!displayTitle && hasId) {
-            displayTitle = `${idLabel} ${strId}`;
-          } else if (!displayTitle && url) {
+          if (!displayTitle && !hasId && url) {
             displayTitle = formatUrl(url);
-          } else if (isTitleSameAsId) {
-            displayTitle = `${idLabel} ${strId}`;
           }
 
+          const hasDistinctTitle = Boolean(displayTitle && !isTitleSameAsId);
           const iconNode = getSituationalIcon(rawItem, url, shouldShowIcons);
           const hasUrl = Boolean(url);
           const isCopied = hasId && copiedId === strId;
@@ -285,17 +282,11 @@ export const LinksBlock = ({
               {/* Текстовый контент карточки */}
               <div className="tz-link-content">
                 <div className="tz-link-header">
-                  {displayTitle && <span className="tz-link-title">{displayTitle}</span>}
+                  {hasDistinctTitle && <span className="tz-link-title">{displayTitle}</span>}
                   {badge && <span className="tz-link-badge">{badge}</span>}
                 </div>
 
-                {subtitle && (
-                  <span className="tz-link-subtitle">
-                    {linkifyText(subtitle)}
-                  </span>
-                )}
-
-                {/* Интерактивная плашка с ID и кнопкой копирования */}
+                {/* Интерактивная строка с ID (крупный жирный текст без рамки) */}
                 {hasId && (
                   <div className="tz-link-id-container">
                     <button
@@ -315,9 +306,16 @@ export const LinksBlock = ({
                   </div>
                 )}
 
-                {/* Адрес ссылки (показываем для лордоков или внешних ресурсов) */}
-                {hasUrl && rawItem.showUrl !== false && (
-                  <span className="tz-link-url">{linkDisplayText}</span>
+                {/* Опциональное описание или примечание */}
+                {noteText && (
+                  <span className="tz-link-subtitle">
+                    {linkifyText(noteText)}
+                  </span>
+                )}
+
+                {/* Явный адрес ссылки (только если showUrl: true) */}
+                {hasUrl && rawItem.showUrl === true && (
+                  <span className="tz-link-url">{formatUrl(url)}</span>
                 )}
               </div>
 
