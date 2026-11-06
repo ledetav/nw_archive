@@ -1514,11 +1514,11 @@
 4. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Обновить размеры `.tz-carousel-inner` и `.tz-carousel-inner img` в `src/styles/tzpage.css`.
-- [ ] Добавить поддержку пропсов `maxWidth` и `maxHeight` в `src/components/blocks/ImageCarousel.jsx`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: constrain carousel image size to 500x500 so captions fit on screen`).
-- [ ] Провести визуальный аудит в браузере (карусель в ТЗ Пасленчика: подписи под картинками видны без скролла, соотношение сторон сохранено).
-- [ ] Сделать второй коммит финализации (`fix: finalize carousel dimensions and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить размеры `.tz-carousel-inner` и `.tz-carousel-inner img` в `src/styles/tzpage.css`.
+- [x] Добавить поддержку пропсов `maxWidth` и `maxHeight` в `src/components/blocks/ImageCarousel.jsx`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: constrain carousel image size to 500x500 so captions fit on screen`).
+- [x] Провести визуальный аудит в браузере (карусель в ТЗ Пасленчика: подписи под картинками видны без скролла, соотношение сторон сохранено).
+- [x] Сделать второй коммит финализации (`fix: finalize carousel dimensions and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
