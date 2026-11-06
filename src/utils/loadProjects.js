@@ -25,21 +25,29 @@ const sortedProjectEntries = Object.entries(importedJsonFiles)
   .map(([path, file]) => {
     const project = file.default;
     const timestamp = getProjectTimestamp(path, project);
+    const fileName = path.split('/').pop();
+    const isHidden = fileName.startsWith('_') || project?.hidden === true || project?.isTemplate === true;
     return {
       path,
       project,
       timestamp,
+      isHidden,
     };
   })
   .sort((a, b) => a.timestamp - b.timestamp);
 
-export const indexData = sortedProjectEntries.map(({ project }) => ({
-  id: project.id,
-  title: project.title,
-  thumbnail: project.thumbnail,
-}));
+// На главной странице отображаются только опубликованные (не скрытые и не шаблоны) ТЗ
+export const indexData = sortedProjectEntries
+  .filter(({ isHidden }) => !isHidden)
+  .map(({ project }) => ({
+    id: project.id,
+    title: project.title,
+    thumbnail: project.thumbnail,
+  }));
 
 export const projectsData = sortedProjectEntries.reduce((acc, { project }) => {
-  acc[project.id] = project;
+  if (project && project.id) {
+    acc[project.id] = project;
+  }
   return acc;
 }, {});
