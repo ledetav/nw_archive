@@ -1369,6 +1369,28 @@
 - [x] Сделать второй коммит финализации (`fix: finalize celebrant info and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 54. Добавление Spotify-плейлиста в раздел «Информация о персонаже» в ТЗ «Пасленчик»
+
+### Задача
+1. В `src/components/blocks/LinksBlock.jsx`:
+   - Добавить иконку `SpotifyIcon` и распознавание ссылок на Spotify.
+2. В `src/data/paslenchik.json` в раздел `character-info`:
+   - Добавить карточку тематического плейлиста Пасленчика в Spotify.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Добавить `SpotifyIcon` и детектор платформы в `src/components/blocks/LinksBlock.jsx`.
+- [ ] Добавить карточку Spotify-плейлиста в `character-info` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add Spotify playlist card to character info in paslenchik tz`).
+- [ ] Провести визуальный аудит в браузере (иконка Spotify, ссылка, переход).
+- [ ] Сделать второй коммит финализации (`fix: finalize playlist card and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
