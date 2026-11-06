@@ -17,41 +17,66 @@ export const BulletIcon = ({ iconUrl }) => {
     <span className="tz-bullet-marker" aria-hidden="true">
       <svg
         className="tz-bullet-svg"
-        viewBox="0 0 20 20"
-        width="20"
-        height="20"
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Outer theme badge disc */}
-        <circle
-          cx="10"
-          cy="10"
-          r="9"
-          fill="rgb(from var(--heading-secondary, #807698) r g b / 16%)"
-          stroke="rgb(from var(--heading-main, #D3925E) r g b / 35%)"
-          strokeWidth="0.8"
-        />
+        <g transform="translate(12, 12) rotate(6)">
+          {/* 5 Calyx Sepals (wild plant green sepals peeking between petals) */}
+          <g className="tz-bullet-calyx" opacity="0.85">
+            {[36, 108, 180, 252, 324].map((angle) => (
+              <path
+                key={angle}
+                d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z"
+                fill="var(--plant-green, #4D6B53)"
+                transform={`rotate(${angle})`}
+              />
+            ))}
+          </g>
 
-        {/* 5-petaled nightshade blossom */}
-        <g transform="translate(10, 10)">
-          {/* Petals */}
-          <path d="M 0 -6.5 C 1.6 -3.8, 2.2 -1.6, 0 0 C -2.2 -1.6, -1.6 -3.8, 0 -6.5 Z" fill="var(--heading-secondary, #9B92B0)" opacity="0.95" />
-          <path d="M 0 -6.5 C 1.6 -3.8, 2.2 -1.6, 0 0 C -2.2 -1.6, -1.6 -3.8, 0 -6.5 Z" fill="var(--heading-secondary, #9B92B0)" opacity="0.95" transform="rotate(72)" />
-          <path d="M 0 -6.5 C 1.6 -3.8, 2.2 -1.6, 0 0 C -2.2 -1.6, -1.6 -3.8, 0 -6.5 Z" fill="var(--heading-secondary, #9B92B0)" opacity="0.95" transform="rotate(144)" />
-          <path d="M 0 -6.5 C 1.6 -3.8, 2.2 -1.6, 0 0 C -2.2 -1.6, -1.6 -3.8, 0 -6.5 Z" fill="var(--heading-secondary, #9B92B0)" opacity="0.95" transform="rotate(216)" />
-          <path d="M 0 -6.5 C 1.6 -3.8, 2.2 -1.6, 0 0 C -2.2 -1.6, -1.6 -3.8, 0 -6.5 Z" fill="var(--heading-secondary, #9B92B0)" opacity="0.95" transform="rotate(288)" />
+          {/* 5 Nightshade Petals (reflexed starry petals, free-standing, NO enclosing disc) */}
+          <g className="tz-bullet-petals">
+            {[0, 72, 144, 216, 288].map((angle, i) => (
+              <g key={angle} transform={`rotate(${angle})`}>
+                {/* Main petal blade */}
+                <path
+                  d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z"
+                  fill="var(--heading-secondary, #807698)"
+                  opacity={i % 2 === 0 ? "0.96" : "0.9"}
+                />
+                {/* Subtle central petal vein highlight */}
+                <path
+                  d="M 0 -3.2 L 0 -10.2"
+                  stroke="rgba(255, 255, 255, 0.28)"
+                  strokeWidth="0.6"
+                  strokeLinecap="round"
+                />
+                {/* Characteristic bittersweet nightshade twin basal nectar gland dots */}
+                <circle cx="-1.1" cy="-3.6" r="0.55" fill="var(--plant-lime, #B4D977)" opacity="0.95" />
+                <circle cx="1.1" cy="-3.6" r="0.55" fill="var(--plant-lime, #B4D977)" opacity="0.95" />
+              </g>
+            ))}
+          </g>
 
-          {/* Golden stamen cone */}
-          <polygon points="0,-3.2 1,-1 0,0 -1,-1" fill="var(--heading-main, #D3925E)" />
-          <polygon points="0,-3.2 1,-1 0,0 -1,-1" fill="var(--heading-main, #D3925E)" transform="rotate(72)" />
-          <polygon points="0,-3.2 1,-1 0,0 -1,-1" fill="var(--heading-main, #D3925E)" transform="rotate(144)" />
-          <polygon points="0,-3.2 1,-1 0,0 -1,-1" fill="var(--heading-main, #D3925E)" transform="rotate(216)" />
-          <polygon points="0,-3.2 1,-1 0,0 -1,-1" fill="var(--heading-main, #D3925E)" transform="rotate(288)" />
+          {/* Prominent Golden Stamen Cone (fused anthers of Solanum dulcamara) */}
+          <g className="tz-bullet-stamens">
+            {[0, 72, 144, 216, 288].map((angle) => (
+              <polygon
+                key={angle}
+                points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2"
+                fill="var(--heading-main, #D3925E)"
+                transform={`rotate(${angle})`}
+              />
+            ))}
+            {/* Center cone core highlight */}
+            <circle cx="0" cy="0" r="1.4" fill="var(--heading-main, #EAA25B)" />
+            <circle cx="0" cy="0" r="0.8" fill="#FFF2C6" />
+          </g>
 
-          {/* Central berry core */}
-          <circle cx="0" cy="0" r="1.3" fill="var(--accent, #B13E18)" />
-          <circle cx="0" cy="0" r="0.6" fill="#FFF" />
+          {/* Emergent Pistil (delicate central green style tip) */}
+          <circle cx="0" cy="0" r="0.45" fill="#3D5F43" />
         </g>
       </svg>
     </span>

@@ -851,23 +851,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-top: 0.22rem; /* идеальное выравнивание по высоте первой строки шрифта */
+  width: 22px;
+  height: 22px;
+  margin-top: 0.18rem; /* идеальное выравнивание по высоте первой строки шрифта */
 }
 
 .tz-bullet-svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 0 5px rgb(from var(--heading-main, #D3925E) r g b / 35%));
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  filter: drop-shadow(0 0 4px rgb(from var(--heading-secondary, #807698) r g b / 45%))
+          drop-shadow(0 0 6px rgb(from var(--heading-main, #D3925E) r g b / 30%));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
 }
 
 .tz-bullet-item:hover .tz-bullet-svg {
-  transform: scale(1.22) rotate(15deg);
-  filter: drop-shadow(0 0 9px rgb(from var(--heading-main, #D3925E) r g b / 80%));
+  transform: scale(1.25) rotate(18deg);
+  filter: drop-shadow(0 0 7px rgb(from var(--heading-secondary, #807698) r g b / 70%))
+          drop-shadow(0 0 11px rgb(from var(--heading-main, #D3925E) r g b / 75%));
 }
 
 .tz-bullet-img {
