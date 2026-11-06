@@ -1221,6 +1221,46 @@
 - [x] Сделать второй коммит финализации (`fix: finalize background texture integration and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 48. Наполнение раздела «Информация о персонаже» в ТЗ «Пасленчик»
+
+### Задача
+1. Скопировать изображения персонажа в `public/assets/paslenchik/`:
+   - `modelka.png` (моделька в игровой)
+   - `art_1.png` (арт персонажа)
+   - `art_2.png` (арт персонажа)
+2. В `src/data/paslenchik.json`:
+   - Установить `thumbnail: "/assets/paslenchik/modelka.png"`.
+   - В разделе `character-info` сформировать блоки:
+     - `ImageCarousel` с 3 изображениями и подписями («Моделька в игровой», «Арт персонажа», «Арт персонажа»).
+     - `TextBlock` с биографией и описанием внешности (без заголовка).
+     - `TextBlock` с фактами о персонаже (без заголовка).
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Скопировать изображения `modelka.png`, `art_1.png`, `art_2.png`.
+- [ ] Заполнить раздел `character-info` в `src/data/paslenchik.json` и обновить `thumbnail`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: populate character info section in paslenchik tz`).
+- [ ] Провести аудит отображения раздела в браузере (карусель, полноэкранный просмотр, текст биографии и фактов).
+- [ ] Сделать второй коммит финализации (`fix: finalize character info and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
