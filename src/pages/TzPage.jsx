@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
 
 import { projectsData } from '../utils/loadProjects'; 
@@ -18,7 +18,7 @@ export function TzPage() {
   const [isCopiedLink, setIsCopiedLink] = useState(false);
   const copyLinkTimeoutRef = useRef(null);
 
-  const sections = projectData?.sections || [];
+  const sections = useMemo(() => projectData?.sections || [], [projectData]);
 
   // Извлекаем id секции или якорного блока из URL hash (с безопасным декодированием спецсимволов)
   const rawHash = (() => {
@@ -132,6 +132,69 @@ export function TzPage() {
     }
   }, [projectData]);
 
+  const handleMenuClick = useCallback((sectionId) => {
+    setIsMobileMenuOpen(false);
+    navigate(`${location.pathname}#${sectionId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname, navigate]);
+
+  // Переключение секций в меню справа по стрелочкам или W/S (включая русскую раскладку Ц/Ы)
+  useEffect(() => {
+    if (!sections || sections.length === 0) return;
+
+    const handleKeyDown = (e) => {
+      // Игнорируем нажатия при зажатых модификаторах (Ctrl+S, Ctrl+W, Alt, Meta)
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // Не переключаем, если пользователь печатает в поле ввода или открыт полноэкранный лайтбокс
+      const targetTag = document.activeElement?.tagName;
+      if (
+        targetTag === 'INPUT' ||
+        targetTag === 'TEXTAREA' ||
+        targetTag === 'SELECT' ||
+        document.activeElement?.isContentEditable
+      ) {
+        return;
+      }
+      if (document.querySelector('.tz-lightbox-overlay')) {
+        return;
+      }
+
+      const keyLower = e.key ? e.key.toLowerCase() : '';
+      const isPrev =
+        e.code === 'ArrowUp' ||
+        e.code === 'KeyW' ||
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowLeft' ||
+        keyLower === 'w' ||
+        keyLower === 'ц';
+
+      const isNext =
+        e.code === 'ArrowDown' ||
+        e.code === 'KeyS' ||
+        e.key === 'ArrowDown' ||
+        e.key === 'ArrowRight' ||
+        keyLower === 's' ||
+        keyLower === 'ы';
+
+      if (!isPrev && !isNext) return;
+
+      const currentIndex = sections.findIndex((sec) => sec.id === activeSectionId);
+      if (currentIndex === -1) return;
+
+      if (isPrev && currentIndex > 0) {
+        e.preventDefault();
+        handleMenuClick(sections[currentIndex - 1].id);
+      } else if (isNext && currentIndex < sections.length - 1) {
+        e.preventDefault();
+        handleMenuClick(sections[currentIndex + 1].id);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [sections, activeSectionId, handleMenuClick]);
+
   // Если в JSON реально нет такого проекта (кто-то ввел левый URL)
   if (!projectData) {
     return (
@@ -200,12 +263,6 @@ export function TzPage() {
     backgroundPosition: bgStyles.backgroundPosition,
     backgroundRepeat: bgStyles.backgroundRepeat,
     backgroundAttachment: bgStyles.backgroundAttachment,
-  };
-
-  const handleMenuClick = (sectionId) => {
-    setIsMobileMenuOpen(false);
-    navigate(`${location.pathname}#${sectionId}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleShareSection = async () => {
