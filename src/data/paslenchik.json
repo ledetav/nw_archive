@@ -134,7 +134,7 @@
           "type": "LinksBlock",
           "props": {
             "title": "Круг общения",
-            "description": "Круг общения именинника (CatWar). Нажмите на номер ID для быстрого копирования в буфер обмена.",
+            "description": "Нажмите на номер ID для быстрого копирования в буфер обмена. Если кликнуть по карточке, в новой вкладке откроется страница в ВК (карточки без ссылки на ВК помечены бейджиком «Без ВК» рядом с именем).",
             "showIcons": false,
             "columns": 4,
             "items": [
@@ -142,13 +142,14 @@
                 "title": "1643444",
                 "id": "1643444",
                 "url": "https://t.me/Cup1of1tea",
-                "description": "Telegram: @Cup1of1tea"
+                "description": "TG: @Cup1of1tea",
+                "badge": "Без ВК"
               },
               {
                 "title": "1686146",
                 "id": "1686146",
                 "url": "https://vk.ru/catterbox_mrr",
-                "description": "Telegram: @catterbox_mrr"
+                "description": "TG: @catterbox_mrr"
               },
               {
                 "title": "1658319",
@@ -169,7 +170,8 @@
                 "title": "1710136",
                 "id": "1710136",
                 "url": "https://t.me/Matt_Attack0890",
-                "description": "Telegram: @Matt_Attack0890"
+                "description": "TG: @Matt_Attack0890",
+                "badge": "Без ВК"
               },
               {
                 "title": "1508723",
@@ -198,34 +200,34 @@
           "type": "LinksBlock",
           "props": {
             "title": "Круг общения (вне CatWar)",
-            "description": "Дальше лица не с кетвара, они могут не понять что от них хотят. Для них подпишите меня как Ярик, пожалуйста! Все в тг.",
+            "description": "Эти лица не с CatWar, так что при написании укажите, что поздравление нужно для Ярика. Все контакты в TG.",
             "showIcons": false,
             "columns": 4,
             "items": [
               {
                 "title": "@Nw0e2v",
                 "url": "https://t.me/Nw0e2v",
-                "badge": "Telegram"
+                "badge": "TG"
               },
               {
                 "title": "@Silentchester",
                 "url": "https://t.me/Silentchester",
-                "badge": "Telegram"
+                "badge": "TG"
               },
               {
                 "title": "@liiss_ka",
                 "url": "https://t.me/liiss_ka",
-                "badge": "Telegram"
+                "badge": "TG"
               },
               {
                 "title": "@nikkaeqwer",
                 "url": "https://t.me/nikkaeqwer",
-                "badge": "Telegram"
+                "badge": "TG"
               },
               {
                 "title": "@Ambassador_nt",
                 "url": "https://t.me/Ambassador_nt",
-                "badge": "Telegram"
+                "badge": "TG"
               }
             ]
           }

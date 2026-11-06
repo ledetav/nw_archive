@@ -272,10 +272,12 @@ export const LinksBlock = ({
               effectiveBadge = null;
             } else if (lower.includes('без') || lower.includes('нет') || lower.includes('no')) {
               badgeType = 'grape';
+            } else if (lower === 'tg' || lower === 'telegram') {
+              badgeType = 'tg';
             } else {
               badgeType = 'default';
             }
-          } else if (hasId && !hasUrl) {
+          } else if (hasId && (!hasUrl || (url && !url.includes('vk.ru') && !url.includes('vk.com')))) {
             effectiveBadge = 'Без ВК';
             badgeType = 'grape';
           }
@@ -316,14 +318,16 @@ export const LinksBlock = ({
 
               {/* Текстовый контент карточки */}
               <div className="tz-link-content">
-                <div className="tz-link-header">
-                  {hasDistinctTitle && <span className="tz-link-title">{displayTitle}</span>}
-                  {effectiveBadge && (
-                    <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
-                      {effectiveBadge}
-                    </span>
-                  )}
-                </div>
+                {hasDistinctTitle && (
+                  <div className="tz-link-header">
+                    <span className="tz-link-title">{displayTitle}</span>
+                    {effectiveBadge && !hasId && (
+                      <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
+                        {effectiveBadge}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {/* Интерактивная строка с ID (чистый номер без надписи ID, спокойный цвет, без жирности) */}
                 {hasId && (
@@ -342,6 +346,11 @@ export const LinksBlock = ({
                       </span>
                       {isCopied && <span className="tz-link-copied-text">Скопировано!</span>}
                     </button>
+                    {effectiveBadge && (
+                      <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
+                        {effectiveBadge}
+                      </span>
+                    )}
                   </div>
                 )}
 
