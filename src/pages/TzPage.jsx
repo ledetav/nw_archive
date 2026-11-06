@@ -122,6 +122,15 @@ export function TzPage() {
     };
   }, [projectData, activeSection]);
 
+  // Предзагрузка кастомной иконки степпера для мгновенного отображения без мерцания
+  useEffect(() => {
+    const icon = projectData?.designSystem?.stepperIcon || projectData?.designSystem?.indicatorIcon;
+    if (icon) {
+      const img = new Image();
+      img.src = icon;
+    }
+  }, [projectData]);
+
   // Если в JSON реально нет такого проекта (кто-то ввел левый URL)
   if (!projectData) {
     return (
