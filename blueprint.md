@@ -1467,11 +1467,11 @@
 4. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Обновить стили меню-степпера, контексты наложения и анимацию в `src/styles/tzpage.css`.
-- [ ] Добавить предзагрузку иконки степпера в `src/pages/TzPage.jsx`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: fix stepper icon stacking context and eliminate transition glitch`).
-- [ ] Провести визуальный аудит в браузере (быстрое переключение по разделам меню, отсутствие просвечивания линии, плавность анимации).
-- [ ] Сделать второй коммит финализации (`fix: finalize stepper glitch fix and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить стили меню-степпера, контексты наложения и анимацию в `src/styles/tzpage.css`.
+- [x] Добавить предзагрузку иконки степпера в `src/pages/TzPage.jsx`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: fix stepper icon stacking context and eliminate transition glitch`).
+- [x] Провести визуальный аудит в браузере (быстрое переключение по разделам меню, отсутствие просвечивания линии, плавность анимации).
+- [x] Сделать второй коммит финализации (`fix: finalize stepper glitch fix and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
