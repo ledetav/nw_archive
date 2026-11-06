@@ -263,10 +263,11 @@ export const LinksBlock = ({
           const noteText = !isString ? (rawItem.description || rawItem.desc || rawItem.note || rawItem.subtitle || rawItem.linkText) : null;
 
           let effectiveBadge = badge;
-          let badgeType = null;
+          const explicitBadgeType = !isString ? (rawItem.badgeType || rawItem.badgeVariant || rawItem.badgeClass) : null;
+          let badgeType = explicitBadgeType || null;
 
           // Бейджик "ВК" удален по запросу, выводим только бейджик "Без ВК" для карточек без ссылки
-          if (effectiveBadge) {
+          if (!explicitBadgeType && effectiveBadge) {
             const lower = String(effectiveBadge).trim().toLowerCase();
             if (lower === 'вк' || lower === 'vk') {
               effectiveBadge = null;
@@ -277,7 +278,7 @@ export const LinksBlock = ({
             } else {
               badgeType = 'default';
             }
-          } else if (hasId && (!hasUrl || (url && !url.includes('vk.ru') && !url.includes('vk.com')))) {
+          } else if (!explicitBadgeType && hasId && (!hasUrl || (url && !url.includes('vk.ru') && !url.includes('vk.com')))) {
             effectiveBadge = 'Без ВК';
             badgeType = 'grape';
           }
