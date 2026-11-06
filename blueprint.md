@@ -1118,6 +1118,60 @@
 - [x] Сделать второй коммит финализации (`fix: finalize asset cleanup and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 45. Создание нового ТЗ «Пасленчик» (базовая структура и отсортированная палитра цветов)
+
+### Задача
+1. Создать медиа-директорию `public/assets/paslenchik/` и скопировать референсные палитры (`palette_1.jpg` и `palette_2.jpg`).
+2. Извлечь и структурировать все 12 цветов из приложенных палитр:
+   - Отсортировать 10 базовых оттенков по шкале от темных к светлым (по luminance / lightness):
+     1. `#0F0B0E` (Black Sheep)
+     2. `#0D0C1F` (Tristesse)
+     3. `#23252B` (Black Beauty)
+     4. `#352845` (Obsidian Lava Black)
+     5. `#454760` (Chinaberry)
+     6. `#514E7D` (Fully Purple)
+     7. `#807698` (Grape Harvest)
+     8. `#7984B6` (Wild Blue Yonder)
+     9. `#B9B0C9` (Violet Bouquet)
+     10. `#B7B4D8` (Wild Orchid Blue)
+   - После светлых оттенков вставить желтый и оранжевый акцентные цвета:
+     11. `#D3925E` (Gates of Gold) — желтый оттенок
+     12. `#B13E18` (Azshara Vein) — оранжевый оттенок
+3. Настроить дизайн-систему проекта «Пасленчик» (`designSystem.colors`):
+   - `background`: `#0D0C1F`
+   - `sidebarBg`: `#0F0B0E`
+   - `textMain`: `#B7B4D8`
+   - `textSecondary`: `#7984B6`
+   - `headingMain`: `#D3925E`
+   - `headingSecondary`: `#807698`
+   - `accent`: `#B13E18`
+4. Сформировать JSON-файл `src/data/paslenchik.json` с базовой структурой из 7 разделов (без наполнения контентом):
+   - «Информация о персонаже» (`character-info`)
+   - «Информация об имениннике» (`celebrant-info`)
+   - «Палитра» (`palette`) — с интерактивным блоком `InteractivePalette` и каруселью исходных референсов `ImageCarousel`
+   - «Шапка» (`header-design`)
+   - «Текст первой части» (`text-part-1`)
+   - «Арты первой части» (`arts-part-1`)
+   - «Информация о второстепенных персонажах» (`secondary-characters`)
+5. Проверить интеграцию:
+   - Автоматическое появление проекта на главной странице архива (`/`).
+   - Корректная загрузка и роутинг на `/tz/paslenchik`.
+   - Работоспособность степпера/меню, липкой шапки, интерактивной палитры (копирование HEX по клику).
+6. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+7. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Скопировать изображения палитр в `public/assets/paslenchik/`.
+- [ ] Создать `src/data/paslenchik.json` с 7 разделами и отсортированной интерактивной палитрой.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: create paslenchik tz with sorted color palette and skeleton structure`).
+- [ ] Провести аудит проекта в браузере (главная страница, страница ТЗ, переходы, копирование цветов).
+- [ ] Сделать второй коммит финализации (`fix: finalize paslenchik tz structure and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 

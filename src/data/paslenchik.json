@@ -1,0 +1,149 @@
+{
+  "id": "paslenchik",
+  "title": "Пасленчик",
+  "thumbnail": "/assets/paslenchik/palette_1.jpg",
+  "header": {
+    "gradientColor": "#352845",
+    "height": 260,
+    "position": "center"
+  },
+  "designSystem": {
+    "colors": {
+      "background": "#0D0C1F",
+      "textMain": "#B7B4D8",
+      "textSecondary": "#7984B6",
+      "headingMain": "#D3925E",
+      "headingSecondary": "#807698",
+      "sidebarBg": "#0F0B0E",
+      "accent": "#B13E18"
+    },
+    "background": {
+      "color": "#0D0C1F",
+      "gradient": "#0D0C1F",
+      "attachment": "fixed"
+    }
+  },
+  "sections": [
+    {
+      "id": "character-info",
+      "menuTitle": "Информация о персонаже",
+      "title": "Информация о персонаже",
+      "blocks": []
+    },
+    {
+      "id": "celebrant-info",
+      "menuTitle": "Информация об имениннике",
+      "title": "Информация об имениннике",
+      "blocks": []
+    },
+    {
+      "id": "palette",
+      "menuTitle": "Палитра",
+      "title": "Палитра",
+      "blocks": [
+        {
+          "type": "InteractivePalette",
+          "props": {
+            "description": "Нажмите на карточку любого цвета, чтобы скопировать его HEX-код в буфер обмена.",
+            "palettes": [
+              {
+                "colors": [
+                  {
+                    "hex": "#0F0B0E",
+                    "name": "Black Sheep"
+                  },
+                  {
+                    "hex": "#0D0C1F",
+                    "name": "Tristesse"
+                  },
+                  {
+                    "hex": "#23252B",
+                    "name": "Black Beauty"
+                  },
+                  {
+                    "hex": "#352845",
+                    "name": "Obsidian Lava Black"
+                  },
+                  {
+                    "hex": "#454760",
+                    "name": "Chinaberry"
+                  },
+                  {
+                    "hex": "#514E7D",
+                    "name": "Fully Purple"
+                  },
+                  {
+                    "hex": "#807698",
+                    "name": "Grape Harvest"
+                  },
+                  {
+                    "hex": "#7984B6",
+                    "name": "Wild Blue Yonder"
+                  },
+                  {
+                    "hex": "#B9B0C9",
+                    "name": "Violet Bouquet"
+                  },
+                  {
+                    "hex": "#B7B4D8",
+                    "name": "Wild Orchid Blue"
+                  },
+                  {
+                    "hex": "#D3925E",
+                    "name": "Gates of Gold"
+                  },
+                  {
+                    "hex": "#B13E18",
+                    "name": "Azshara Vein"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "ImageCarousel",
+          "props": {
+            "description": "Исходные референсные палитры.",
+            "images": [
+              {
+                "url": "/assets/paslenchik/palette_1.jpg",
+                "caption": "Палитра 1 (Black Sheep, Black Beauty, Chinaberry, Grape Harvest, Violet Bouquet, Azshara Vein)",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/paslenchik/palette_2.jpg",
+                "caption": "Палитра 2 (Tristesse, Obsidian Lava Black, Fully Purple, Wild Blue Yonder, Wild Orchid Blue, Gates of Gold)",
+                "downloadable": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "header-design",
+      "menuTitle": "Шапка",
+      "title": "Шапка",
+      "blocks": []
+    },
+    {
+      "id": "text-part-1",
+      "menuTitle": "Текст первой части",
+      "title": "Текст первой части",
+      "blocks": []
+    },
+    {
+      "id": "arts-part-1",
+      "menuTitle": "Арты первой части",
+      "title": "Арты первой части",
+      "blocks": []
+    },
+    {
+      "id": "secondary-characters",
+      "menuTitle": "Информация о второстепенных персонажах",
+      "title": "Информация о второстепенных персонажах",
+      "blocks": []
+    }
+  ]
+}
