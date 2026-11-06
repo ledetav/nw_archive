@@ -1249,6 +1249,39 @@
 - [x] Сделать второй коммит финализации (`fix: finalize character info and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 49. Favicon вкладки, стилизованные разделители и кастомный индикатор переключателя (степпера)
+
+### Задача
+1. Установить брендовый SVG-фавикон в браузерную строку:
+   - В `index.html`: обновить `<link rel="icon">` на `/assets/paslenchik/thumbnail.svg`.
+   - В `src/pages/TzPage.jsx`: добавить динамическое обновление favicon вкладки для проекта.
+2. Заменить стандартную точку активного пункта в степпере меню (`.tz-stepper-dot`) на кастомную иконку цветка Пасленчика:
+   - Поддержать `designSystem.stepperIcon` в `TzPage.jsx`.
+   - Стилизовать `.tz-stepper-dot.has-custom-icon` с золотисто-фиолетовым свечением и анимацией в `src/styles/tzpage.css`.
+   - Прописать `"stepperIcon": "/assets/paslenchik/thumbnail.svg"` в `src/data/paslenchik.json`.
+3. Создать компонент разделителя `DividerBlock`:
+   - Создать `src/components/blocks/DividerBlock.jsx` с элегантным ботаническим SVG-орнаментом и градиентными линиями.
+   - Зарегистрировать в `src/utils/ComponentMap.js`.
+   - Стилизовать в `src/styles/tzpage.css`.
+   - Встроить разделитель между биографией и фактами в `src/data/paslenchik.json`.
+4. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+5. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Обновить favicon в `index.html` и динамический favicon в `src/pages/TzPage.jsx`.
+- [ ] Поддержать кастомный `stepperIcon` для переключателя в `src/pages/TzPage.jsx` и `src/styles/tzpage.css`.
+- [ ] Создать компонент `src/components/blocks/DividerBlock.jsx` и зарегистрировать в `src/utils/ComponentMap.js`.
+- [ ] Стилизовать `.tz-divider` в `src/styles/tzpage.css`.
+- [ ] Обновить `src/data/paslenchik.json` (добавить `stepperIcon` и блок `DividerBlock` между описанием и фактами).
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add custom favicon, stepper icon ornament, and DividerBlock component`).
+- [ ] Провести визуальный аудит в браузере (иконка вкладки, переключатель разделов, декоративный разделитель).
+- [ ] Сделать второй коммит финализации (`fix: finalize decorative elements and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 

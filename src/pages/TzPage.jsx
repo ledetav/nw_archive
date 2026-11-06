@@ -93,18 +93,32 @@ export function TzPage() {
     };
   }, []);
 
-  // Динамический заголовок вкладки с названием секции и проекта
+  // Динамический заголовок вкладки и favicon с названием секции и проекта
   useEffect(() => {
+    let originalFavicon = null;
+    const faviconLink = document.querySelector("link[rel~='icon']");
+    if (faviconLink) {
+      originalFavicon = faviconLink.href;
+    }
+
     if (projectData && projectData.title) {
       const sectionTitle = activeSection?.menuTitle || activeSection?.title;
       document.title = sectionTitle
         ? `${sectionTitle} — ${projectData.title}`
         : projectData.title;
+
+      const projectFavicon = projectData.favicon || projectData.designSystem?.favicon || (projectData.thumbnail?.endsWith('.svg') ? projectData.thumbnail : null);
+      if (projectFavicon && faviconLink) {
+        faviconLink.href = projectFavicon;
+      }
     } else {
       document.title = 'Проект не найден';
     }
     return () => {
       document.title = 'Архив Технических Заданий';
+      if (faviconLink && originalFavicon) {
+        faviconLink.href = originalFavicon;
+      }
     };
   }, [projectData, activeSection]);
 
@@ -119,6 +133,7 @@ export function TzPage() {
   }
 
   const { designSystem, title } = projectData;
+  const stepperIcon = designSystem.stepperIcon || designSystem.indicatorIcon;
   const bgStyles = resolveBackgroundStyles(designSystem);
 
   // Опциональная шапка над заголовком проекта
@@ -142,6 +157,7 @@ export function TzPage() {
     '--accent': designSystem.colors.accent,
     '--cyan': designSystem.colors.cyan || '#448FA4',
     '--grape': designSystem.colors.grape || '#564A70',
+    '--stepper-icon': stepperIcon ? `url("${stepperIcon}")` : undefined,
     
     '--font-h1': designSystem.typography?.h1?.fontFamily || 'sans-serif',
     '--size-h1': designSystem.typography?.h1?.fontSize || '3rem',
@@ -375,14 +391,14 @@ export function TzPage() {
                   >
                     <div className="tz-stepper-indicator desktop-indicator">
                       <div className="tz-stepper-line"></div>
-                      {isActive && <div className="tz-stepper-dot"></div>}
+                      {isActive && <div className={`tz-stepper-dot ${stepperIcon ? 'has-custom-icon' : ''}`}></div>}
                     </div>
 
                     <span className="tz-stepper-text">{sec.menuTitle}</span>
 
                     <div className="tz-stepper-indicator mobile-indicator">
                       <div className="tz-stepper-line"></div>
-                      {isActive && <div className="tz-stepper-dot"></div>}
+                      {isActive && <div className={`tz-stepper-dot ${stepperIcon ? 'has-custom-icon' : ''}`}></div>}
                     </div>
                   </a>
                 </li>
