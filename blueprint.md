@@ -370,3 +370,4 @@ src/
 - [x] Сделать первый коммит реализации (`feat: restructure and clean up blueprint to consolidate tz milestones and professionalize requirements`).
 - [x] Провести финальную сверку документа и актуализировать чекбоксы.
 - [x] Сделать второй коммит финализации (`fix: finalize blueprint cleanup and update milestones`).
+- [x] Актуализировать статус в `blueprint.md` и подтвердить готовность документации.
