@@ -1323,7 +1323,13 @@
 
 @media (min-width: 600px) {
   .tz-links-container.tz-links-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(var(--links-columns, 2), 1fr);
+  }
+
+  /* Если иконки отключены, карточки компактнее: 3 колонки на средних экранах */
+  .tz-links-container.tz-links-grid.no-icons {
+    grid-template-columns: repeat(min(var(--links-columns, 3), 3), 1fr);
+    gap: 0.65rem;
   }
 
   /* Если блок-ссылка одна, растягиваем ее на весь родительский блок */
@@ -1331,6 +1337,14 @@
   .tz-links-container.tz-links-grid.has-single-item,
   .tz-links-container.tz-links-grid:has(> .tz-link-card:only-child) {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  /* На экранах ноутбуков при no-icons: 4 колонки -> 10 контактов укладываются ровно в 3 ряда */
+  .tz-links-container.tz-links-grid.no-icons {
+    grid-template-columns: repeat(var(--links-columns, 4), 1fr);
+    gap: 0.65rem;
   }
 }
 
@@ -1393,8 +1407,9 @@
 }
 
 .tz-link-card.has-no-icon {
-  gap: 0.75rem;
-  padding: 0.85rem 1.15rem;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  min-height: 58px;
 }
 
 .tz-link-icon-wrapper {

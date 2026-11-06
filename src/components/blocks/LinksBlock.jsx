@@ -199,6 +199,7 @@ export const LinksBlock = ({
   description,
   items = [],
   layout = 'grid',
+  columns,
   showIcons = true,
   showIcon,
   icons,
@@ -213,6 +214,10 @@ export const LinksBlock = ({
     : icons !== undefined
     ? Boolean(icons)
     : Boolean(showIcons);
+
+  const containerStyle = columns
+    ? { '--links-columns': columns }
+    : {};
 
   if (!items || items.length === 0) return null;
 
@@ -239,7 +244,10 @@ export const LinksBlock = ({
       {title && <h3 className="tz-text-title">{title}</h3>}
       {description && <p className="tz-links-desc">{linkifyText(description)}</p>}
 
-      <div className={`tz-links-container tz-links-${layout} ${isSingle ? 'is-single has-single-item' : ''}`}>
+      <div 
+        className={`tz-links-container tz-links-${layout} ${isSingle ? 'is-single has-single-item' : ''} ${!shouldShowIcons ? 'no-icons has-no-icons' : ''}`}
+        style={containerStyle}
+      >
         {items.map((rawItem, idx) => {
           const isString = typeof rawItem === 'string';
           const url = isString ? rawItem : (rawItem.url || rawItem.link || rawItem.href || '');
