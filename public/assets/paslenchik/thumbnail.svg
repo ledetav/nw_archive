@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#352845" />
+      <stop offset="70%" stop-color="#141126" />
+      <stop offset="100%" stop-color="#0D0C1F" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2B778" />
+      <stop offset="50%" stop-color="#D3925E" />
+      <stop offset="100%" stop-color="#B13E18" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="50" cy="50" r="48" fill="url(#bgGrad)" stroke="#514E7D" stroke-width="2" />
+  
+  <!-- Outer subtle ring -->
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#7984B6" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.4" />
+
+  <!-- Stylized Nightshade flower / star motif -->
+  <g transform="translate(50, 50)" filter="url(#glow)">
+    <!-- 5 Petals of Solanum (Nightshade) -->
+    <path d="M 0 -22 C 6 -14, 8 -6, 0 0 C -8 -6, -6 -14, 0 -22 Z" fill="#807698" opacity="0.85" />
+    <path d="M 0 -22 C 6 -14, 8 -6, 0 0 C -8 -6, -6 -14, 0 -22 Z" fill="#807698" opacity="0.85" transform="rotate(72)" />
+    <path d="M 0 -22 C 6 -14, 8 -6, 0 0 C -8 -6, -6 -14, 0 -22 Z" fill="#807698" opacity="0.85" transform="rotate(144)" />
+    <path d="M 0 -22 C 6 -14, 8 -6, 0 0 C -8 -6, -6 -14, 0 -22 Z" fill="#807698" opacity="0.85" transform="rotate(216)" />
+    <path d="M 0 -22 C 6 -14, 8 -6, 0 0 C -8 -6, -6 -14, 0 -22 Z" fill="#807698" opacity="0.85" transform="rotate(288)" />
+
+    <!-- Center Cone / Anthers (Golden characteristic of Nightshade flower) -->
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#goldGrad)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#goldGrad)" transform="rotate(72)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#goldGrad)" transform="rotate(144)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#goldGrad)" transform="rotate(216)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#goldGrad)" transform="rotate(288)" />
+
+    <!-- Central berry / core -->
+    <circle cx="0" cy="0" r="3.5" fill="#D3925E" />
+    <circle cx="0" cy="0" r="1.5" fill="#FFF" opacity="0.8" />
+  </g>
+</svg>

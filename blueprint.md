@@ -1172,6 +1172,30 @@
 - [x] Сделать второй коммит финализации (`fix: finalize paslenchik tz structure and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 46. Очистка названий цветов и удаление референсных палитр в ТЗ «Пасленчик»
+
+### Задача
+1. В `src/data/paslenchik.json`:
+   - В блоке `InteractivePalette` удалить свойства `name` у всех 12 цветов, оставив только объекты `{ "hex": "..." }`.
+   - В разделе «Палитра» удалить блок `ImageCarousel` с референсными палитрами.
+   - Заменить обложку `thumbnail` на брендовый SVG-аватар `/assets/paslenchik/thumbnail.svg`.
+2. Удалить файлы референсных палитр `palette_1.jpg` и `palette_2.jpg` из `public/assets/paslenchik/`.
+3. Создать `public/assets/paslenchik/thumbnail.svg` в стилистике проекта (палитра Пасленчика: `#0D0C1F`, `#352845`, `#D3925E`).
+4. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+5. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Создать `public/assets/paslenchik/thumbnail.svg` и удалить `palette_1.jpg`, `palette_2.jpg`.
+- [ ] Обновить `src/data/paslenchik.json` (удалить `name` из цветов и убрать блок `ImageCarousel`).
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: remove color names and reference palette carousel from paslenchik tz`).
+- [ ] Провести аудит страницы в браузере (отображение палитры, копирование, главная страница).
+- [ ] Сделать второй коммит финализации (`fix: finalize cleanup and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
