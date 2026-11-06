@@ -2109,3 +2109,29 @@
 - [x] Провести визуальный аудит в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize compact title link icons and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 82. Выравнивание маркера списков и удаление неонового свечения у разделителей и маркеров
+
+### Задача
+1. Пользователь запросил: «Выровни точку у спсика: она сейчас как будто покручена чуть-чуть. И свечение убери у разделителей и точки..».
+2. Реализация:
+   - В `public/assets/paslenchik/bullet_icon.svg`:
+     - Убрать наклон `rotate(6)` из трансформации корневой группы `<g transform="translate(12, 12)">`, чтобы цветок паслёна располагался строго вертикально и симметрично (верхний лепесток направлен ровно на 12 часов).
+   - В `src/styles/tzpage.css`:
+     - Удалить `filter: drop-shadow(...)` у маркеров списков `.tz-bullet-svg` и `.tz-bullet-img`.
+     - Удалить `filter: drop-shadow(...)` у всех разделителей: `.tz-divider-inline-svg`, `.tz-divider-svg`, `.tz-divider-img`, `.tz-divider-inline-img`.
+     - Проверить идеальное вертикальное центрирование маркера списков `.tz-bullet-marker`.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git (`feat:` затем `fix:`).
+
+### Шаги реализации
+- [x] Задокументировать план в `blueprint.md`.
+- [x] Выровнять угол поворота маркера в `public/assets/paslenchik/bullet_icon.svg`.
+- [x] Удалить эффекты `filter: drop-shadow` у разделителей и маркеров в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: straighten list bullet icon and remove glow from dividers and bullets`).
+- [x] Провести визуальный аудит в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize straightened bullet and removed glow and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
