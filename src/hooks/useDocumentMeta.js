@@ -42,3 +42,4 @@ export function useDocumentMeta({ projectData, activeSection }) {
     };
   }, [projectData, activeSection]);
 }
+

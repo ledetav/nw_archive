@@ -37,3 +37,4 @@ export function TzHeader({ title, banner }) {
     </header>
   );
 }
+

@@ -69,3 +69,4 @@ export function useTzKeyboardNav({ sections = [], activeSectionId, onNavigate })
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [sections, activeSectionId, onNavigate]);
 }
+

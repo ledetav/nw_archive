@@ -54,3 +54,4 @@ export const BulletList = ({ items, iconUrl }) => {
     </ul>
   );
 };
+
