@@ -290,25 +290,22 @@ export const LinksBlock = ({
 
           const hasDistinctTitle = Boolean(displayTitle && !isTitleSameAsId);
           const iconNode = getSituationalIcon(rawItem, url, shouldShowIcons);
-          const isCardCopyable = !hasUrl && !hasId && Boolean(displayTitle);
-          const isCopied = hasId
-            ? copiedId === strId
-            : isCardCopyable
-            ? copiedId === String(displayTitle).trim()
-            : false;
+          const copyPayload = hasId ? strId : displayTitle;
+          const isCardCopyable = !hasUrl && Boolean(copyPayload);
+          const isCopied = copiedId === (copyPayload ? String(copyPayload).trim() : null);
 
           return (
             <div
               key={idx}
               className={`tz-link-card ${!hasUrl ? 'no-url' : ''} ${isCardCopyable ? 'is-copyable' : ''} ${!iconNode ? 'has-no-icon' : ''}`}
-              onClick={isCardCopyable ? (e) => handleCopyId(e, displayTitle) : undefined}
-              title={isCardCopyable ? (isCopied ? 'Скопировано в буфер обмена!' : `Нажмите, чтобы скопировать ${displayTitle}`) : undefined}
+              onClick={isCardCopyable ? (e) => handleCopyId(e, copyPayload) : undefined}
+              title={isCardCopyable ? (isCopied ? 'Скопировано в буфер обмена!' : `Нажмите, чтобы скопировать ${copyPayload}`) : undefined}
               role={isCardCopyable ? 'button' : undefined}
               tabIndex={isCardCopyable ? 0 : undefined}
               onKeyDown={isCardCopyable ? (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleCopyId(e, displayTitle);
+                  handleCopyId(e, copyPayload);
                 }
               } : undefined}
             >
@@ -333,9 +330,10 @@ export const LinksBlock = ({
 
               {/* Текстовый контент карточки */}
               <div className="tz-link-content">
+                {/* 1. Если есть отдельный заголовок/имя персонажа (например, в горизонте событий: "Вешний Цвет") */}
                 {hasDistinctTitle && (
                   <div className="tz-link-header">
-                    {isCardCopyable ? (
+                    {isCardCopyable && !hasId ? (
                       <button
                         type="button"
                         className={`tz-link-id-badge tz-link-title-badge ${isCopied ? 'copied' : ''}`}
@@ -360,8 +358,33 @@ export const LinksBlock = ({
                   </div>
                 )}
 
-                {/* Интерактивная строка с ID (чистый номер без надписи ID, спокойный цвет, без жирности) */}
-                {hasId && (
+                {/* 2. Если ID является заголовком карточки (например, в круге общения CatWar) */}
+                {hasId && !hasDistinctTitle && (
+                  <div className="tz-link-header">
+                    <button
+                      type="button"
+                      className={`tz-link-id-badge tz-link-title-badge ${isCopied ? 'copied' : ''}`}
+                      onClick={(e) => handleCopyId(e, strId)}
+                      title={isCopied ? 'ID скопирован в буфер обмена!' : `Нажмите, чтобы скопировать ID: ${strId}`}
+                      aria-label={isCopied ? 'ID скопирован' : `Скопировать ID: ${strId}`}
+                    >
+                      {idLabel && <span className="tz-link-id-label">{idLabel}</span>}
+                      <span className="tz-link-title tz-link-id-val">{strId}</span>
+                      <span className="tz-link-copy-icon">
+                        {isCopied ? <CheckIcon /> : <CopyIcon />}
+                      </span>
+                      {isCopied && <span className="tz-link-copied-text">Скопировано!</span>}
+                    </button>
+                    {effectiveBadge && (
+                      <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
+                        {effectiveBadge}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* 3. Если заголовок отдельный, но есть ID (gorizont_sobytiy: "Вешний Цвет" в шапке + ID внизу) */}
+                {hasId && hasDistinctTitle && (
                   <div className="tz-link-id-container">
                     <button
                       type="button"

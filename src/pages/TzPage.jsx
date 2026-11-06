@@ -180,6 +180,7 @@ export function TzPage() {
     '--accent-success': designSystem.colors.accentSuccess || designSystem.colors.indicatorSuccess || designSystem.colors.accent,
     '--accent-danger': designSystem.colors.accentDanger || '#ef4444',
     '--indicator-color': designSystem.colors.indicator || designSystem.colors.indicatorColor || designSystem.colors.accent,
+    '--menu-active-bg': designSystem.colors.menuActiveBg || designSystem.colors.stepperActiveBg || designSystem.colors.accent,
     '--cyan': designSystem.colors.cyan || designSystem.colors.headingSecondary,
     '--grape': designSystem.colors.grape || designSystem.colors.accent,
     '--stepper-icon': stepperIcon ? `url("${stepperIcon}")` : undefined,

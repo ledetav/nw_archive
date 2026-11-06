@@ -532,7 +532,7 @@
   background: transparent;
   border: none;
   padding: 1rem 0;
-  border-radius: 0.5rem;
+  border-radius: 0;
   cursor: pointer;
   color: inherit;
   text-decoration: none;
@@ -549,7 +549,7 @@
 }
 
 .tz-stepper-btn.active {
-  background-color: rgb(from var(--accent) r g b / 12%);
+  background-color: rgb(from var(--menu-active-bg, var(--accent)) r g b / 45%);
   font-weight: 700;
   z-index: 2;
 }
@@ -1527,6 +1527,8 @@
   cursor: pointer;
   text-align: left;
   user-select: none;
+  position: relative;
+  z-index: 3;
 }
 
 .tz-link-title-badge .tz-link-title {
@@ -1643,12 +1645,14 @@
   border: 1px solid rgb(from var(--cyan, var(--heading-secondary)) r g b / 45%);
 }
 
-/* Бейджик grape (если нет вк) */
+/* Бейджик grape (если нет вк) - акцентный цвет #D3925E / var(--heading-main) */
 .tz-link-badge.badge-grape,
 .tz-link-badge.grape {
-  background: rgb(from var(--grape, var(--accent)) r g b / 25%);
-  color: var(--grape, var(--heading-secondary));
-  border: 1px solid rgb(from var(--grape, var(--accent)) r g b / 50%);
+  background: rgb(from var(--heading-main) r g b / 18%);
+  color: var(--heading-main);
+  border: 1px solid rgb(from var(--heading-main) r g b / 45%);
+  font-weight: 600;
+  box-shadow: 0 0 6px rgb(from var(--heading-main) r g b / 18%);
 }
 
 /* Бейджик TG */

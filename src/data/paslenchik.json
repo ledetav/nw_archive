@@ -25,8 +25,9 @@
       "accentSuccess": "#B4D977",
       "accentDanger": "#D8263E",
       "indicator": "#D3925E",
+      "menuActiveBg": "#352845",
       "cyan": "#807698",
-      "grape": "#564A70"
+      "grape": "#B9B0C9"
     },
     "background": {
       "color": "#0D0C1F",
