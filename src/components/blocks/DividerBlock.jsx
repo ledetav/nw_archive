@@ -1,6 +1,10 @@
-export const DividerBlock = ({ variant = 'ornament', iconUrl, text }) => {
+export const DividerBlock = ({ variant = 'ornament', iconUrl, text, isInline = false }) => {
   return (
-    <div className={`tz-divider tz-divider-${variant}`} role="separator" aria-hidden="true">
+    <div
+      className={`tz-divider tz-divider-${variant} ${isInline ? 'tz-divider--inline' : ''}`}
+      role="separator"
+      aria-hidden="true"
+    >
       <div className="tz-divider-line left" />
       <div className="tz-divider-center">
         {iconUrl ? (

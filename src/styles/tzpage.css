@@ -2116,8 +2116,20 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin: 2.75rem 0;
-  gap: 1.25rem;
+  margin: 1rem 0;
+  gap: 1.15rem;
+}
+
+/* При размещении между основными блоками (.tz-blocks) компенсируем gap: 2rem */
+.tz-blocks > .tz-divider {
+  margin: -0.5rem 0;
+}
+
+/* Разделитель внутри текстового блока */
+.tz-divider--inline,
+.tz-text-block .tz-divider {
+  margin: 1.35rem 0;
+  padding: 0 0.5rem;
 }
 
 .tz-divider-line {
@@ -2165,6 +2177,24 @@
   color: var(--heading-main);
   opacity: 0.9;
 }
+
+@media (max-width: 768px) {
+  .tz-divider {
+    margin: 0.75rem 0;
+    gap: 0.75rem;
+  }
+
+  .tz-blocks > .tz-divider {
+    margin: -0.25rem 0;
+  }
+
+  .tz-divider--inline,
+  .tz-text-block .tz-divider {
+    margin: 1.1rem 0;
+    padding: 0;
+  }
+}
+
 
 
 
