@@ -1982,3 +1982,43 @@
 - [x] Провести визуальный аудит в браузере (клик по карточке вне CatWar копирует юзернейм с индикацией «Скопировано!»).
 - [x] Сделать второй коммит финализации (`fix: finalize username click-to-copy and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 78. Динамическая система кастомизации разделителей, маркеров списков и индикаторов навигации через JSON ТЗ (`designSystem`)
+
+### Задача
+1. Пользователь запросил: «Если что, ээ, разделители, точки для правой панельки, точки в списках кастомные для каждого тз. поэтому продумай систему так, чтобы конкретно эти разделители не были зашиты в коде, а их можно было подключить через джейсон тз и в шапке джейсона указать ссылку на эти элементы??».
+2. Архитектура:
+   - В `src/context/ProjectDesignContext.jsx` создан контекст `ProjectDesignContext` и хук `useProjectDesign()`, предоставляющие `designSystem`, `bulletIcon`, `dividerIcon`, `inlineDividerIcon`, `stepperIcon` и цветовую палитру всему дереву компонентов без необходимости проп-дриллинга.
+   - В `src/pages/TzPage.jsx` страница обёрнута в `<ProjectDesignProvider projectData={projectData}>`.
+   - В `src/components/blocks/DividerBlock.jsx`: разделители (как блочные `variant="ornament"`, так и внутритекстовые `variant="inline"`) динамически используют иконки из `designSystem.dividerIcon` / `designSystem.inlineDividerIcon` (или переопределённые через `iconUrl`), а при их отсутствии отображают универсальный чистый геометрический векторный фоллбек вместо зашитых в коде персонажных элементов.
+   - В `src/components/blocks/TextBlock.jsx`: маркеры списков `BulletIcon` динамически считывают `bulletIcon` из `designSystem.bulletIcon` / `designSystem.markerIcon` (или переданные в блок props), а при отсутствии — лаконичный универсальный геометрический маркер.
+   - Персонажные элементы Пасленчика (цветы и побеги паслёна) вынесены в отдельные ассеты:
+     - `public/assets/paslenchik/bullet_icon.svg` (маркер списка: цветок паслёна);
+     - `public/assets/paslenchik/divider_ornament.svg` (блочный орнамент разделителя);
+     - `public/assets/paslenchik/divider_inline.svg` (внутритекстовый разделитель с ветвями и цветком);
+     - `public/assets/paslenchik/stepper_icon.svg` (индикатор активного раздела бокового меню).
+   - В `src/data/paslenchik.json` в блоке `designSystem` подключены ссылки на эти ассеты:
+     ```json
+     "stepperIcon": "/assets/paslenchik/stepper_icon.svg",
+     "bulletIcon": "/assets/paslenchik/bullet_icon.svg",
+     "dividerIcon": "/assets/paslenchik/divider_ornament.svg",
+     "inlineDividerIcon": "/assets/paslenchik/divider_inline.svg"
+     ```
+   - В `src/styles/tzpage.css` добавлены и настроены стили и эффекты свечения для `.tz-divider-inline-img`, `.tz-divider-img` и `.tz-bullet-img`.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git (`feat:` затем `fix:`).
+
+### Шаги реализации
+- [x] Создать контекст и хук `ProjectDesignContext.jsx`.
+- [x] Отрендерить и вынести векторные ассеты Пасленчика в `public/assets/paslenchik/`.
+- [x] Подключить `ProjectDesignProvider` в `src/pages/TzPage.jsx`.
+- [x] Декаплировать `DividerBlock.jsx` и `TextBlock.jsx` с поддержкой динамических ассетов и универсальных фоллбеков.
+- [x] Подключить ассеты в `designSystem` `src/data/paslenchik.json`.
+- [x] Настроить CSS стили для разделителей и маркеров в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: decouple custom dividers and bullets into project json design system assets`).
+- [x] Провести визуальный аудит в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize decoupled design system assets and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
