@@ -1304,6 +1304,30 @@
 - [x] Сделать второй коммит финализации (`fix: finalize lore doc link and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 51. Добавление второстепенного персонажа «Мама Сокологлазка» в ТЗ «Пасленчик»
+
+### Задача
+1. Сохранить спрайт модельки персонажа в `public/assets/paslenchik/sokologlazka.png`.
+2. В `src/data/paslenchik.json` в раздел `secondary-characters`:
+   - Сформировать карточку персонажа `CharacterCard`:
+     - `name`: `"Мама Сокологлазка"`
+     - `images`: моделька в игре с возможностью скачивания и полноэкранного просмотра.
+     - `content`: описание отношений и лора персонажа.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Сохранить изображение `public/assets/paslenchik/sokologlazka.png`.
+- [ ] Добавить `CharacterCard` Мамы Сокологлазки в раздел `secondary-characters` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add Sokologlazka to secondary characters in paslenchik tz`).
+- [ ] Провести аудит отображения карточки в браузере (карусель с моделькой, адаптивность, текст).
+- [ ] Сделать второй коммит финализации (`fix: finalize secondary character and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
