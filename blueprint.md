@@ -1340,12 +1340,12 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Добавить блок авторов первым элементом в `character-info` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add credits block to character info in paslenchik tz`).
-- [ ] Провести визуальный аудит отображения блока в браузере.
-- [ ] Сделать второй коммит финализации (`fix: finalize credits block and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить блок авторов первым элементом в `character-info` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add credits block to character info in paslenchik tz`).
+- [x] Провести визуальный аудит отображения блока в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize credits block and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
