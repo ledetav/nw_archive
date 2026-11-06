@@ -1282,6 +1282,28 @@
 - [x] Сделать второй коммит финализации (`fix: finalize decorative elements and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 50. Добавление карточки лордока персонажа в ТЗ «Пасленчик»
+
+### Задача
+1. В `src/data/paslenchik.json` в раздел `character-info` добавить компонент `LinksBlock` со ссылкой на лордок персонажа по аналогии с «Горизонтом Событий»:
+   - `title`: `"Лордок персонажа"`
+   - `linkText`: `"Нажмите, чтобы открыть"`
+   - `url`: `"https://sites.google.com/view/yastrebushek/%D0%BF%D0%B0%D1%81%D0%BB%D0%B5%D0%BD%D1%87%D0%B8%D0%BA?authuser=0"`
+   - `showIcons`: `false`
+2. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Добавить блок `LinksBlock` в раздел `character-info` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add lore doc link to character info in paslenchik tz`).
+- [ ] Провести аудит отображения ссылки в браузере (внешний вид карточки, hover, открытие в новой вкладке).
+- [ ] Сделать второй коммит финализации (`fix: finalize lore doc link and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 

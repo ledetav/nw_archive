@@ -32,3 +32,4 @@ export const DividerBlock = ({ variant = 'ornament', iconUrl, text }) => {
     </div>
   );
 };
+
