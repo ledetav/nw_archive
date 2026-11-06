@@ -1297,12 +1297,12 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Добавить блок `LinksBlock` в раздел `character-info` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add lore doc link to character info in paslenchik tz`).
-- [ ] Провести аудит отображения ссылки в браузере (внешний вид карточки, hover, открытие в новой вкладке).
-- [ ] Сделать второй коммит финализации (`fix: finalize lore doc link and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить блок `LinksBlock` в раздел `character-info` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add lore doc link to character info in paslenchik tz`).
+- [x] Провести аудит отображения ссылки в браузере (внешний вид карточки, hover, открытие в новой вкладке).
+- [x] Сделать второй коммит финализации (`fix: finalize lore doc link and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
