@@ -1406,35 +1406,11 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Создать `public/assets/paslenchik/stepper_icon.svg`.
-- [ ] Обновить размеры `.tz-stepper-dot.has-custom-icon` в `src/styles/tzpage.css`.
-- [ ] Обновить `stepperIcon` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: scale down custom stepper dot icon to 18px and optimize SVG`).
-- [ ] Провести визуальный аудит в браузере (пропорции степпера, четкость цветка, анимация клика).
-- [ ] Сделать второй коммит финализации (`fix: finalize stepper icon size and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- [x] Создать `public/assets/paslenchik/stepper_icon.svg`.
+- [x] Обновить размеры `.tz-stepper-dot.has-custom-icon` в `src/styles/tzpage.css`.
+- [x] Обновить `stepperIcon` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: scale down custom stepper dot icon to 18px and optimize SVG`).
+- [x] Провести визуальный аудит в браузере (пропорции степпера, четкость цветка, анимация клика).
+- [x] Сделать второй коммит финализации (`fix: finalize stepper icon size and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
