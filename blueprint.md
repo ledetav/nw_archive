@@ -2135,3 +2135,37 @@
 - [x] Провести визуальный аудит в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize straightened bullet and removed glow and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 83. Полная привязка стилей индикации и оформления к палитре проекта из JSON (`designSystem.colors`)
+
+### Задача
+1. Пользователь запросил: «Все стили привяжи к палитре конкретного тз, т.е. никаких залоченные в коде стилей для индикации, например. Они задаются через джейсоны тзшек.».
+2. Архитектура и реализация:
+   - В `src/pages/TzPage.jsx`:
+     - Динамически транслировать все ключи из `projectData.designSystem.colors` в CSS-переменные (включая `textSecondary`, `accentSuccess`, `accentDanger`, `indicator`, `cyan`, `grape` и любые пользовательские цвета).
+     - Добавить системные CSS-переменные палитры: `--text-secondary`, `--accent-success`, `--accent-danger`, `--indicator-color`.
+   - В `src/styles/tzpage.css`:
+     - Заменить все залоченные цвета индикации копирования (`#4ade80`, `#86efac`, `rgba(34, 197, 94, ...)`, `#060941`) на динамические CSS-переменные палитры ТЗ: `var(--accent-success, var(--accent))` и `var(--bg-color)`.
+     - Заменить залоченные цвета и тени индикатора активного раздела степпера на `var(--indicator-color, var(--accent))`, `var(--sidebar-bg)` и `var(--bg-color)`.
+     - Очистить все хардкод-фоллбеки `#D3925E`, `#807698`, `#0D0C1F` из градиентов разделителей, бейджей и цитат.
+     - Привязать бейджи ссылок (`cyan`, `grape`, `tg`) к палитре ТЗ через `var(--cyan, var(--heading-secondary))`, `var(--grape, var(--accent))`, `var(--heading-main)`.
+   - В `src/components/blocks/DividerBlock.jsx` и `src/components/blocks/TextBlock.jsx`:
+     - Очистить персонажные hex-фоллбеки из векторных примитивов, оставив чистые обращения к CSS-переменным палитры `var(--heading-main)`, `var(--heading-secondary)`, `var(--accent)`.
+   - В `src/data/paslenchik.json`, `src/data/gorizont_sobytiy.json`, `src/data/izmorosi_zvon.json`:
+     - Дополнить блоки `designSystem.colors` индивидуальными цветами индикации (`accentSuccess`, `indicator`, `textSecondary` и т.д.) в гармонии с визуальным стилем каждого ТЗ.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git (`feat:` затем `fix:`).
+
+### Шаги реализации
+- [x] Задокументировать план в `blueprint.md`.
+- [x] Настроить динамическую трансляцию всех цветов `designSystem.colors` в `src/pages/TzPage.jsx`.
+- [x] Заменить захардкоженные стили индикации и фоллбеки на переменные палитры в `src/styles/tzpage.css`.
+- [x] Очистить хардкод-фоллбеки в `DividerBlock.jsx` и `TextBlock.jsx`.
+- [x] Актуализировать палитры в JSON проектах (`paslenchik.json`, `gorizont_sobytiy.json`, `izmorosi_zvon.json`).
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: bind all indication and state styles to project json palette`).
+- [x] Провести визуальный аудит в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize dynamic design system palette binding and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
