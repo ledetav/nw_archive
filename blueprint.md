@@ -1242,12 +1242,12 @@
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Скопировать изображения `modelka.png`, `art_1.png`, `art_2.png`.
-- [ ] Заполнить раздел `character-info` в `src/data/paslenchik.json` и обновить `thumbnail`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: populate character info section in paslenchik tz`).
-- [ ] Провести аудит отображения раздела в браузере (карусель, полноэкранный просмотр, текст биографии и фактов).
-- [ ] Сделать второй коммит финализации (`fix: finalize character info and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Заполнить раздел `character-info` в `src/data/paslenchik.json` и обновить `thumbnail`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: populate character info section in paslenchik tz`).
+- [x] Провести аудит отображения раздела в браузере (карусель, полноэкранный просмотр, текст биографии и фактов).
+- [x] Сделать второй коммит финализации (`fix: finalize character info and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
