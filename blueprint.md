@@ -1495,3 +1495,30 @@
 - [x] Провести визуальный аудит в браузере (отображение h3-заголовков карточек «О персонаже» и «Факты»).
 - [x] Сделать второй коммит финализации (`fix: finalize character info text block titles and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 59. Ограничение размеров изображений в карусели до 500x500 и видимость подписи без прокрутки
+
+### Задача
+1. В `src/styles/tzpage.css`:
+   - Для контейнера карусели `.tz-carousel-inner`:
+     - Ограничить `max-width: var(--carousel-max-width, 500px);` (вместо `1000px`).
+   - Для изображений в карусели `.tz-carousel-inner img`:
+     - Ограничить `max-height: var(--carousel-max-height, min(500px, 52vh));` (вместо `80vh`).
+     - Для мобильных экранов (`@media (max-width: 768px)`): `max-width: var(--carousel-max-width, min(500px, 100%));`, `max-height: var(--carousel-max-height, min(420px, 46vh));`.
+     - Благодаря этому картинка вместе с описанием сверху и подписью снизу (`.tz-carousel-caption`) полностью помещается в область видимости одного экрана на любых разрешениях без необходимости вертикальной прокрутки.
+2. В `src/components/blocks/ImageCarousel.jsx`:
+   - Добавить поддержку опциональных пропсов `maxWidth` и `maxHeight` через CSS-переменные `--carousel-max-width` и `--carousel-max-height`.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [ ] Документировать план и статус в `blueprint.md`.
+- [ ] Обновить размеры `.tz-carousel-inner` и `.tz-carousel-inner img` в `src/styles/tzpage.css`.
+- [ ] Добавить поддержку пропсов `maxWidth` и `maxHeight` в `src/components/blocks/ImageCarousel.jsx`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: constrain carousel image size to 500x500 so captions fit on screen`).
+- [ ] Провести визуальный аудит в браузере (карусель в ТЗ Пасленчика: подписи под картинками видны без скролла, соотношение сторон сохранено).
+- [ ] Сделать второй коммит финализации (`fix: finalize carousel dimensions and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.

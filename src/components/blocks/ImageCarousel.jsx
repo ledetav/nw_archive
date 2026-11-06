@@ -31,11 +31,16 @@ const ChevronRight = () => (
   </svg>
 );
 
-export const ImageCarousel = ({ images, description }) => {
+export const ImageCarousel = ({ images, description, maxWidth, maxHeight }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   // Состояние для хранения ширины загруженных картинок (индекс -> ширина)
   const [imageWidths, setImageWidths] = useState({});
+
+  const containerStyle = {
+    ...(maxWidth ? { '--carousel-max-width': typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth } : {}),
+    ...(maxHeight ? { '--carousel-max-height': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } : {}),
+  };
 
   // Рефы для отслеживания координат сенсорного свайпа
   const touchStartX = useRef(0);
@@ -121,6 +126,7 @@ export const ImageCarousel = ({ images, description }) => {
       
       <div 
         className={`tz-carousel-inner ${hasMultiple ? 'has-multiple' : ''} ${isCurrentSmall ? 'is-small-image' : ''}`}
+        style={containerStyle}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

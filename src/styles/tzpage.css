@@ -831,7 +831,7 @@
   display: grid; /* Включаем грид, чтобы наложить картинки друг на друга */
   place-items: center;
   width: fit-content; /* Сжимаем контейнер по ширине контента */
-  max-width: 1000px; /* Максимальный лимит из твоей задачи */
+  max-width: var(--carousel-max-width, 500px); /* Принудительно до 500px, чтобы контент и подпись влезали в один экран */
   margin: 0 auto; /* Центрируем саму карусель, если она меньше ширины экрана */
 
   /* Сенсорные жесты: вертикальный скролл страницы сохраняется, горизонтальный свайп обрабатывается каруселью */
@@ -858,7 +858,7 @@
   grid-area: 1 / 1; 
   
   max-width: 100%;
-  max-height: 80vh; /* Защита: чтобы сильно вытянутые вертикально картинки не уходили за края экрана */
+  max-height: var(--carousel-max-height, min(500px, 52vh)); /* Чтобы картинка и подпись гарантированно влезали в один экран */
   width: auto;
   height: auto;
   object-fit: contain; /* Сохраняет пропорции без обрезки */
@@ -1105,6 +1105,14 @@
 }
 
 @media (max-width: 767px) {
+  .tz-carousel-inner {
+    max-width: var(--carousel-max-width, min(500px, 100%));
+  }
+
+  .tz-carousel-inner img {
+    max-height: var(--carousel-max-height, min(420px, 46vh));
+  }
+
   .tz-download-text,
   .tz-zoom-btn-text {
     display: none;
