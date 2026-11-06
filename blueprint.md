@@ -1383,13 +1383,13 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Добавить `SpotifyIcon` и детектор платформы в `src/components/blocks/LinksBlock.jsx`.
-- [ ] Добавить карточку Spotify-плейлиста в `character-info` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add Spotify playlist card to character info in paslenchik tz`).
-- [ ] Провести визуальный аудит в браузере (иконка Spotify, ссылка, переход).
-- [ ] Сделать второй коммит финализации (`fix: finalize playlist card and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить `SpotifyIcon` и детектор платформы в `src/components/blocks/LinksBlock.jsx`.
+- [x] Добавить карточку Spotify-плейлиста в `character-info` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add Spotify playlist card to character info in paslenchik tz`).
+- [x] Провести визуальный аудит в браузере (иконка Spotify, ссылка, переход).
+- [x] Сделать второй коммит финализации (`fix: finalize playlist card and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
