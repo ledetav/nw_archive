@@ -1505,12 +1505,12 @@
 5. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Добавить поддержку `columns` и класс `no-icons` в `src/components/blocks/LinksBlock.jsx`.
-- [ ] Настроить адаптивную сетку и компактные стили для `.no-icons` в `src/styles/tzpage.css`.
-- [ ] Обновить параметры `"showIcons": false` и `"columns": 4` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: remove icons from celebrant contacts and layout in 3 rows on laptops`).
-- [ ] Провести визуальный аудит в браузере (раздел именинника: 10 контактов CatWar в 3 ряда, аккуратные карточки без иконок, полная видимость на экране).
-- [ ] Сделать второй коммит финализации (`fix: finalize contacts layout and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Добавить поддержку `columns` и класс `no-icons` в `src/components/blocks/LinksBlock.jsx`.
+- [x] Настроить адаптивную сетку и компактные стили для `.no-icons` в `src/styles/tzpage.css`.
+- [x] Обновить параметры `"showIcons": false` и `"columns": 4` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove icons from celebrant contacts and layout in 3 rows on laptops`).
+- [x] Провести визуальный аудит в браузере (раздел именинника: 10 контактов CatWar в 3 ряда, аккуратные карточки без иконок, полная видимость на экране).
+- [x] Сделать второй коммит финализации (`fix: finalize contacts layout and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
