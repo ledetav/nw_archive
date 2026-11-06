@@ -101,7 +101,117 @@
       "id": "celebrant-info",
       "menuTitle": "Информация об имениннике",
       "title": "Информация об имениннике",
-      "blocks": []
+      "blocks": [
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Предпочтения",
+            "content": "Люблю такие сочентания цветов как фиолетовы/синий и желтый, фиолетовый и сервый; в целом люблю фиолетовый цвет, для Пасленчика так же я бы сказала что это его цвет души. Люблю ночи и туманные утры (утра?), звезды и мифологию скандинавских стран. Из фандомов это звездные войны, Forsaken и Block Tales в роблокс, но прошу, не привязывайте блог к эти фд (ну или только если совсем идей нет). Так же люблю мульт Скотт пелегрим жмет на газ, совиный дом, серьял клиника и назад в будущее. Из музыки любимые группы это ГрОб, мси и фемтанил."
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
+            "title": "Круг общения",
+            "description": "Круг общения именинника (CatWar). Нажмите на номер ID для быстрого копирования в буфер обмена.",
+            "items": [
+              {
+                "title": "1643444",
+                "id": "1643444",
+                "url": "https://t.me/Cup1of1tea",
+                "description": "Telegram: @Cup1of1tea"
+              },
+              {
+                "title": "1686146",
+                "id": "1686146",
+                "url": "https://vk.ru/catterbox_mrr",
+                "description": "Telegram: @catterbox_mrr"
+              },
+              {
+                "title": "1658319",
+                "id": "1658319",
+                "url": "https://vk.ru/id210935338"
+              },
+              {
+                "title": "1622269",
+                "id": "1622269",
+                "url": "https://vk.ru/ckatta2"
+              },
+              {
+                "title": "1680358",
+                "id": "1680358",
+                "url": "https://vk.ru/cff1y"
+              },
+              {
+                "title": "1710136",
+                "id": "1710136",
+                "url": "https://t.me/Matt_Attack0890",
+                "description": "Telegram: @Matt_Attack0890"
+              },
+              {
+                "title": "1508723",
+                "id": "1508723",
+                "url": "https://vk.ru/tisha_conejo"
+              },
+              {
+                "title": "1711492",
+                "id": "1711492",
+                "url": "https://vk.ru/lorfoooffliiess"
+              },
+              {
+                "title": "1620826",
+                "id": "1620826",
+                "url": "https://vk.ru/koooooorn"
+              },
+              {
+                "title": "1704793",
+                "id": "1704793",
+                "url": "https://vk.ru/somlox"
+              }
+            ]
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
+            "title": "Круг общения (вне CatWar)",
+            "description": "Дальше лица не с кетвара, они могут не понять что от них хотят. Для них подпишите меня как Ярик, пожалуйста! Все в тг.",
+            "items": [
+              {
+                "title": "@Nw0e2v",
+                "url": "https://t.me/Nw0e2v",
+                "badge": "Telegram"
+              },
+              {
+                "title": "@Silentchester",
+                "url": "https://t.me/Silentchester",
+                "badge": "Telegram"
+              },
+              {
+                "title": "@liiss_ka",
+                "url": "https://t.me/liiss_ka",
+                "badge": "Telegram"
+              },
+              {
+                "title": "@nikkaeqwer",
+                "url": "https://t.me/nikkaeqwer",
+                "badge": "Telegram"
+              },
+              {
+                "title": "@Ambassador_nt",
+                "url": "https://t.me/Ambassador_nt",
+                "badge": "Telegram"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "palette",

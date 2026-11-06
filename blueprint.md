@@ -1347,6 +1347,28 @@
 - [x] Сделать второй коммит финализации (`fix: finalize credits block and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 53. Наполнение раздела «Информация об имениннике» (предпочтения и круг общения) в ТЗ «Пасленчик»
+
+### Задача
+1. В `src/data/paslenchik.json` в раздел `celebrant-info`:
+   - Добавить текстовый блок `TextBlock` с предпочтениями именинника.
+   - Добавить декоративный разделитель `DividerBlock`.
+   - Добавить блок `LinksBlock` для круга общения с CatWar (10 персон с кликабельными ID и ссылками в VK/TG).
+   - Добавить блок `LinksBlock` для контактов вне CatWar (5 персон в Telegram с описанием для подписания как «Ярик»).
+2. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Наполнить раздел `celebrant-info` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: populate celebrant info with preferences and contacts in paslenchik tz`).
+- [ ] Провести визуальный аудит в браузере (копирование ID, переход по ссылкам VK и Telegram, читаемость).
+- [ ] Сделать второй коммит финализации (`fix: finalize celebrant info and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
