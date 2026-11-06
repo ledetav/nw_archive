@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
+  <defs>
+    <radialGradient id="sBgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#352845" />
+      <stop offset="70%" stop-color="#141126" />
+      <stop offset="100%" stop-color="#0D0C1F" />
+    </radialGradient>
+    <linearGradient id="sGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE1B6" />
+      <stop offset="45%" stop-color="#D3925E" />
+      <stop offset="100%" stop-color="#B13E18" />
+    </linearGradient>
+    <filter id="sGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background circle badge -->
+  <circle cx="30" cy="30" r="28" fill="url(#sBgGrad)" stroke="#514E7D" stroke-width="2.5" />
+
+  <!-- Nightshade 5-petal flower with bold clear petals -->
+  <g transform="translate(30, 30)" filter="url(#sGlow)">
+    <path d="M 0 -20 C 5 -12, 7 -5, 0 0 C -7 -5, -5 -12, 0 -20 Z" fill="#9B92B0" />
+    <path d="M 0 -20 C 5 -12, 7 -5, 0 0 C -7 -5, -5 -12, 0 -20 Z" fill="#9B92B0" transform="rotate(72)" />
+    <path d="M 0 -20 C 5 -12, 7 -5, 0 0 C -7 -5, -5 -12, 0 -20 Z" fill="#9B92B0" transform="rotate(144)" />
+    <path d="M 0 -20 C 5 -12, 7 -5, 0 0 C -7 -5, -5 -12, 0 -20 Z" fill="#9B92B0" transform="rotate(216)" />
+    <path d="M 0 -20 C 5 -12, 7 -5, 0 0 C -7 -5, -5 -12, 0 -20 Z" fill="#9B92B0" transform="rotate(288)" />
+
+    <!-- Golden core cone -->
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#sGoldGrad)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#sGoldGrad)" transform="rotate(72)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#sGoldGrad)" transform="rotate(144)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#sGoldGrad)" transform="rotate(216)" />
+    <polygon points="0,-10 3,-3 0,0 -3,-3" fill="url(#sGoldGrad)" transform="rotate(288)" />
+
+    <!-- Center bright berry star -->
+    <circle cx="0" cy="0" r="3.5" fill="#FCE1B6" />
+    <circle cx="0" cy="0" r="1.5" fill="#FFF" />
+  </g>
+</svg>

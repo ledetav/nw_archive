@@ -9,7 +9,7 @@
     "position": "center"
   },
   "designSystem": {
-    "stepperIcon": "/assets/paslenchik/thumbnail.svg",
+    "stepperIcon": "/assets/paslenchik/stepper_icon.svg",
     "colors": {
       "background": "#0D0C1F",
       "textMain": "#B7B4D8",

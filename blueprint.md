@@ -1391,6 +1391,38 @@
 - [x] Сделать второй коммит финализации (`fix: finalize playlist card and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 55. Уменьшение размера иконки-индикатора в переключателе разделов (степпере)
+
+### Задача
+1. В `src/styles/tzpage.css`:
+   - Уменьшить габариты `.tz-stepper-dot.has-custom-icon` с 28px до 18px (вровень с базовым размером точки).
+   - Скорректировать `box-shadow` (толщина прорези 3px, аккуратное золотистое свечение без громоздкости).
+2. Создать `public/assets/paslenchik/stepper_icon.svg`, специально отрисованный для чёткого отображения в размере 18px.
+3. В `src/data/paslenchik.json` указать `"stepperIcon": "/assets/paslenchik/stepper_icon.svg"`.
+4. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+5. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Создать `public/assets/paslenchik/stepper_icon.svg`.
+- [ ] Обновить размеры `.tz-stepper-dot.has-custom-icon` в `src/styles/tzpage.css`.
+- [ ] Обновить `stepperIcon` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: scale down custom stepper dot icon to 18px and optimize SVG`).
+- [ ] Провести визуальный аудит в браузере (пропорции степпера, четкость цветка, анимация клика).
+- [ ] Сделать второй коммит финализации (`fix: finalize stepper icon size and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
+
+
+
+
+
+
+
+
 
 
 

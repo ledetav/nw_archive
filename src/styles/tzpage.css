@@ -649,21 +649,21 @@
 
 /* Кастомный индикатор активной секции (печать/цветок) */
 .tz-stepper-dot.has-custom-icon {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   background-color: transparent;
   background-image: var(--stepper-icon);
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--sidebar-bg), 0 0 12px rgb(from var(--heading-main, #D3925E) r g b / 65%);
-  animation: tz-stepper-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 0 3px var(--sidebar-bg), 0 0 8px rgb(from var(--heading-main, #D3925E) r g b / 55%);
+  animation: tz-stepper-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes tz-stepper-pop {
   0% {
-    transform: translate(-50%, -50%) scale(0.5) rotate(-30deg);
+    transform: translate(-50%, -50%) scale(0.6) rotate(-25deg);
     opacity: 0;
   }
   100% {
@@ -674,7 +674,7 @@
 
 @media (min-width: 768px) {
   .tz-stepper-dot.has-custom-icon {
-    box-shadow: 0 0 0 4px var(--bg-color), 0 0 14px rgb(from var(--heading-main, #D3925E) r g b / 70%);
+    box-shadow: 0 0 0 3px var(--bg-color), 0 0 8px rgb(from var(--heading-main, #D3925E) r g b / 60%);
   }
 }
 
