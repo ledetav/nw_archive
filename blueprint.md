@@ -1687,6 +1687,28 @@
 - [x] Сделать второй коммит финализации (`fix: finalize arts part 1 content and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 67. Отключение иконок для карточек лордока и плейлиста в разделе «Информация о персонаже»
+
+### Задача
+1. Пользователь запросил: «Убери в лордоке и плейлисте иконки.»
+2. В `src/data/paslenchik.json` в разделе `character-info` в блоке `LinksBlock`:
+   - Добавить пропс `"showIcons": false` для скрытия иконок Google/Spotify на карточках.
+   - Задать `"columns": 2` для аккуратного размещения двух карточек без иконок в две равные колонки.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить блок `LinksBlock` в `src/data/paslenchik.json` (`showIcons: false`, `columns: 2`).
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove icons from lordoc and playlist links in character info`).
+- [x] Провести визуальный аудит в браузере (карточки лордока и плейлиста без иконок в 2 колонки).
+- [x] Сделать второй коммит финализации (`fix: finalize lordoc and playlist styling and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
+
+
 
 
 
