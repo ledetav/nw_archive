@@ -1488,10 +1488,10 @@
 3. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Добавить заголовки текстовых блоков в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add titles to character info text blocks in paslenchik tz`).
-- [ ] Провести визуальный аудит в браузере (отображение h3-заголовков карточек «О персонаже» и «Факты»).
-- [ ] Сделать второй коммит финализации (`fix: finalize character info text block titles and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Добавить заголовки текстовых блоков в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add titles to character info text blocks in paslenchik tz`).
+- [x] Провести визуальный аудит в браузере (отображение h3-заголовков карточек «О персонаже» и «Факты»).
+- [x] Сделать второй коммит финализации (`fix: finalize character info text block titles and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
