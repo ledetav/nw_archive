@@ -874,15 +874,13 @@
   height: 22px;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 0 4px rgb(from var(--heading-secondary, #807698) r g b / 45%))
-          drop-shadow(0 0 6px rgb(from var(--heading-main, #D3925E) r g b / 30%));
 }
 
 .tz-bullet-img {
   width: 20px;
   height: 20px;
   object-fit: contain;
-  filter: drop-shadow(0 0 5px rgb(from var(--heading-main, #D3925E) r g b / 35%));
+  display: block;
 }
 
 .tz-bullet-text {
@@ -2350,8 +2348,8 @@
 }
 
 .tz-divider-inline-svg {
-  filter: drop-shadow(0 0 6px rgb(from var(--heading-main, #D3925E) r g b / 45%));
   overflow: visible;
+  display: block;
 }
 
 .tz-divider-line {
@@ -2376,7 +2374,7 @@
 }
 
 .tz-divider-svg {
-  filter: drop-shadow(0 0 8px rgb(from var(--heading-main, #D3925E) r g b / 55%));
+  display: block;
 }
 
 .tz-divider-img {
@@ -2384,7 +2382,7 @@
   height: auto;
   max-height: 32px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgb(from var(--heading-main, #D3925E) r g b / 55%));
+  display: block;
 }
 
 .tz-divider-inline-img {
@@ -2392,7 +2390,7 @@
   height: 24px;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgb(from var(--heading-main, #D3925E) r g b / 45%));
+  display: block;
 }
 
 .tz-divider-text {
