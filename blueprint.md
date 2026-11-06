@@ -1196,6 +1196,31 @@
 - [x] Сделать второй коммит финализации (`fix: finalize cleanup and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 47. Добавление бесшовной полупрозрачной текстуры на фон ТЗ «Пасленчик»
+
+### Задача
+1. Сохранить бесшовную текстуру в `public/assets/paslenchik/texture.jpg`.
+2. Настроить конфигурацию фона в `src/data/paslenchik.json` (`designSystem.background`):
+   - `image: "/assets/paslenchik/texture.jpg"`
+   - `gradient: "linear-gradient(rgba(13, 12, 31, 0.78), rgba(13, 12, 31, 0.78))"` (полупрозрачный оверлей в глубоких фиолетово-ночных тонах палитры для сохранения превосходной читаемости контента)
+   - `repeat: "repeat"` (бесшовное замощение всего фона страницы)
+   - `size: "auto"` (нативный масштаб тайла 1024x1024)
+   - `attachment: "fixed"` (фиксированное положение при скролле)
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Сохранить `public/assets/paslenchik/texture.jpg`.
+- [ ] Обновить `src/data/paslenchik.json` с новой конфигурацией фона.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add seamless semi-transparent cracked texture to paslenchik background`).
+- [ ] Провести визуальный аудит страницы в браузере (замощение, контраст текста, скролл).
+- [ ] Сделать второй коммит финализации (`fix: finalize background texture integration and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
