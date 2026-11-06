@@ -1214,12 +1214,12 @@
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Сохранить `public/assets/paslenchik/texture.jpg`.
-- [ ] Обновить `src/data/paslenchik.json` с новой конфигурацией фона.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add seamless semi-transparent cracked texture to paslenchik background`).
-- [ ] Провести визуальный аудит страницы в браузере (замощение, контраст текста, скролл).
-- [ ] Сделать второй коммит финализации (`fix: finalize background texture integration and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить `src/data/paslenchik.json` с новой конфигурацией фона.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add seamless semi-transparent cracked texture to paslenchik background`).
+- [x] Провести визуальный аудит страницы в браузере (замощение, контраст текста, скролл).
+- [x] Сделать второй коммит финализации (`fix: finalize background texture integration and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
