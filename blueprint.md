@@ -1271,16 +1271,16 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Обновить favicon в `index.html` и динамический favicon в `src/pages/TzPage.jsx`.
-- [ ] Поддержать кастомный `stepperIcon` для переключателя в `src/pages/TzPage.jsx` и `src/styles/tzpage.css`.
-- [ ] Создать компонент `src/components/blocks/DividerBlock.jsx` и зарегистрировать в `src/utils/ComponentMap.js`.
-- [ ] Стилизовать `.tz-divider` в `src/styles/tzpage.css`.
-- [ ] Обновить `src/data/paslenchik.json` (добавить `stepperIcon` и блок `DividerBlock` между описанием и фактами).
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add custom favicon, stepper icon ornament, and DividerBlock component`).
-- [ ] Провести визуальный аудит в браузере (иконка вкладки, переключатель разделов, декоративный разделитель).
-- [ ] Сделать второй коммит финализации (`fix: finalize decorative elements and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Обновить favicon в `index.html` и динамический favicon в `src/pages/TzPage.jsx`.
+- [x] Поддержать кастомный `stepperIcon` для переключателя в `src/pages/TzPage.jsx` и `src/styles/tzpage.css`.
+- [x] Создать компонент `src/components/blocks/DividerBlock.jsx` и зарегистрировать в `src/utils/ComponentMap.js`.
+- [x] Стилизовать `.tz-divider` в `src/styles/tzpage.css`.
+- [x] Обновить `src/data/paslenchik.json` (добавить `stepperIcon` и блок `DividerBlock` между описанием и фактами).
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add custom favicon, stepper icon ornament, and DividerBlock component`).
+- [x] Провести визуальный аудит в браузере (иконка вкладки, переключатель разделов, декоративный разделитель).
+- [x] Сделать второй коммит финализации (`fix: finalize decorative elements and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
