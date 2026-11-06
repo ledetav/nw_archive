@@ -16,43 +16,25 @@
   <circle cx="16" cy="11.5" r="1.5" fill="#B13E18" />
   <circle cx="8" cy="12" r="1" fill="#807698" opacity="0.65" />
 
-  <!-- Nightshade (Solanum) 5-petal blossom -->
-  <g>
-    <!-- Top petal -->
-    <path
-      d="M60 12 C58.2 9 57.5 5.5 60 3.5 C62.5 5.5 61.8 9 60 12 Z"
-      fill="#D3925E"
-      opacity="0.95"
-    />
-    <!-- Top-right petal -->
-    <path
-      d="M60 12 C62.5 10.2 65.5 9.5 68 11 C66 13.2 62.8 13 60 12 Z"
-      fill="#D3925E"
-      opacity="0.95"
-    />
-    <!-- Bottom-right petal -->
-    <path
-      d="M60 12 C62 13.8 63.8 16.5 63 19 C60.8 17.8 59.8 15 60 12 Z"
-      fill="#D3925E"
-      opacity="0.95"
-    />
-    <!-- Bottom-left petal -->
-    <path
-      d="M60 12 C60.2 15 59.2 17.8 57 19 C56.2 16.5 58 13.8 60 12 Z"
-      fill="#D3925E"
-      opacity="0.95"
-    />
-    <!-- Top-left petal -->
-    <path
-      d="M60 12 C57.2 13 54 13.2 52 11 C54.5 9.5 57.5 10.2 60 12 Z"
-      fill="#D3925E"
-      opacity="0.95"
-    />
-  </g>
+  <!-- Nightshade (Solanum) 5-petal blossom with equal 72 deg radial symmetry -->
+  <g transform="translate(60, 12)">
+    <g fill="#D3925E" opacity="0.95">
+      <!-- Petal 1: Top (0 deg) -->
+      <path d="M 0 0 C -1.8 -3, -2.5 -6.5, 0 -8.5 C 2.5 -6.5, 1.8 -3, 0 0 Z" transform="rotate(0)" />
+      <!-- Petal 2: Top-right (72 deg) -->
+      <path d="M 0 0 C -1.8 -3, -2.5 -6.5, 0 -8.5 C 2.5 -6.5, 1.8 -3, 0 0 Z" transform="rotate(72)" />
+      <!-- Petal 3: Bottom-right (144 deg) -->
+      <path d="M 0 0 C -1.8 -3, -2.5 -6.5, 0 -8.5 C 2.5 -6.5, 1.8 -3, 0 0 Z" transform="rotate(144)" />
+      <!-- Petal 4: Bottom-left (216 deg) -->
+      <path d="M 0 0 C -1.8 -3, -2.5 -6.5, 0 -8.5 C 2.5 -6.5, 1.8 -3, 0 0 Z" transform="rotate(216)" />
+      <!-- Petal 5: Top-left (288 deg) -->
+      <path d="M 0 0 C -1.8 -3, -2.5 -6.5, 0 -8.5 C 2.5 -6.5, 1.8 -3, 0 0 Z" transform="rotate(288)" />
+    </g>
 
-  <!-- Central Pistil & Core -->
-  <circle cx="60" cy="12" r="2.5" fill="#807698" />
-  <circle cx="60" cy="12" r="1.4" fill="#B13E18" />
+    <!-- Central Pistil & Core -->
+    <circle cx="0" cy="0" r="2.5" fill="#807698" />
+    <circle cx="0" cy="0" r="1.4" fill="#B13E18" />
+  </g>
 
   <!-- Right flourish vine & leaf -->
   <path
