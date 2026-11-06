@@ -4,7 +4,7 @@ import { DividerBlock } from './DividerBlock';
 
 const DIVIDER_REGEX = /(?:^|\r?\n)[ \t]*(?:-{3,}|\*{3,}|_{3,}|<divider\s*\/?>|\[divider\])[ \t]*(?:\r?\n|$)/;
 
-export const TextBlock = ({ title, content, dividerVariant = 'ornament', dividerIconUrl }) => {
+export const TextBlock = ({ title, content, dividerVariant = 'inline', dividerIconUrl }) => {
   if (!content) return null;
 
   const rawSegments = content.split(DIVIDER_REGEX);
