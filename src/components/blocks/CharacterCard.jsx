@@ -143,38 +143,29 @@ export function CharacterCard({
       className={`tz-character-card ${isHighlighted ? 'highlighted' : ''}`}
       aria-label={`Карточка персонажа: ${characterName}`}
     >
-      {/* Шапка карточки персонажа с именем, бейджем и якорной кнопкой */}
+      {/* Шапка карточки персонажа с именем, иконкой ссылки и бейджем */}
       <div className="tz-character-header">
         <div className="tz-character-title-group">
           <h3 className="tz-character-name">{characterName}</h3>
+
+          {/* Компактный значок ссылки прямо у тайтла карточки */}
+          {shouldCreateAnchor && targetAnchorId && (
+            <button
+              type="button"
+              className={`tz-character-anchor-btn ${isCopied ? 'copied' : ''}`}
+              onClick={handleCopyAnchor}
+              title={isCopied ? 'Ссылка скопирована!' : `Скопировать ссылку на ${characterName}`}
+              aria-label={`Скопировать ссылку на ${characterName}`}
+              aria-live="polite"
+            >
+              {isCopied ? <CheckIcon /> : <LinkIcon />}
+            </button>
+          )}
+
           {characterRole && (
             <span className="tz-character-badge">{characterRole}</span>
           )}
         </div>
-
-        {/* Интерактивная кнопка-якорь для шаринга и быстрого перехода (только если персонажей несколько или явно включен showAnchor) */}
-        {shouldCreateAnchor && targetAnchorId && (
-          <button
-            type="button"
-            className={`tz-character-anchor-btn ${isCopied ? 'copied' : ''}`}
-            onClick={handleCopyAnchor}
-            title={isCopied ? 'Ссылка на персонажа скопирована!' : `Скопировать якорную ссылку на ${characterName}`}
-            aria-label={`Скопировать якорную ссылку на ${characterName}`}
-            aria-live="polite"
-          >
-            {isCopied ? (
-              <>
-                <CheckIcon />
-                <span className="tz-character-anchor-text">Ссылка скопирована!</span>
-              </>
-            ) : (
-              <>
-                <LinkIcon />
-                <span className="tz-character-anchor-hint">#якорь</span>
-              </>
-            )}
-          </button>
-        )}
       </div>
 
       {/* Карусель изображений персонажа (референсы, арты, модельки) */}
