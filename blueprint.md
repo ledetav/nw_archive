@@ -1328,6 +1328,25 @@
 - [x] Сделать второй коммит финализации (`fix: finalize secondary character and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
 
+---
+
+## 52. Добавление авторов ТЗ в раздел «Информация о персонаже» в ТЗ «Пасленчик»
+
+### Задача
+1. В `src/data/paslenchik.json` в раздел `character-info` первым блоком над каруселью картинок добавить `TextBlock`:
+   - `content`: `"Над этим техническим заданием работали: Кифри, Серебряное Древо [1546471]."`
+2. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+3. Выполнить 2-коммитный воркфлоу в git.
+
+### Шаги реализации
+- [x] Документировать план и статус в `blueprint.md`.
+- [ ] Добавить блок авторов первым элементом в `character-info` в `src/data/paslenchik.json`.
+- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [ ] Сделать первый коммит реализации (`feat: add credits block to character info in paslenchik tz`).
+- [ ] Провести визуальный аудит отображения блока в браузере.
+- [ ] Сделать второй коммит финализации (`fix: finalize credits block and update blueprint`).
+- [ ] Актуализировать статус в `blueprint.md`.
+
 
 
 
