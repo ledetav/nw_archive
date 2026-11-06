@@ -5,6 +5,7 @@ import { projectsData } from '../utils/loadProjects';
 import { ComponentMap } from '../utils/ComponentMap';
 import { MenuIcon } from '../components/layout/MenuIcon';
 import { resolveBackgroundStyles, resolveBannerConfig, getBannerGradient } from '../utils/background';
+import { ProjectDesignProvider } from '../context/ProjectDesignContext';
 import '../styles/tzpage.css'; 
 
 export function TzPage() {
@@ -235,7 +236,8 @@ export function TzPage() {
   };
 
   return (
-    <div className="tz-page-wrapper" style={pageStyles}>
+    <ProjectDesignProvider projectData={projectData}>
+      <div className="tz-page-wrapper" style={pageStyles}>
 
       {/* ДИНАМИЧЕСКИЙ СКРОЛЛБАР БРАУЗЕРА */}
       <style>{`
@@ -427,5 +429,6 @@ export function TzPage() {
       </button>
 
     </div>
+    </ProjectDesignProvider>
   );
 }

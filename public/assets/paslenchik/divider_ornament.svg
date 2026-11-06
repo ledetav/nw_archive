@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" width="64" height="24" fill="none">
+  <!-- Center diamond star -->
+  <path
+    d="M32 2 C34 8, 38 12, 47 12 C38 12, 34 16, 32 22 C30 16, 26 12, 17 12 C26 12, 30 8, 32 2 Z"
+    fill="#D3925E"
+  />
+  <!-- Inner accent core -->
+  <circle cx="32" cy="12" r="2.75" fill="#B13E18" />
+  <!-- Outer secondary droplets -->
+  <circle cx="10" cy="12" r="1.75" fill="#807698" />
+  <circle cx="54" cy="12" r="1.75" fill="#807698" />
+</svg>

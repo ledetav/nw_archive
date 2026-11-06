@@ -11,6 +11,9 @@
   },
   "designSystem": {
     "stepperIcon": "/assets/paslenchik/stepper_icon.svg",
+    "bulletIcon": "/assets/paslenchik/bullet_icon.svg",
+    "dividerIcon": "/assets/paslenchik/divider_ornament.svg",
+    "inlineDividerIcon": "/assets/paslenchik/divider_inline.svg",
     "colors": {
       "background": "#0D0C1F",
       "textMain": "#B7B4D8",

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <g transform="translate(12, 12) rotate(6)">
+    <!-- 5 Calyx Sepals (wild plant green sepals peeking between petals) -->
+    <g opacity="0.85">
+      <path d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z" fill="#4D6B53" transform="rotate(36)" />
+      <path d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z" fill="#4D6B53" transform="rotate(108)" />
+      <path d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z" fill="#4D6B53" transform="rotate(180)" />
+      <path d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z" fill="#4D6B53" transform="rotate(252)" />
+      <path d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z" fill="#4D6B53" transform="rotate(324)" />
+    </g>
+
+    <!-- 5 Nightshade Petals -->
+    <g>
+      <!-- Petal 0 -->
+      <g transform="rotate(0)">
+        <path d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z" fill="#807698" opacity="0.96" />
+        <path d="M 0 -3.2 L 0 -10.2" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+        <circle cx="-1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+        <circle cx="1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+      </g>
+      <!-- Petal 72 -->
+      <g transform="rotate(72)">
+        <path d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z" fill="#807698" opacity="0.9" />
+        <path d="M 0 -3.2 L 0 -10.2" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+        <circle cx="-1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+        <circle cx="1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+      </g>
+      <!-- Petal 144 -->
+      <g transform="rotate(144)">
+        <path d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z" fill="#807698" opacity="0.96" />
+        <path d="M 0 -3.2 L 0 -10.2" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+        <circle cx="-1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+        <circle cx="1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+      </g>
+      <!-- Petal 216 -->
+      <g transform="rotate(216)">
+        <path d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z" fill="#807698" opacity="0.9" />
+        <path d="M 0 -3.2 L 0 -10.2" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+        <circle cx="-1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+        <circle cx="1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+      </g>
+      <!-- Petal 288 -->
+      <g transform="rotate(288)">
+        <path d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z" fill="#807698" opacity="0.96" />
+        <path d="M 0 -3.2 L 0 -10.2" stroke="rgba(255, 255, 255, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+        <circle cx="-1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+        <circle cx="1.1" cy="-3.6" r="0.55" fill="#B4D977" opacity="0.95" />
+      </g>
+    </g>
+
+    <!-- Golden Stamen Cone -->
+    <g>
+      <polygon points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2" fill="#D3925E" transform="rotate(0)" />
+      <polygon points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2" fill="#D3925E" transform="rotate(72)" />
+      <polygon points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2" fill="#D3925E" transform="rotate(144)" />
+      <polygon points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2" fill="#D3925E" transform="rotate(216)" />
+      <polygon points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2" fill="#D3925E" transform="rotate(288)" />
+      <circle cx="0" cy="0" r="1.4" fill="#EAA25B" />
+      <circle cx="0" cy="0" r="0.8" fill="#FFF2C6" />
+    </g>
+
+    <!-- Pistil tip -->
+    <circle cx="0" cy="0" r="0.45" fill="#3D5F43" />
+  </g>
+</svg>

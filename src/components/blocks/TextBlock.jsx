@@ -1,14 +1,18 @@
 import { Fragment } from 'react';
 import { linkifyText } from '../../utils/linkify';
 import { DividerBlock } from './DividerBlock';
+import { useProjectDesign } from '../../context/ProjectDesignContext';
 
 const DIVIDER_REGEX = /(?:^|\r?\n)[ \t]*(?:-{3,}|\*{3,}|_{3,}|<divider\s*\/?>|\[divider\])[ \t]*(?:\r?\n|$)/;
 
 export const BulletIcon = ({ iconUrl }) => {
-  if (iconUrl) {
+  const { bulletIcon } = useProjectDesign();
+  const effectiveIcon = iconUrl || bulletIcon;
+
+  if (effectiveIcon) {
     return (
       <span className="tz-bullet-marker" aria-hidden="true">
-        <img src={iconUrl} alt="" className="tz-bullet-img" />
+        <img src={effectiveIcon} alt="" className="tz-bullet-img" />
       </span>
     );
   }
@@ -17,67 +21,14 @@ export const BulletIcon = ({ iconUrl }) => {
     <span className="tz-bullet-marker" aria-hidden="true">
       <svg
         className="tz-bullet-svg"
-        viewBox="0 0 24 24"
-        width="22"
-        height="22"
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <g transform="translate(12, 12) rotate(6)">
-          {/* 5 Calyx Sepals (wild plant green sepals peeking between petals) */}
-          <g className="tz-bullet-calyx" opacity="0.85">
-            {[36, 108, 180, 252, 324].map((angle) => (
-              <path
-                key={angle}
-                d="M 0 -1.5 C 1.1 -2.6, 1.4 -4.5, 0.7 -6.5 C 0.3 -7.2, 0.1 -7.5, 0 -7.5 C -0.1 -7.5, -0.3 -7.2, -0.7 -6.5 C -1.4 -4.5, -1.1 -2.6, 0 -1.5 Z"
-                fill="var(--plant-green, #4D6B53)"
-                transform={`rotate(${angle})`}
-              />
-            ))}
-          </g>
-
-          {/* 5 Nightshade Petals (reflexed starry petals, free-standing, NO enclosing disc) */}
-          <g className="tz-bullet-petals">
-            {[0, 72, 144, 216, 288].map((angle, i) => (
-              <g key={angle} transform={`rotate(${angle})`}>
-                {/* Main petal blade */}
-                <path
-                  d="M 0 -2.2 C 2.5 -3.4, 3.6 -6.6, 2.3 -9.8 C 1.2 -10.9, 0.3 -11.4, 0 -11.4 C -0.3 -11.4, -1.2 -10.9, -2.3 -9.8 C -3.6 -6.6, -2.5 -3.4, 0 -2.2 Z"
-                  fill="var(--heading-secondary, #807698)"
-                  opacity={i % 2 === 0 ? "0.96" : "0.9"}
-                />
-                {/* Subtle central petal vein highlight */}
-                <path
-                  d="M 0 -3.2 L 0 -10.2"
-                  stroke="rgba(255, 255, 255, 0.28)"
-                  strokeWidth="0.6"
-                  strokeLinecap="round"
-                />
-                {/* Characteristic bittersweet nightshade twin basal nectar gland dots */}
-                <circle cx="-1.1" cy="-3.6" r="0.55" fill="var(--plant-lime, #B4D977)" opacity="0.95" />
-                <circle cx="1.1" cy="-3.6" r="0.55" fill="var(--plant-lime, #B4D977)" opacity="0.95" />
-              </g>
-            ))}
-          </g>
-
-          {/* Prominent Golden Stamen Cone (fused anthers of Solanum dulcamara) */}
-          <g className="tz-bullet-stamens">
-            {[0, 72, 144, 216, 288].map((angle) => (
-              <polygon
-                key={angle}
-                points="0,-4.5 1.1,-1.2 0,0 -1.1,-1.2"
-                fill="var(--heading-main, #D3925E)"
-                transform={`rotate(${angle})`}
-              />
-            ))}
-            {/* Center cone core highlight */}
-            <circle cx="0" cy="0" r="1.4" fill="var(--heading-main, #EAA25B)" />
-            <circle cx="0" cy="0" r="0.8" fill="#FFF2C6" />
-          </g>
-
-          {/* Emergent Pistil (delicate central green style tip) */}
-          <circle cx="0" cy="0" r="0.45" fill="#3D5F43" />
-        </g>
+        <circle cx="8" cy="8" r="3.5" fill="var(--heading-secondary, #807698)" />
+        <circle cx="8" cy="8" r="1.5" fill="var(--heading-main, #D3925E)" />
       </svg>
     </span>
   );
@@ -163,7 +114,9 @@ export const TextBlock = ({
   dividerVariant = 'inline',
   dividerIconUrl,
 }) => {
-  const iconUrl = listIcon || bulletIcon;
+  const { bulletIcon: contextBulletIcon, inlineDividerIcon } = useProjectDesign();
+  const iconUrl = listIcon || bulletIcon || contextBulletIcon;
+  const effectiveDividerIcon = dividerIconUrl || inlineDividerIcon;
 
   if (!content && (!items || items.length === 0)) return null;
 
@@ -189,7 +142,7 @@ export const TextBlock = ({
           {index > 0 && (
             <DividerBlock
               variant={dividerVariant}
-              iconUrl={dividerIconUrl}
+              iconUrl={effectiveDividerIcon}
               isInline
             />
           )}
