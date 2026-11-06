@@ -1188,13 +1188,13 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Создать `public/assets/paslenchik/thumbnail.svg` и удалить `palette_1.jpg`, `palette_2.jpg`.
-- [ ] Обновить `src/data/paslenchik.json` (удалить `name` из цветов и убрать блок `ImageCarousel`).
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: remove color names and reference palette carousel from paslenchik tz`).
-- [ ] Провести аудит страницы в браузере (отображение палитры, копирование, главная страница).
-- [ ] Сделать второй коммит финализации (`fix: finalize cleanup and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Создать `public/assets/paslenchik/thumbnail.svg` и удалить `palette_1.jpg`, `palette_2.jpg`.
+- [x] Обновить `src/data/paslenchik.json` (удалить `name` из цветов и убрать блок `ImageCarousel`).
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove color names and reference palette carousel from paslenchik tz`).
+- [x] Провести аудит страницы в браузере (отображение палитры, копирование, главная страница).
+- [x] Сделать второй коммит финализации (`fix: finalize cleanup and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
