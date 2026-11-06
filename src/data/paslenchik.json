@@ -1,6 +1,7 @@
 {
   "id": "paslenchik",
   "title": "Пасленчик",
+  "createdAt": "2026-11-06T10:53:15+03:00",
   "favicon": "/assets/paslenchik/thumbnail.svg",
   "thumbnail": "/assets/paslenchik/modelka.png",
   "header": {
