@@ -1321,12 +1321,12 @@
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Сохранить изображение `public/assets/paslenchik/sokologlazka.png`.
-- [ ] Добавить `CharacterCard` Мамы Сокологлазки в раздел `secondary-characters` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: add Sokologlazka to secondary characters in paslenchik tz`).
-- [ ] Провести аудит отображения карточки в браузере (карусель с моделькой, адаптивность, текст).
-- [ ] Сделать второй коммит финализации (`fix: finalize secondary character and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Добавить `CharacterCard` Мамы Сокологлазки в раздел `secondary-characters` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: add Sokologlazka to secondary characters in paslenchik tz`).
+- [x] Провести аудит отображения карточки в браузере (карусель с моделькой, адаптивность, текст).
+- [x] Сделать второй коммит финализации (`fix: finalize secondary character and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
