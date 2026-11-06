@@ -112,8 +112,9 @@ function renderTextSegment(text, iconUrl) {
     const hasBullets = lines.some((l) => /^\s*[-*•]\s+/.test(l));
 
     if (!hasBullets) {
+      const isIncipit = /^\s*\*?«Жила-была/.test(trimmed);
       return (
-        <div key={pIdx} className="tz-text-content">
+        <div key={pIdx} className={`tz-text-content ${isIncipit ? 'tz-text-incipit-para' : ''}`}>
           {linkifyText(trimmed)}
         </div>
       );

@@ -1,8 +1,8 @@
 export function linkifyText(text) {
   if (typeof text !== 'string') return text;
 
-  // Регулярное выражение для поиска markdown-ссылок [label](url) и сырых веб-ссылок https://...
-  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)|(https?:\/\/[^\s<]+)/g;
+  // Регулярное выражение для поиска markdown-ссылок [label](url), markdown-курсива *text* и сырых веб-ссылок https://...
+  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)|(\*[^*]+\*)|(https?:\/\/[^\s<]+)/g;
 
   const nodes = [];
   let lastIndex = 0;
@@ -47,8 +47,16 @@ export function linkifyText(text) {
         </a>
       );
     } else if (match[3] !== undefined) {
+      // Это markdown-курсив *text*
+      const italicContent = match[3].slice(1, -1);
+      nodes.push(
+        <em key={`em-${match.index}`} className="tz-text-incipit">
+          {italicContent}
+        </em>
+      );
+    } else if (match[4] !== undefined) {
       // Это сырая веб-ссылка https://...
-      let cleanUrl = match[3];
+      let cleanUrl = match[4];
       let trailingPunct = '';
 
       // Отделяем знаки препинания на конце ссылки (запятые, скобки, точки)

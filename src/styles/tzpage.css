@@ -822,6 +822,33 @@
   margin-top: 1.15rem;
 }
 
+/* --- Зачины в тексте (сказочные рефрены и формулы) --- */
+.tz-text-content em,
+.tz-text-incipit {
+  font-style: italic;
+  color: var(--heading-main, #D3925E);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.tz-text-incipit-para {
+  font-style: italic;
+  color: var(--heading-main, #E29B66);
+  padding: 0.75rem 1.15rem;
+  margin: 1.15rem 0;
+  border-left: 3px solid rgb(from var(--heading-main, #D3925E) r g b / 65%);
+  background: rgb(from var(--heading-main, #D3925E) r g b / 7%);
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: inset 0 0 24px rgb(from var(--heading-main, #D3925E) r g b / 4%);
+  text-shadow: 0 0 10px rgb(from var(--heading-main, #D3925E) r g b / 25%);
+  line-height: 1.75;
+}
+
+.tz-text-incipit-para em {
+  font-style: italic;
+  color: inherit;
+}
+
 /* --- Стилизованный маркированный список (под блог) --- */
 .tz-bullet-list {
   list-style: none;
