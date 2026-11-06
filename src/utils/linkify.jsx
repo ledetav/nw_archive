@@ -1,19 +1,59 @@
 export function linkifyText(text) {
   if (typeof text !== 'string') return text;
 
-  // Регулярное выражение для поиска веб-ссылок
-  const urlRegex = /(https?:\/\/[^\s<]+)/g;
-  const parts = text.split(urlRegex);
+  // Регулярное выражение для поиска markdown-ссылок [label](url) и сырых веб-ссылок https://...
+  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)|(https?:\/\/[^\s<]+)/g;
 
-  return parts.map((part, index) => {
-    if (part.match(/^https?:\/\//)) {
-      let cleanUrl = part;
+  const nodes = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.substring(lastIndex, match.index));
+    }
+
+    if (match[1] !== undefined && match[2] !== undefined) {
+      // Это markdown-ссылка: [label](url)
+      const label = match[1];
+      const url = match[2];
+      const isInternal = url.startsWith('#');
+
+      const handleClick = isInternal
+        ? (e) => {
+            const hashTarget = url.slice(1);
+            if (window.location.hash === url) {
+              const el = document.getElementById(hashTarget);
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+              }
+            }
+            window.location.hash = url;
+          }
+        : undefined;
+
+      nodes.push(
+        <a
+          key={`md-${match.index}`}
+          href={url}
+          target={isInternal ? undefined : '_blank'}
+          rel={isInternal ? undefined : 'noopener noreferrer'}
+          className={`tz-inline-link ${isInternal ? 'tz-internal-link' : ''}`}
+          onClick={handleClick}
+        >
+          {label}
+        </a>
+      );
+    } else if (match[3] !== undefined) {
+      // Это сырая веб-ссылка https://...
+      let cleanUrl = match[3];
       let trailingPunct = '';
 
       // Отделяем знаки препинания на конце ссылки (запятые, скобки, точки)
       while (cleanUrl.length > 0) {
         const lastChar = cleanUrl.slice(-1);
-        // Если это закрывающая круглая скобка, проверяем, сбалансирована ли она в URL
         if (lastChar === ')') {
           const openCount = (cleanUrl.match(/\(/g) || []).length;
           const closeCount = (cleanUrl.match(/\)/g) || []).length;
@@ -31,8 +71,8 @@ export function linkifyText(text) {
         break;
       }
 
-      return (
-        <span key={index}>
+      nodes.push(
+        <span key={`raw-${match.index}`}>
           <a
             href={cleanUrl}
             target="_blank"
@@ -45,6 +85,13 @@ export function linkifyText(text) {
         </span>
       );
     }
-    return part;
-  });
+
+    lastIndex = linkRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.substring(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : text;
 }

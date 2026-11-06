@@ -36,15 +36,15 @@ export function CharacterCard({
   const characterRole = badge || role;
   const characterBio = content || description;
   
-  // Если второстепенный персонаж один (или showAnchor: false), якорь не создается
+  // Стабильный DOM-идентификатор карточки персонажа для целевых ссылок и якорей
+  const elementId = (anchorId || id || characterName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-')).trim();
+
+  // Кнопка копирования якоря (#якорь) отображается если персонажей несколько, либо явно задан showAnchor
   const shouldCreateAnchor = typeof showAnchor === 'boolean'
     ? showAnchor
     : !isSingleCharacter && Boolean(anchorId || id);
 
-  // Вычисляем стабильный ID для якоря только если якорь должен создаваться
-  const targetAnchorId = shouldCreateAnchor
-    ? (anchorId || id || characterName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-')).trim()
-    : null;
+  const targetAnchorId = shouldCreateAnchor ? elementId : null;
 
   const [isCopied, setIsCopied] = useState(false);
   const [isHighlighted, setIsHighlighted] = useState(false);
@@ -58,6 +58,25 @@ export function CharacterCard({
       }
     };
   }, []);
+
+  // Подсветка карточки при переходе по якорной ссылке или смене хэша в адресной строке
+  useEffect(() => {
+    const checkHash = () => {
+      const currentHash = (window.location.hash || '').replace(/^#/, '');
+      if (elementId && decodeURIComponent(currentHash).toLowerCase() === elementId.toLowerCase()) {
+        setIsHighlighted(true);
+        if (copyTimeoutRef.current) {
+          clearTimeout(copyTimeoutRef.current);
+        }
+        copyTimeoutRef.current = setTimeout(() => {
+          setIsHighlighted(false);
+        }, 2400);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, [elementId]);
 
   const handleCopyAnchor = async (e) => {
     e.preventDefault();
@@ -120,7 +139,7 @@ export function CharacterCard({
   return (
     <article 
       ref={cardRef}
-      id={targetAnchorId || undefined}
+      id={elementId || undefined}
       className={`tz-character-card ${isHighlighted ? 'highlighted' : ''}`}
       aria-label={`Карточка персонажа: ${characterName}`}
     >

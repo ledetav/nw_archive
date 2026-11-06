@@ -1362,13 +1362,19 @@
   text-decoration-color: rgb(from var(--accent) r g b / 40%);
   font-weight: 500;
   transition: all 0.2s ease;
-  word-break: break-all;
+  word-break: break-word;
+  cursor: pointer;
 }
 
 .tz-inline-link:hover {
   text-decoration-color: var(--accent);
-  filter: brightness(1.2);
-  text-shadow: 0 0 8px rgb(from var(--accent) r g b / 30%);
+  filter: brightness(1.25);
+  text-shadow: 0 0 8px rgb(from var(--accent) r g b / 35%);
+}
+
+.tz-inline-link.tz-internal-link {
+  word-break: normal;
+  display: inline;
 }
 
 /* =========================================
