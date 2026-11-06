@@ -200,34 +200,24 @@
           "type": "LinksBlock",
           "props": {
             "title": "Круг общения (вне CatWar)",
-            "description": "Эти лица не с CatWar, так что при написании укажите, что поздравление нужно для Ярика. Все контакты в TG.",
+            "description": "Все эти лица — пользователи ТГ (не с CatWar). При написании укажите, что поздравление нужно для Ярика.",
             "showIcons": false,
             "columns": 4,
             "items": [
               {
-                "title": "@Nw0e2v",
-                "url": "https://t.me/Nw0e2v",
-                "badge": "TG"
+                "title": "@Nw0e2v"
               },
               {
-                "title": "@Silentchester",
-                "url": "https://t.me/Silentchester",
-                "badge": "TG"
+                "title": "@Silentchester"
               },
               {
-                "title": "@liiss_ka",
-                "url": "https://t.me/liiss_ka",
-                "badge": "TG"
+                "title": "@liiss_ka"
               },
               {
-                "title": "@nikkaeqwer",
-                "url": "https://t.me/nikkaeqwer",
-                "badge": "TG"
+                "title": "@nikkaeqwer"
               },
               {
-                "title": "@Ambassador_nt",
-                "url": "https://t.me/Ambassador_nt",
-                "badge": "TG"
+                "title": "@Ambassador_nt"
               }
             ]
           }
