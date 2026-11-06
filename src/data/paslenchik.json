@@ -21,7 +21,12 @@
       "headingMain": "#D3925E",
       "headingSecondary": "#807698",
       "sidebarBg": "#0F0B0E",
-      "accent": "#B13E18"
+      "accent": "#B13E18",
+      "accentSuccess": "#B4D977",
+      "accentDanger": "#D8263E",
+      "indicator": "#D3925E",
+      "cyan": "#807698",
+      "grape": "#564A70"
     },
     "background": {
       "color": "#0D0C1F",

@@ -19,6 +19,8 @@
       "sidebarBg": "#291F33",
       "accent": "#0296F6",
       "accentDanger": "#D8263E",
+      "accentSuccess": "#69C5DC",
+      "indicator": "#0296F6",
       "cyan": "#448FA4",
       "grape": "#564A70"
     },

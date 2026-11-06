@@ -36,17 +36,17 @@ export const DividerBlock = ({ variant = 'ornament', iconUrl, text, isInline = f
             {/* Universal clean geometric flourish fallback */}
             <path
               d="M10 12 H48 M72 12 H110"
-              stroke="var(--heading-secondary, #807698)"
+              stroke="var(--heading-secondary)"
               strokeWidth="1"
               strokeLinecap="round"
               opacity="0.6"
             />
             <polygon
               points="60,6 66,12 60,18 54,12"
-              fill="var(--heading-main, #D3925E)"
+              fill="var(--heading-main)"
             />
-            <circle cx="48" cy="12" r="1.5" fill="var(--accent, #B13E18)" />
-            <circle cx="72" cy="12" r="1.5" fill="var(--accent, #B13E18)" />
+            <circle cx="48" cy="12" r="1.5" fill="var(--accent)" />
+            <circle cx="72" cy="12" r="1.5" fill="var(--accent)" />
           </svg>
         ) : (
           <svg
@@ -60,13 +60,13 @@ export const DividerBlock = ({ variant = 'ornament', iconUrl, text, isInline = f
             {/* Center diamond star */}
             <path
               d="M32 2 C34 8, 38 12, 47 12 C38 12, 34 16, 32 22 C30 16, 26 12, 17 12 C26 12, 30 8, 32 2 Z"
-              fill="var(--heading-main, #D3925E)"
+              fill="var(--heading-main)"
             />
             {/* Inner accent core */}
-            <circle cx="32" cy="12" r="2.75" fill="var(--accent, #B13E18)" />
+            <circle cx="32" cy="12" r="2.75" fill="var(--accent)" />
             {/* Outer secondary droplets */}
-            <circle cx="10" cy="12" r="1.75" fill="var(--heading-secondary, #807698)" />
-            <circle cx="54" cy="12" r="1.75" fill="var(--heading-secondary, #807698)" />
+            <circle cx="10" cy="12" r="1.75" fill="var(--heading-secondary)" />
+            <circle cx="54" cy="12" r="1.75" fill="var(--heading-secondary)" />
           </svg>
         )}
         {text && <span className="tz-divider-text">{text}</span>}

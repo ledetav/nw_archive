@@ -394,11 +394,11 @@
 }
 
 .tz-share-btn.copied {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #060941;
+  background-color: var(--accent-success, var(--accent));
+  border-color: var(--accent-success, var(--accent));
+  color: var(--bg-color, var(--sidebar-bg, #000));
   font-weight: 700;
-  box-shadow: 0 4px 15px rgb(from var(--accent) r g b / 35%);
+  box-shadow: 0 4px 15px rgb(from var(--accent-success, var(--accent)) r g b / 35%);
   animation: tz-badge-pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -545,11 +545,11 @@
 }
 
 .tz-stepper-btn:hover {
-  background-color: rgba(128, 128, 128, 0.05);
+  background-color: rgb(from var(--text-main) r g b / 5%);
 }
 
 .tz-stepper-btn.active {
-  background-color: rgba(128, 128, 128, 0.1);
+  background-color: rgb(from var(--accent) r g b / 12%);
   font-weight: 700;
   z-index: 2;
 }
@@ -633,7 +633,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: var(--accent);
+  background-color: var(--indicator-color, var(--accent));
   box-shadow: 0 0 0 5px var(--sidebar-bg);
   /* Эффект прорези под цвет сайдбара для мобилок */
   z-index: 4;
@@ -657,15 +657,15 @@
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--sidebar-bg), 0 0 8px rgb(from var(--heading-main, #D3925E) r g b / 55%);
+  box-shadow: 0 0 0 3px var(--sidebar-bg), 0 0 8px rgb(from var(--indicator-color, var(--heading-main)) r g b / 55%);
   animation: tz-stepper-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 4;
 }
 
 @media (min-width: 768px) {
   .tz-stepper-dot.has-custom-icon {
-    background-color: var(--bg-color, #0D0C1F);
-    box-shadow: 0 0 0 3px var(--bg-color, #0D0C1F), 0 0 8px rgb(from var(--heading-main, #D3925E) r g b / 60%);
+    background-color: var(--bg-color);
+    box-shadow: 0 0 0 3px var(--bg-color), 0 0 8px rgb(from var(--indicator-color, var(--heading-main)) r g b / 60%);
   }
 }
 
@@ -812,21 +812,21 @@
 .tz-text-content em,
 .tz-text-incipit {
   font-style: italic;
-  color: var(--heading-main, #D3925E);
+  color: var(--heading-main);
   font-weight: 500;
   letter-spacing: 0.015em;
 }
 
 .tz-text-incipit-para {
   font-style: italic;
-  color: var(--heading-main, #E29B66);
+  color: var(--heading-main);
   padding: 0.75rem 1.15rem;
   margin: 1.15rem 0;
-  border-left: 3px solid rgb(from var(--heading-main, #D3925E) r g b / 65%);
-  background: rgb(from var(--heading-main, #D3925E) r g b / 7%);
+  border-left: 3px solid rgb(from var(--heading-main) r g b / 65%);
+  background: rgb(from var(--heading-main) r g b / 7%);
   border-radius: 0 0.5rem 0.5rem 0;
-  box-shadow: inset 0 0 24px rgb(from var(--heading-main, #D3925E) r g b / 4%);
-  text-shadow: 0 0 10px rgb(from var(--heading-main, #D3925E) r g b / 25%);
+  box-shadow: inset 0 0 24px rgb(from var(--heading-main) r g b / 4%);
+  text-shadow: 0 0 10px rgb(from var(--heading-main) r g b / 25%);
   line-height: 1.75;
 }
 
@@ -1336,7 +1336,7 @@
   align-items: center;
   gap: 0.35rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-success, var(--accent));
   animation: tz-badge-pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -1550,7 +1550,7 @@
 
 .tz-link-title-badge.copied .tz-link-title,
 .tz-link-title-badge.copied .tz-link-copy-icon {
-  color: #4ade80 !important;
+  color: var(--accent-success, var(--accent)) !important;
 }
 
 .tz-link-card.has-no-icon {
@@ -1638,29 +1638,24 @@
 /* Бейджик cyan (если есть вк) */
 .tz-link-badge.badge-cyan,
 .tz-link-badge.cyan {
-  background: rgba(68, 143, 164, 0.2);
-  background: rgb(from var(--cyan, #448FA4) r g b / 20%);
-  color: #69C5DC;
-  color: var(--cyan, #448FA4);
-  border: 1px solid rgba(68, 143, 164, 0.45);
-  border: 1px solid rgb(from var(--cyan, #448FA4) r g b / 45%);
+  background: rgb(from var(--cyan, var(--heading-secondary)) r g b / 20%);
+  color: var(--cyan, var(--heading-secondary));
+  border: 1px solid rgb(from var(--cyan, var(--heading-secondary)) r g b / 45%);
 }
 
 /* Бейджик grape (если нет вк) */
 .tz-link-badge.badge-grape,
 .tz-link-badge.grape {
-  background: rgba(86, 74, 112, 0.3);
-  background: rgb(from var(--grape, var(--heading-secondary, #807698)) r g b / 25%);
-  color: var(--heading-secondary, #c4b5d4);
-  border: 1px solid rgba(86, 74, 112, 0.65);
-  border: 1px solid rgb(from var(--grape, var(--heading-secondary, #807698)) r g b / 50%);
+  background: rgb(from var(--grape, var(--accent)) r g b / 25%);
+  color: var(--grape, var(--heading-secondary));
+  border: 1px solid rgb(from var(--grape, var(--accent)) r g b / 50%);
 }
 
 /* Бейджик TG */
 .tz-link-badge.badge-tg {
-  background: rgb(from var(--heading-main, #D3925E) r g b / 18%);
-  color: var(--heading-main, #D3925E);
-  border: 1px solid rgb(from var(--heading-main, #D3925E) r g b / 35%);
+  background: rgb(from var(--heading-main) r g b / 18%);
+  color: var(--heading-main);
+  border: 1px solid rgb(from var(--heading-main) r g b / 35%);
 }
 
 .tz-link-subtitle {
@@ -1769,14 +1764,14 @@
 .tz-link-id-badge.copied .tz-link-id-label,
 .tz-link-id-badge.copied .tz-link-id-val,
 .tz-link-id-badge.copied .tz-link-copy-icon {
-  color: #4ade80 !important;
+  color: var(--accent-success, var(--accent)) !important;
   opacity: 1;
 }
 
 .tz-link-copied-text {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #4ade80;
+  color: var(--accent-success, var(--accent));
   margin-left: 0.3rem;
   letter-spacing: 0.01em;
   animation: tz-badge-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2218,10 +2213,10 @@
 }
 
 .tz-character-anchor-btn.copied {
-  background-color: rgba(34, 197, 94, 0.22);
-  border-color: rgb(34, 197, 94);
-  color: #86efac;
-  box-shadow: 0 2px 10px rgba(34, 197, 94, 0.35);
+  background-color: rgb(from var(--accent-success, var(--accent)) r g b / 22%);
+  border-color: var(--accent-success, var(--accent));
+  color: var(--accent-success, var(--accent));
+  box-shadow: 0 2px 10px rgb(from var(--accent-success, var(--accent)) r g b / 35%);
   animation: tz-badge-pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -2339,12 +2334,12 @@
 
 .tz-divider--inline .tz-divider-line.left,
 .tz-text-block .tz-divider .tz-divider-line.left {
-  background: linear-gradient(to right, transparent, rgb(from var(--heading-secondary, #807698) r g b / 25%), rgb(from var(--heading-main, #D3925E) r g b / 55%));
+  background: linear-gradient(to right, transparent, rgb(from var(--heading-secondary) r g b / 25%), rgb(from var(--heading-main) r g b / 55%));
 }
 
 .tz-divider--inline .tz-divider-line.right,
 .tz-text-block .tz-divider .tz-divider-line.right {
-  background: linear-gradient(to left, transparent, rgb(from var(--heading-secondary, #807698) r g b / 25%), rgb(from var(--heading-main, #D3925E) r g b / 55%));
+  background: linear-gradient(to left, transparent, rgb(from var(--heading-secondary) r g b / 25%), rgb(from var(--heading-main) r g b / 55%));
 }
 
 .tz-divider-inline-svg {
@@ -2358,11 +2353,11 @@
 }
 
 .tz-divider-line.left {
-  background: linear-gradient(to right, transparent, rgb(from var(--heading-secondary, #807698) r g b / 30%), var(--heading-main, #D3925E));
+  background: linear-gradient(to right, transparent, rgb(from var(--heading-secondary) r g b / 30%), var(--heading-main));
 }
 
 .tz-divider-line.right {
-  background: linear-gradient(to left, transparent, rgb(from var(--heading-secondary, #807698) r g b / 30%), var(--heading-main, #D3925E));
+  background: linear-gradient(to left, transparent, rgb(from var(--heading-secondary) r g b / 30%), var(--heading-main));
 }
 
 .tz-divider-center {

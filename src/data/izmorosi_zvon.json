@@ -7,10 +7,16 @@
     "colors": {
       "background": "#060941",
       "textMain": "#96ccf9",
+      "textSecondary": "#8E9BBF",
       "headingMain": "#C450F3",
       "headingSecondary": "#D97BF7",
       "sidebarBg": "#1F2E69",
-      "accent": "#52DFFB"
+      "accent": "#52DFFB",
+      "accentSuccess": "#52DFFB",
+      "accentDanger": "#F87171",
+      "indicator": "#C450F3",
+      "cyan": "#52DFFB",
+      "grape": "#D97BF7"
     }
   },
   "sections": [

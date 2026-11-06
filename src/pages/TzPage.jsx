@@ -158,17 +158,34 @@ export function TzPage() {
     bgStyles.bgColor
   );
 
+  // Динамически транслируем все цвета из JSON designSystem.colors в CSS-переменные
+  const dynamicColorVars = {};
+  if (designSystem?.colors) {
+    Object.entries(designSystem.colors).forEach(([colorName, colorValue]) => {
+      if (typeof colorValue === 'string') {
+        const kebabKey = `--${colorName.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
+        dynamicColorVars[kebabKey] = colorValue;
+      }
+    });
+  }
+
   const pageStyles = {
     '--bg-color': bgStyles.bgColor,
     '--text-main': designSystem.colors.textMain,
+    '--text-secondary': designSystem.colors.textSecondary || designSystem.colors.textMain,
     '--heading-main': designSystem.colors.headingMain,
     '--heading-secondary': designSystem.colors.headingSecondary,
     '--sidebar-bg': designSystem.colors.sidebarBg,
     '--accent': designSystem.colors.accent,
-    '--cyan': designSystem.colors.cyan || '#448FA4',
-    '--grape': designSystem.colors.grape || '#564A70',
+    '--accent-success': designSystem.colors.accentSuccess || designSystem.colors.indicatorSuccess || designSystem.colors.accent,
+    '--accent-danger': designSystem.colors.accentDanger || '#ef4444',
+    '--indicator-color': designSystem.colors.indicator || designSystem.colors.indicatorColor || designSystem.colors.accent,
+    '--cyan': designSystem.colors.cyan || designSystem.colors.headingSecondary,
+    '--grape': designSystem.colors.grape || designSystem.colors.accent,
     '--stepper-icon': stepperIcon ? `url("${stepperIcon}")` : undefined,
-    
+
+    ...dynamicColorVars,
+
     '--font-h1': designSystem.typography?.h1?.fontFamily || 'sans-serif',
     '--size-h1': designSystem.typography?.h1?.fontSize || '3rem',
     '--font-h2': designSystem.typography?.h2?.fontFamily || 'sans-serif',
