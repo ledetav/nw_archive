@@ -2,52 +2,12 @@ import { Fragment } from 'react';
 import { linkifyText } from '../../utils/linkify';
 import { DividerBlock } from './DividerBlock';
 import { useProjectDesign } from '../../context/ProjectDesignContext';
+import { BulletIcon, BulletList } from './text/BulletList';
+
+// Реэкспорт для обратной совместимости
+export { BulletIcon, BulletList };
 
 const DIVIDER_REGEX = /(?:^|\r?\n)[ \t]*(?:-{3,}|\*{3,}|_{3,}|<divider\s*\/?>|\[divider\])[ \t]*(?:\r?\n|$)/;
-
-export const BulletIcon = ({ iconUrl }) => {
-  const { bulletIcon } = useProjectDesign();
-  const effectiveIcon = iconUrl || bulletIcon;
-
-  if (effectiveIcon) {
-    return (
-      <span className="tz-bullet-marker" aria-hidden="true">
-        <img src={effectiveIcon} alt="" className="tz-bullet-img" />
-      </span>
-    );
-  }
-
-  return (
-    <span className="tz-bullet-marker" aria-hidden="true">
-      <svg
-        className="tz-bullet-svg"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle cx="8" cy="8" r="3.5" fill="var(--heading-secondary)" />
-        <circle cx="8" cy="8" r="1.5" fill="var(--heading-main)" />
-      </svg>
-    </span>
-  );
-};
-
-export const BulletList = ({ items, iconUrl }) => {
-  if (!items || !items.length) return null;
-
-  return (
-    <ul className="tz-bullet-list">
-      {items.map((item, idx) => (
-        <li key={idx} className="tz-bullet-item">
-          <BulletIcon iconUrl={iconUrl} />
-          <div className="tz-bullet-text">{linkifyText(item)}</div>
-        </li>
-      ))}
-    </ul>
-  );
-};
 
 function renderTextSegment(text, iconUrl) {
   if (!text) return null;

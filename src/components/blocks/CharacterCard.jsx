@@ -1,21 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { ImageCarousel } from './ImageCarousel';
 import { linkifyText } from '../../utils/linkify';
-
-// Иконка якорной ссылки
-const LinkIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-  </svg>
-);
-
-// Иконка успешного копирования (галочка)
-const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polyline points="20 6 9 17 4 12" />
-  </svg>
-);
+import { copyToClipboard } from '../../utils/clipboard';
+import { LinkIcon, CheckIcon, ExternalArrowIcon } from '../common/Icons';
 
 export function CharacterCard({
   id,
@@ -35,7 +22,7 @@ export function CharacterCard({
   const characterName = name || title || 'Персонаж';
   const characterRole = badge || role;
   const characterBio = content || description;
-  
+
   // Стабильный DOM-идентификатор карточки персонажа для целевых ссылок и якорей
   const elementId = (anchorId || id || characterName.toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '-')).trim();
 
@@ -85,31 +72,7 @@ export function CharacterCard({
     // Формируем полную внешнюю ссылку с хэшем персонажа
     const shareUrl = `${window.location.origin}${window.location.pathname}#${targetAnchorId}`;
 
-    let success = false;
-    try {
-      if (navigator?.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-        success = true;
-      }
-    } catch (err) {
-      console.warn('Clipboard writeText не сработал:', err);
-    }
-
-    if (!success) {
-      try {
-        const textArea = document.createElement('textarea');
-        textArea.value = shareUrl;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.select();
-        success = document.execCommand('copy');
-        textArea.remove();
-      } catch (fallbackErr) {
-        console.error('Fallback copy не удался:', fallbackErr);
-      }
-    }
-
+    const success = await copyToClipboard(shareUrl);
     if (success) {
       setIsCopied(true);
       setIsHighlighted(true);
@@ -137,7 +100,7 @@ export function CharacterCard({
   };
 
   return (
-    <article 
+    <article
       ref={cardRef}
       id={elementId || undefined}
       className={`tz-character-card ${isHighlighted ? 'highlighted' : ''}`}
@@ -158,7 +121,7 @@ export function CharacterCard({
               aria-label={`Скопировать ссылку на ${characterName}`}
               aria-live="polite"
             >
-              {isCopied ? <CheckIcon /> : <LinkIcon />}
+              {isCopied ? <CheckIcon size={14} /> : <LinkIcon size={14} />}
             </button>
           )}
 
@@ -171,9 +134,9 @@ export function CharacterCard({
       {/* Карусель изображений персонажа (референсы, арты, модельки) */}
       {images && images.length > 0 && (
         <div className="tz-character-gallery">
-          <ImageCarousel 
-            images={images} 
-            description={carouselDescription} 
+          <ImageCarousel
+            images={images}
+            description={carouselDescription}
           />
         </div>
       )}
@@ -199,10 +162,7 @@ export function CharacterCard({
               className="tz-character-link-pill"
             >
               <span>{link.title || link.text || 'Документация'}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
+              <ExternalArrowIcon size={14} />
             </a>
           ))}
         </div>

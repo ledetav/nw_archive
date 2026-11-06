@@ -1,0 +1,140 @@
+/* ==========================================================================
+   TZ Text Block Styles (Typography, Incipit, Bullets & Inline Links)
+   ========================================================================== */
+
+/* --- Текстовый блок --- */
+.tz-text-block {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: rgba(128, 128, 128, 0.05);
+  border: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.tz-text-title {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: var(--heading-secondary);
+  font-family: var(--font-h2);
+  font-size: 1.5rem;
+}
+
+.tz-text-content {
+  margin: 0;
+  line-height: 1.7;
+  opacity: 0.9;
+  font-family: var(--font-body);
+  white-space: pre-line;
+}
+
+.tz-text-content + .tz-text-content,
+.tz-text-content + .tz-bullet-list,
+.tz-bullet-list + .tz-text-content,
+.tz-text-appended-list {
+  margin-top: 1.15rem;
+}
+
+/* --- Зачины в тексте (сказочные рефрены и формулы) --- */
+.tz-text-content em,
+.tz-text-incipit {
+  font-style: italic;
+  color: var(--heading-main);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.tz-text-incipit-para {
+  font-style: italic;
+  color: var(--heading-main);
+  padding: 0.75rem 1.15rem;
+  margin: 1.15rem 0;
+  border-left: 3px solid rgb(from var(--heading-main) r g b / 65%);
+  background: rgb(from var(--heading-main) r g b / 7%);
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: inset 0 0 24px rgb(from var(--heading-main) r g b / 4%);
+  text-shadow: 0 0 10px rgb(from var(--heading-main) r g b / 25%);
+  line-height: 1.75;
+}
+
+.tz-text-incipit-para em {
+  font-style: italic;
+  color: inherit;
+}
+
+/* --- Стилизованный маркированный список (под блог) --- */
+.tz-bullet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.tz-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  line-height: 1.7;
+  font-family: var(--font-body);
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+
+.tz-bullet-item:hover {
+  opacity: 1;
+}
+
+.tz-bullet-marker {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.18rem;
+}
+
+.tz-bullet-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+
+.tz-bullet-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.tz-bullet-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.7;
+  color: inherit;
+}
+
+/* --- Инлайн ссылки в тексте --- */
+.tz-inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(from var(--accent) r g b / 40%);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.tz-inline-link:hover {
+  text-decoration-color: var(--accent);
+  filter: brightness(1.25);
+  text-shadow: 0 0 8px rgb(from var(--accent) r g b / 35%);
+}
+
+.tz-inline-link.tz-internal-link {
+  word-break: normal;
+  display: inline;
+}
