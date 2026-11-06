@@ -1165,12 +1165,12 @@
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
 - [x] Скопировать изображения палитр в `public/assets/paslenchik/`.
-- [ ] Создать `src/data/paslenchik.json` с 7 разделами и отсортированной интерактивной палитрой.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: create paslenchik tz with sorted color palette and skeleton structure`).
-- [ ] Провести аудит проекта в браузере (главная страница, страница ТЗ, переходы, копирование цветов).
-- [ ] Сделать второй коммит финализации (`fix: finalize paslenchik tz structure and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Создать `src/data/paslenchik.json` с 7 разделами и отсортированной интерактивной палитрой.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: create paslenchik tz with sorted color palette and skeleton structure`).
+- [x] Провести аудит проекта в браузере (главная страница, страница ТЗ, переходы, копирование цветов).
+- [x] Сделать второй коммит финализации (`fix: finalize paslenchik tz structure and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
