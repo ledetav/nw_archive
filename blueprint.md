@@ -1526,10 +1526,10 @@
 3. Выполнить 2-коммитный воркфлоу в git.
 
 ### Шаги реализации
-- [ ] Документировать план и статус в `blueprint.md`.
-- [ ] Обновить описание карточки плейлиста в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: update playlist description to 'Нажмите, чтобы открыть' in paslenchik tz`).
-- [ ] Провести визуальный аудит в браузере (единый стиль карточек лордока и плейлиста).
-- [ ] Сделать второй коммит финализации (`fix: finalize playlist description and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Документировать план и статус в `blueprint.md`.
+- [x] Обновить описание карточки плейлиста в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: update playlist description to 'Нажмите, чтобы открыть' in paslenchik tz`).
+- [x] Провести визуальный аудит в браузере (единый стиль карточек лордока и плейлиста).
+- [x] Сделать второй коммит финализации (`fix: finalize playlist description and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
