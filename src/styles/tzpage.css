@@ -1515,6 +1515,20 @@
   border-color: rgba(255, 255, 255, 0.12);
 }
 
+.tz-link-card.is-copyable {
+  cursor: pointer;
+}
+
+.tz-link-card.is-copyable:hover {
+  transform: translateY(-2px);
+  border-color: rgb(from var(--accent) r g b / 40%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 10px rgb(from var(--accent) r g b / 15%);
+}
+
+.tz-link-card.is-copyable:active {
+  transform: scale(0.99);
+}
+
 .tz-link-card.no-url .tz-link-content {
   pointer-events: auto;
 }
@@ -1522,6 +1536,49 @@
 .tz-link-card.no-url .tz-link-title {
   user-select: text;
   cursor: text;
+}
+
+.tz-link-card.is-copyable .tz-link-title {
+  cursor: pointer;
+}
+
+.tz-link-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+}
+
+.tz-link-title-badge .tz-link-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: color 0.2s ease;
+}
+
+.tz-link-card.is-copyable:hover .tz-link-title-badge .tz-link-title,
+.tz-link-title-badge:hover .tz-link-title {
+  color: var(--heading-main);
+}
+
+.tz-link-card.is-copyable:hover .tz-link-copy-icon,
+.tz-link-title-badge:hover .tz-link-copy-icon {
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.15);
+}
+
+.tz-link-title-badge.copied .tz-link-title,
+.tz-link-title-badge.copied .tz-link-copy-icon {
+  color: #4ade80 !important;
 }
 
 .tz-link-card.has-no-icon {

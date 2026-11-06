@@ -290,12 +290,27 @@ export const LinksBlock = ({
 
           const hasDistinctTitle = Boolean(displayTitle && !isTitleSameAsId);
           const iconNode = getSituationalIcon(rawItem, url, shouldShowIcons);
-          const isCopied = hasId && copiedId === strId;
+          const isCardCopyable = !hasUrl && !hasId && Boolean(displayTitle);
+          const isCopied = hasId
+            ? copiedId === strId
+            : isCardCopyable
+            ? copiedId === String(displayTitle).trim()
+            : false;
 
           return (
             <div
               key={idx}
-              className={`tz-link-card ${!hasUrl ? 'no-url' : ''} ${!iconNode ? 'has-no-icon' : ''}`}
+              className={`tz-link-card ${!hasUrl ? 'no-url' : ''} ${isCardCopyable ? 'is-copyable' : ''} ${!iconNode ? 'has-no-icon' : ''}`}
+              onClick={isCardCopyable ? (e) => handleCopyId(e, displayTitle) : undefined}
+              title={isCardCopyable ? (isCopied ? 'Скопировано в буфер обмена!' : `Нажмите, чтобы скопировать ${displayTitle}`) : undefined}
+              role={isCardCopyable ? 'button' : undefined}
+              tabIndex={isCardCopyable ? 0 : undefined}
+              onKeyDown={isCardCopyable ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleCopyId(e, displayTitle);
+                }
+              } : undefined}
             >
               {/* Растянутая нативная ссылка на всю площадь карточки (Stretched link) */}
               {hasUrl && (
@@ -320,7 +335,23 @@ export const LinksBlock = ({
               <div className="tz-link-content">
                 {hasDistinctTitle && (
                   <div className="tz-link-header">
-                    <span className="tz-link-title">{displayTitle}</span>
+                    {isCardCopyable ? (
+                      <button
+                        type="button"
+                        className={`tz-link-id-badge tz-link-title-badge ${isCopied ? 'copied' : ''}`}
+                        onClick={(e) => handleCopyId(e, displayTitle)}
+                        title={isCopied ? 'Скопировано в буфер обмена!' : `Нажмите, чтобы скопировать ${displayTitle}`}
+                        aria-label={isCopied ? 'Скопировано' : `Скопировать: ${displayTitle}`}
+                      >
+                        <span className="tz-link-title">{displayTitle}</span>
+                        <span className="tz-link-copy-icon">
+                          {isCopied ? <CheckIcon /> : <CopyIcon />}
+                        </span>
+                        {isCopied && <span className="tz-link-copied-text">Скопировано!</span>}
+                      </button>
+                    ) : (
+                      <span className="tz-link-title">{displayTitle}</span>
+                    )}
                     {effectiveBadge && !hasId && (
                       <span className={`tz-link-badge ${badgeType ? `badge-${badgeType} ${badgeType}` : ''}`}>
                         {effectiveBadge}
