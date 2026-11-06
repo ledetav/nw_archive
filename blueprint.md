@@ -1362,12 +1362,12 @@
 
 ### Шаги реализации
 - [x] Документировать план и статус в `blueprint.md`.
-- [ ] Наполнить раздел `celebrant-info` в `src/data/paslenchik.json`.
-- [ ] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
-- [ ] Сделать первый коммит реализации (`feat: populate celebrant info with preferences and contacts in paslenchik tz`).
-- [ ] Провести визуальный аудит в браузере (копирование ID, переход по ссылкам VK и Telegram, читаемость).
-- [ ] Сделать второй коммит финализации (`fix: finalize celebrant info and update blueprint`).
-- [ ] Актуализировать статус в `blueprint.md`.
+- [x] Наполнить раздел `celebrant-info` в `src/data/paslenchik.json`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: populate celebrant info with preferences and contacts in paslenchik tz`).
+- [x] Провести визуальный аудит в браузере (копирование ID, переход по ссылкам VK и Telegram, читаемость).
+- [x] Сделать второй коммит финализации (`fix: finalize celebrant info and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
 
 
 
