@@ -2022,3 +2022,27 @@
 - [x] Провести визуальный аудит в браузере.
 - [x] Сделать второй коммит финализации (`fix: finalize decoupled design system assets and update blueprint`).
 - [x] Актуализировать статус в `blueprint.md`.
+
+---
+
+## 79. Отключение анимации при наведении у маркеров списков и разделителей
+
+### Задача
+1. Пользователь запросил: «Убери анимацию при наведении у точки в маркированном списке. И у разделителей.».
+2. В `src/styles/tzpage.css`:
+   - Убрать правила масштабирования, вращения и усиления свечения при наведении (`:hover`) для маркеров списков: `.tz-bullet-item:hover .tz-bullet-svg` и `.tz-bullet-item:hover .tz-bullet-img`.
+   - Убрать лишние свойства `transition: transform ...` у маркеров `.tz-bullet-svg` и `.tz-bullet-img`.
+   - Убрать правила масштабирования и усиления свечения при наведении на разделители: `.tz-divider:hover .tz-divider-inline-svg`, `.tz-divider:hover .tz-divider-svg`, `.tz-divider:hover .tz-divider-img`, `.tz-divider:hover .tz-divider-inline-img`.
+   - Убрать лишние свойства `transition: transform ...` у элементов разделителей.
+3. Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+4. Выполнить 2-коммитный воркфлоу в git (`feat:` затем `fix:`).
+
+### Шаги реализации
+- [x] Задокументировать план в `blueprint.md`.
+- [x] Очистить правила `:hover` и лишние транзишны для маркеров списков в `src/styles/tzpage.css`.
+- [x] Очистить правила `:hover` и лишние транзишны для разделителей в `src/styles/tzpage.css`.
+- [x] Проверить линтер (`npm.cmd run lint`) и билд (`npm.cmd run build`).
+- [x] Сделать первый коммит реализации (`feat: remove hover animations from list bullets and dividers`).
+- [x] Провести визуальный аудит в браузере.
+- [x] Сделать второй коммит финализации (`fix: finalize disabled hover animations and update blueprint`).
+- [x] Актуализировать статус в `blueprint.md`.
