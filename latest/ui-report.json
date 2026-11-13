@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "screenshot": "desktop_home.png",
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "dom_checks": {
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "brokenImagesCount": 0,
+      "brokenImages": []
+    }
+  },
+  {
+    "route": "/",
+    "viewport": "mobile",
+    "screenshot": "mobile_home.png",
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "dom_checks": {
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "brokenImagesCount": 0,
+      "brokenImages": []
+    }
+  }
+]
