@@ -2,7 +2,7 @@
   "id": "pochesun",
   "title": "Почесун",
   "createdAt": "2026-12-10T09:58:00+03:00",
-  "thumbnail": "",
+  "thumbnail": "/assets/pochesun/modelka.png",
   "header": {
     "gradientColor": "#41454C",
     "height": 260,
@@ -30,7 +30,7 @@
     },
     "background": {
       "color": "#161615",
-      "gradient": "linear-gradient(rgba(22, 22, 21, 0.82), rgba(22, 22, 21, 0.82))",
+      "gradient": "linear-gradient(rgba(22, 22, 21, 0.92), rgba(22, 22, 21, 0.92))",
       "image": "/assets/pochesun/texture.jpg",
       "repeat": "repeat",
       "size": "auto",
@@ -55,7 +55,7 @@
             "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
-                "url": "",
+                "url": "/assets/pochesun/modelka.png",
                 "caption": "Моделька в игровой",
                 "downloadable": true
               }
