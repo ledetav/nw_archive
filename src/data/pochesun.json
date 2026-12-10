@@ -4,14 +4,11 @@
   "createdAt": "2026-12-10T09:58:00+03:00",
   "thumbnail": "",
   "header": {
-    "image": "",
     "gradientColor": "#41454C",
-    "height": 280,
+    "height": 260,
     "position": "center"
   },
   "designSystem": {
-    "gradient": true,
-    "gradientColor": "#41454C",
     "stepperIcon": "",
     "bulletIcon": "",
     "dividerIcon": "",
@@ -31,41 +28,95 @@
       "cyan": "#98ACC7",
       "grape": "#78899F"
     },
-    "typography": {
-      "h1": {
-        "fontFamily": "inherit",
-        "fontSize": "3rem"
-      },
-      "h2": {
-        "fontFamily": "inherit",
-        "fontSize": "2rem"
-      },
-      "body": {
-        "fontFamily": "inherit",
-        "fontSize": "1rem"
-      }
+    "background": {
+      "color": "#161615",
+      "gradient": "linear-gradient(rgba(22, 22, 21, 0.82), rgba(22, 22, 21, 0.82))",
+      "image": "/assets/pochesun/texture.jpg",
+      "repeat": "repeat",
+      "size": "auto",
+      "attachment": "fixed"
     }
   },
   "sections": [
     {
-      "id": "celebrant-info",
-      "menuTitle": "Именинник",
-      "title": "Информация об имениннике",
+      "id": "character-info",
+      "menuTitle": "Информация о персонаже",
+      "title": "Информация о персонаже",
       "blocks": [
         {
-          "type": "CharacterCard",
+          "type": "TextBlock",
           "props": {
-            "id": "celebrant",
-            "name": "Почесун",
-            "role": "Именинник",
-            "content": "Краткое описание персонажа, характер и ключевые особенности.",
+            "content": "Над этим техническим заданием работали: ..."
+          }
+        },
+        {
+          "type": "ImageCarousel",
+          "props": {
+            "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
                 "url": "",
-                "caption": "Моделька персонажа",
+                "caption": "Моделька в игровой",
                 "downloadable": true
               }
             ]
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "О персонаже",
+            "content": "Краткое описание персонажа, история, характер и особенности внешности."
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Факты",
+            "items": [
+              "Факт 1 о персонаже.",
+              "Факт 2 о персонаже."
+            ]
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
+            "showIcons": false,
+            "columns": 2,
+            "items": [
+              {
+                "title": "Лордок персонажа",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": ""
+              },
+              {
+                "title": "Тематический плейлист",
+                "linkText": "Нажмите, чтобы открыть",
+                "description": "Нажмите, чтобы открыть",
+                "url": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "celebrant-info",
+      "menuTitle": "Информация об имениннике",
+      "title": "Информация об имениннике",
+      "blocks": [
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Предпочтения",
+            "content": "Любимые цвета, фандомы, музыка, атмосфера и пожелания именинника."
           }
         },
         {
@@ -259,7 +310,7 @@
           "type": "TextBlock",
           "props": {
             "title": "Концепт артов первой части",
-            "content": "Скетчи и описание сцен для иллюстраций:",
+            "content": "Скетчи на прикрепленной картинке:",
             "items": [
               "1 — Описание первой сцены или арта.",
               "2 — Описание второй сцены или арта."
@@ -279,7 +330,7 @@
             "images": [
               {
                 "url": "",
-                "caption": "Скетчи артов",
+                "caption": "Скетчи артов первой части",
                 "downloadable": true
               }
             ]
@@ -299,14 +350,15 @@
             "anchorId": "character_1",
             "showAnchor": true,
             "name": "Имя второстепенного персонажа",
-            "content": "Роль в истории, отношение к имениннику и ключевые черты характера.",
+            "carouselDescription": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
                 "url": "",
-                "caption": "Моделька персонажа",
+                "caption": "Моделька в игровой",
                 "downloadable": true
               }
-            ]
+            ],
+            "content": "Роль в истории, отношение к имениннику и ключевые черты характера."
           }
         }
       ]
