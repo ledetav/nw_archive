@@ -2,6 +2,7 @@
   "id": "pochesun",
   "title": "Почесун",
   "createdAt": "2026-12-10T09:58:00+03:00",
+  "favicon": "/assets/pochesun/thumbnail.svg",
   "thumbnail": "/assets/pochesun/modelka.png",
   "header": {
     "gradientColor": "#41454C",
@@ -9,10 +10,10 @@
     "position": "center"
   },
   "designSystem": {
-    "stepperIcon": "",
-    "bulletIcon": "",
-    "dividerIcon": "",
-    "inlineDividerIcon": "",
+    "stepperIcon": "/assets/pochesun/stepper_icon.svg",
+    "bulletIcon": "/assets/pochesun/bullet_icon.svg",
+    "dividerIcon": "/assets/pochesun/divider_ornament.svg",
+    "inlineDividerIcon": "/assets/pochesun/divider_inline.svg",
     "colors": {
       "background": "#161615",
       "textMain": "#BED0E5",
