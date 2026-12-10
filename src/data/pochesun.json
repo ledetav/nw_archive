@@ -47,7 +47,7 @@
         {
           "type": "TextBlock",
           "props": {
-            "content": "Над этим техническим заданием работали: ..."
+            "content": "Над этим техническим заданием работали: Кифри, Серебряное Древо [1546471]."
           }
         },
         {
@@ -64,29 +64,6 @@
           }
         },
         {
-          "type": "TextBlock",
-          "props": {
-            "title": "О персонаже",
-            "content": "Краткое описание персонажа, история, характер и особенности внешности."
-          }
-        },
-        {
-          "type": "DividerBlock",
-          "props": {
-            "variant": "ornament"
-          }
-        },
-        {
-          "type": "TextBlock",
-          "props": {
-            "title": "Факты",
-            "items": [
-              "Факт 1 о персонаже.",
-              "Факт 2 о персонаже."
-            ]
-          }
-        },
-        {
           "type": "LinksBlock",
           "props": {
             "showIcons": false,
@@ -95,7 +72,7 @@
               {
                 "title": "Лордок персонажа",
                 "linkText": "Нажмите, чтобы открыть",
-                "url": ""
+                "url": "https://docs.google.com/document/d/1xOVwAXyDnK8Y9AuLOVHh1Sq6lvnpDSR_x9vRenOf7VQ/edit?tab=t.cknvt6rwxls5"
               },
               {
                 "title": "Тематический плейлист",
@@ -174,35 +151,26 @@
             "description": "Нажмите на карточку любого цвета, чтобы скопировать его HEX-код в буфер обмена.",
             "palettes": [
               {
-                "name": "Основная палитра",
-                "imageUrl": "/assets/pochesun/palette.jpg",
                 "colors": [
                   {
-                    "name": "Pot Black",
                     "hex": "#161615"
                   },
                   {
-                    "name": "Melon Seed",
                     "hex": "#342B23"
                   },
                   {
-                    "name": "Alpine Duck Grey",
                     "hex": "#41454C"
                   },
                   {
-                    "name": "Fuel Town",
                     "hex": "#5A6472"
                   },
                   {
-                    "name": "Hilo Bay",
                     "hex": "#78899F"
                   },
                   {
-                    "name": "Scorpion Grass Blue",
                     "hex": "#98ACC7"
                   },
                   {
-                    "name": "Misty Mountains",
                     "hex": "#BED0E5"
                   }
                 ]
