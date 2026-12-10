@@ -339,26 +339,46 @@
       ]
     },
     {
-      "id": "secondary-characters",
-      "menuTitle": "Информация о второстепенных персонажах",
-      "title": "Информация о второстепенных персонажах",
+      "id": "inspiration",
+      "menuTitle": "Картинки для вдохновения",
+      "title": "Картинки для вдохновения",
       "blocks": [
         {
-          "type": "CharacterCard",
+          "type": "ImageCarousel",
           "props": {
-            "id": "character_1",
-            "anchorId": "character_1",
-            "showAnchor": true,
-            "name": "Имя второстепенного персонажа",
-            "carouselDescription": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
+            "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
-                "url": "",
-                "caption": "Моделька в игровой",
+                "url": "/assets/pochesun/inspiration_1.jpg",
+                "caption": "Вдохновение 1",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/inspiration_2.jpg",
+                "caption": "Вдохновение 2",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/inspiration_3.jpg",
+                "caption": "Вдохновение 3",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/inspiration_4.jpg",
+                "caption": "Вдохновение 4",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/inspiration_5.jpg",
+                "caption": "Вдохновение 5",
+                "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/inspiration_6.jpg",
+                "caption": "Вдохновение 6",
                 "downloadable": true
               }
-            ],
-            "content": "Роль в истории, отношение к имениннику и ключевые черты характера."
+            ]
           }
         }
       ]
