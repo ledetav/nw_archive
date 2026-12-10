@@ -1,0 +1,315 @@
+{
+  "id": "pochesun",
+  "title": "Почесун",
+  "createdAt": "2026-12-10T09:58:00+03:00",
+  "thumbnail": "",
+  "header": {
+    "image": "",
+    "gradientColor": "#41454C",
+    "height": 280,
+    "position": "center"
+  },
+  "designSystem": {
+    "gradient": true,
+    "gradientColor": "#41454C",
+    "stepperIcon": "",
+    "bulletIcon": "",
+    "dividerIcon": "",
+    "inlineDividerIcon": "",
+    "colors": {
+      "background": "#161615",
+      "textMain": "#BED0E5",
+      "textSecondary": "#98ACC7",
+      "headingMain": "#BED0E5",
+      "headingSecondary": "#98ACC7",
+      "sidebarBg": "#342B23",
+      "accent": "#78899F",
+      "accentSuccess": "#98ACC7",
+      "accentDanger": "#EF4444",
+      "indicator": "#BED0E5",
+      "menuActiveBg": "#41454C",
+      "cyan": "#98ACC7",
+      "grape": "#78899F"
+    },
+    "typography": {
+      "h1": {
+        "fontFamily": "inherit",
+        "fontSize": "3rem"
+      },
+      "h2": {
+        "fontFamily": "inherit",
+        "fontSize": "2rem"
+      },
+      "body": {
+        "fontFamily": "inherit",
+        "fontSize": "1rem"
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "celebrant-info",
+      "menuTitle": "Именинник",
+      "title": "Информация об имениннике",
+      "blocks": [
+        {
+          "type": "CharacterCard",
+          "props": {
+            "id": "celebrant",
+            "name": "Почесун",
+            "role": "Именинник",
+            "content": "Краткое описание персонажа, характер и ключевые особенности.",
+            "images": [
+              {
+                "url": "",
+                "caption": "Моделька персонажа",
+                "downloadable": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
+            "title": "Круг общения",
+            "description": "Нажмите на номер ID для быстрого копирования в буфер обмена. Если кликнуть по карточке, в новой вкладке откроется страница в ВК (карточки без ссылки на ВК помечены бейджиком «Без ВК» рядом с именем).",
+            "showIcons": false,
+            "columns": 4,
+            "items": [
+              {
+                "title": "1234567",
+                "id": "1234567",
+                "url": "https://vk.com/id1234567"
+              },
+              {
+                "title": "7654321",
+                "id": "7654321",
+                "badge": "Без ВК"
+              }
+            ]
+          }
+        },
+        {
+          "type": "LinksBlock",
+          "props": {
+            "title": "Круг общения (вне CatWar)",
+            "description": "Нажмите на юзернейм для быстрого копирования в буфер обмена.",
+            "showIcons": false,
+            "columns": 4,
+            "items": [
+              {
+                "title": "@username"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "palette",
+      "menuTitle": "Палитра",
+      "title": "Палитра",
+      "blocks": [
+        {
+          "type": "InteractivePalette",
+          "props": {
+            "description": "Нажмите на карточку любого цвета, чтобы скопировать его HEX-код в буфер обмена.",
+            "palettes": [
+              {
+                "name": "Основная палитра",
+                "imageUrl": "/assets/pochesun/palette.jpg",
+                "colors": [
+                  {
+                    "name": "Pot Black",
+                    "hex": "#161615"
+                  },
+                  {
+                    "name": "Melon Seed",
+                    "hex": "#342B23"
+                  },
+                  {
+                    "name": "Alpine Duck Grey",
+                    "hex": "#41454C"
+                  },
+                  {
+                    "name": "Fuel Town",
+                    "hex": "#5A6472"
+                  },
+                  {
+                    "name": "Hilo Bay",
+                    "hex": "#78899F"
+                  },
+                  {
+                    "name": "Scorpion Grass Blue",
+                    "hex": "#98ACC7"
+                  },
+                  {
+                    "name": "Misty Mountains",
+                    "hex": "#BED0E5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "𐏐 То, как эти цвета работают вместе, можно встретить по всему этому сайту!"
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "𐏐 Кодер или художник имеют право использовать иные вариации основополагающего цвета в соответствии с предпочтениями именинника."
+          }
+        }
+      ]
+    },
+    {
+      "id": "header-design",
+      "menuTitle": "Шапка",
+      "title": "Шапка",
+      "blocks": [
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "𐏐 Рисующий шапку имеет право менять расположение объектов, их форму или вовсе отказаться от каких-либо частей, но общий вид должен оставаться в соответствии с предоставленной информацией."
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Концепт шапки",
+            "content": "Описание идеи, композиции, объектов и атмосферы шапки."
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "ImageCarousel",
+          "props": {
+            "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
+            "images": [
+              {
+                "url": "",
+                "caption": "Скетч шапки",
+                "downloadable": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "text-part-1",
+      "menuTitle": "Текст первой части",
+      "title": "Текст первой части",
+      "blocks": [
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "𐏐 Писатель имеет полное право изменить части текста под себя, но общий смысл должен быть схож с изложенным ниже."
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Идея и концепт",
+            "content": "Основная мысль и эмоциональный посыл текста."
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Первая часть",
+            "content": "*«Зачин сказки или вводная фраза, выделенная курсивом...»*\n\nОсновной текст части сказки или рассказа."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arts-part-1",
+      "menuTitle": "Арты первой части",
+      "title": "Арты первой части",
+      "blocks": [
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "𐏐 Рисующий арты к тексту может изменить под собственные потребности расположение объектов и персонажей или вовсе отказаться от чего-то в пользу своего видения, но должен сохранить общую композицию иллюстраций."
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "title": "Концепт артов первой части",
+            "content": "Скетчи и описание сцен для иллюстраций:",
+            "items": [
+              "1 — Описание первой сцены или арта.",
+              "2 — Описание второй сцены или арта."
+            ]
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "ImageCarousel",
+          "props": {
+            "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
+            "images": [
+              {
+                "url": "",
+                "caption": "Скетчи артов",
+                "downloadable": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary-characters",
+      "menuTitle": "Информация о второстепенных персонажах",
+      "title": "Информация о второстепенных персонажах",
+      "blocks": [
+        {
+          "type": "CharacterCard",
+          "props": {
+            "id": "character_1",
+            "anchorId": "character_1",
+            "showAnchor": true,
+            "name": "Имя второстепенного персонажа",
+            "content": "Роль в истории, отношение к имениннику и ключевые черты характера.",
+            "images": [
+              {
+                "url": "",
+                "caption": "Моделька персонажа",
+                "downloadable": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
