@@ -17,7 +17,7 @@
   position: relative;
   margin: 0 0 14px 0;
   break-inside: avoid;
-  border-radius: 12px;
+  border-radius: 4px;
   overflow: hidden;
   cursor: zoom-in;
   background-color: rgba(255, 255, 255, 0.04);
@@ -85,7 +85,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: rgba(15, 17, 25, 0.72);
   color: #ffffff;
   backdrop-filter: blur(6px);
