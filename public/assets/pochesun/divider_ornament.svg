@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" width="64" height="24" fill="none">
+  <!-- Левые и правые летящие снежинки -->
+  <circle cx="8" cy="12" r="1.4" fill="#78899F" opacity="0.7" />
+  <circle cx="17" cy="12" r="2" fill="#98ACC7" opacity="0.9" />
+  <circle cx="47" cy="12" r="2" fill="#98ACC7" opacity="0.9" />
+  <circle cx="56" cy="12" r="1.4" fill="#78899F" opacity="0.7" />
+
+  <!-- Центральное светящееся зимнее окошко-ромб (панельная звезда) -->
+  <g transform="translate(32, 12)">
+    <!-- Острые зимние лучи -->
+    <path
+      d="M 0 -10 L 2.2 -2.2 L 10 0 L 2.2 2.2 L 0 10 L -2.2 2.2 L -10 0 L -2.2 -2.2 Z"
+      fill="#BED0E5"
+    />
+    <!-- Диагональные малые лучи снежинки -->
+    <path
+      d="M -5 -5 L 5 5 M 5 -5 L -5 5"
+      stroke="#98ACC7"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
+    <!-- Тёплая искра в центре, как окно в зимней темноте -->
+    <rect x="-2.2" y="-2.2" width="4.4" height="4.4" rx="0.6" fill="#41454C" stroke="#BED0E5" stroke-width="0.8" />
+    <rect x="-1" y="-1" width="2" height="2" fill="#F2D2A2" />
+  </g>
+</svg>
