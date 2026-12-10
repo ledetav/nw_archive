@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Image Grid (Masonry / Moodboard) Block
+   Плотное колоночное расположение изображений с сохранением пропорций без пустот.
+   ========================================================================== */
+
+.tz-image-grid-wrapper {
+  width: 100%;
+}
+
+.tz-image-grid {
+  column-count: var(--grid-columns, 3);
+  column-gap: 14px;
+  width: 100%;
+}
+
+.tz-image-grid-item {
+  position: relative;
+  margin: 0 0 14px 0;
+  break-inside: avoid;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tz-image-grid-item:hover,
+.tz-image-grid-item:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--color-accent, #78899F);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+.tz-image-grid-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.tz-image-grid-item:hover img {
+  transform: scale(1.03);
+}
+
+/* Оверлей увеличения при наведении */
+.tz-image-grid-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.tz-image-grid-item:hover .tz-image-grid-overlay,
+.tz-image-grid-item:focus-visible .tz-image-grid-overlay {
+  opacity: 1;
+}
+
+.tz-image-grid-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(15, 17, 25, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+/* Кнопка скачивания оригинала */
+.tz-image-grid-download {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(15, 17, 25, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transition: opacity 0.22s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tz-image-grid-item:hover .tz-image-grid-download,
+.tz-image-grid-item:focus-visible .tz-image-grid-download,
+.tz-image-grid-download:focus-visible {
+  opacity: 1;
+}
+
+.tz-image-grid-download:hover {
+  background: var(--color-accent, #78899F);
+  transform: scale(1.06);
+}
+
+/* Адаптация под планшеты и мобильные экраны */
+@media (max-width: 900px) {
+  .tz-image-grid {
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  .tz-image-grid-item {
+    margin-bottom: 10px;
+  }
+
+  .tz-image-grid-download {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 480px) {
+  .tz-image-grid {
+    column-count: 1;
+  }
+}
