@@ -22,6 +22,7 @@
 /* Content Components */
 @import './blocks/text-block.css';
 @import './blocks/carousel.css';
+@import './blocks/image-grid.css';
 @import './blocks/palette.css';
 @import './blocks/links.css';
 @import './blocks/character-card.css';

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 24" width="120" height="24" fill="none">
+  <!-- Провисающие зимние провода между панельками (слева) -->
+  <path
+    d="M 10 10 Q 28 16 47 11"
+    stroke="#78899F"
+    stroke-width="1.1"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+  <path
+    d="M 14 13 Q 30 18 47 13"
+    stroke="#5A6472"
+    stroke-width="0.8"
+    stroke-linecap="round"
+    opacity="0.7"
+  />
+  <!-- Снежинки вдоль левой ветви -->
+  <circle cx="10" cy="10" r="1.4" fill="#98ACC7" />
+  <circle cx="28" cy="9" r="1.1" fill="#BED0E5" opacity="0.8" />
+  <circle cx="38" cy="15.5" r="0.9" fill="#98ACC7" opacity="0.7" />
+
+  <!-- Центральный мини-силуэт панельки с горящим окном и снежной крышей -->
+  <g transform="translate(60, 12)">
+    <rect x="-9" y="-8" width="18" height="16" rx="1" fill="#41454C" stroke="#98ACC7" stroke-width="1.1" />
+    <!-- Снег на крыше -->
+    <line x1="-9.5" y1="-8" x2="9.5" y2="-8" stroke="#BED0E5" stroke-width="1.6" stroke-linecap="round" />
+    <!-- Антенна -->
+    <line x1="0" y1="-8" x2="0" y2="-11" stroke="#98ACC7" stroke-width="0.9" stroke-linecap="round" />
+    <line x1="-2.5" y1="-10" x2="2.5" y2="-10" stroke="#98ACC7" stroke-width="0.9" stroke-linecap="round" />
+    <!-- Окна -->
+    <rect x="-6" y="-4.5" width="3.5" height="3" rx="0.4" fill="#161615" />
+    <rect x="2.5" y="-4.5" width="3.5" height="3" rx="0.4" fill="#BED0E5" opacity="0.85" />
+    <rect x="-6" y="1" width="3.5" height="3" rx="0.4" fill="#F2D2A2" />
+    <rect x="2.5" y="1" width="3.5" height="3" rx="0.4" fill="#161615" />
+  </g>
+
+  <!-- Провисающие зимние провода между панельками (справа) -->
+  <path
+    d="M 73 11 Q 92 16 110 10"
+    stroke="#78899F"
+    stroke-width="1.1"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+  <path
+    d="M 73 13 Q 90 18 106 13"
+    stroke="#5A6472"
+    stroke-width="0.8"
+    stroke-linecap="round"
+    opacity="0.7"
+  />
+  <!-- Снежинки вдоль правой ветви -->
+  <circle cx="110" cy="10" r="1.4" fill="#98ACC7" />
+  <circle cx="92" cy="9" r="1.1" fill="#BED0E5" opacity="0.8" />
+  <circle cx="82" cy="15.5" r="0.9" fill="#98ACC7" opacity="0.7" />
+</svg>
