@@ -59,26 +59,31 @@
                 "url": "/assets/pochesun/modelka.png",
                 "caption": "Моделька в игровой",
                 "downloadable": true
+              },
+              {
+                "url": "/assets/pochesun/reference.jpg",
+                "caption": "Референс персонажа",
+                "downloadable": true
               }
             ]
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "Полосы на персонаже могут располагаться как угодно."
           }
         },
         {
           "type": "LinksBlock",
           "props": {
             "showIcons": false,
-            "columns": 2,
+            "columns": 1,
             "items": [
               {
                 "title": "Лордок персонажа",
                 "linkText": "Нажмите, чтобы открыть",
                 "url": "https://docs.google.com/document/d/1xOVwAXyDnK8Y9AuLOVHh1Sq6lvnpDSR_x9vRenOf7VQ/edit?tab=t.cknvt6rwxls5"
-              },
-              {
-                "title": "Тематический плейлист",
-                "linkText": "Нажмите, чтобы открыть",
-                "description": "Нажмите, чтобы открыть",
-                "url": ""
               }
             ]
           }
@@ -94,7 +99,7 @@
           "type": "TextBlock",
           "props": {
             "title": "Предпочтения",
-            "content": "Любимые цвета, фандомы, музыка, атмосфера и пожелания именинника."
+            "content": "люблю ч/б, черный, зеленый и красный. фандомы и все такое: атака титанов, my chemical romance, магическая битва, постпанк, сталкер и панельки... люблю стекляшки, блестяшки и светяшки. мемы обожаю на лоб приклеила бы и носила меняя картинки каждые пять минут."
           }
         },
         {
@@ -107,33 +112,65 @@
           "type": "LinksBlock",
           "props": {
             "title": "Круг общения",
-            "description": "Нажмите на номер ID для быстрого копирования в буфер обмена. Если кликнуть по карточке, в новой вкладке откроется страница в ВК (карточки без ссылки на ВК помечены бейджиком «Без ВК» рядом с именем).",
+            "description": "Если кликнуть по карточке, в новой вкладке откроется страница в ВК.",
             "showIcons": false,
-            "columns": 4,
+            "columns": 3,
             "items": [
               {
-                "title": "1234567",
-                "id": "1234567",
-                "url": "https://vk.com/id1234567"
+                "title": "поехавший люблю",
+                "url": "https://vk.ru/terzyhek"
               },
               {
-                "title": "7654321",
-                "id": "7654321",
-                "badge": "Без ВК"
+                "title": "юла мама",
+                "url": "https://vk.ru/prettyfellabe"
+              },
+              {
+                "title": "неведение папа",
+                "url": "https://vk.ru/gitilin"
+              },
+              {
+                "title": "белозмейка мама2",
+                "url": "https://vk.ru/the9th_company"
+              },
+              {
+                "title": "проворный малый",
+                "url": "https://vk.ru/sss.ghkm"
+              },
+              {
+                "title": "малявка",
+                "url": "https://vk.ru/rottinrat"
               }
             ]
           }
         },
         {
+          "type": "TextBlock",
+          "props": {
+            "content": "остальные.....................я не знаю помогите мне хватит"
+          }
+        },
+        {
+          "type": "DividerBlock",
+          "props": {
+            "variant": "ornament"
+          }
+        },
+        {
+          "type": "TextBlock",
+          "props": {
+            "content": "Плейлист ниже — общий для персонажа и именинника."
+          }
+        },
+        {
           "type": "LinksBlock",
           "props": {
-            "title": "Круг общения (вне CatWar)",
-            "description": "Нажмите на юзернейм для быстрого копирования в буфер обмена.",
             "showIcons": false,
-            "columns": 4,
+            "columns": 1,
             "items": [
               {
-                "title": "@username"
+                "title": "Тематический плейлист",
+                "linkText": "Нажмите, чтобы открыть",
+                "url": "https://music.yandex.ru/playlists/88f3c5dc-2b54-65d5-8be8-360e77b75138?utm_source=web&utm_medium=copy_link"
               }
             ]
           }
