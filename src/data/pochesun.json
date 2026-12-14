@@ -259,7 +259,7 @@
             "description": "Для полноэкранного просмотра нажмите на изображение, для загрузки оригинала используйте кнопку скачивания.",
             "images": [
               {
-                "url": "",
+                "url": "/assets/pochesun/header_sketch.jpg",
                 "caption": "Скетч шапки",
                 "downloadable": true
               }
